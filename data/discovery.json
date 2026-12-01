@@ -1,14 +1,16 @@
 {
-  "checkedAt": "2026-12-01T13:36:02.975Z",
-  "sourceSnapshotId": "2026-12-01_133543",
-  "snapshotDir": "2026-12-01_133543",
-  "newUnknownChange": false,
-  "keyFunctionCandidate": null,
+  "checkedAt": "2026-12-01T14:35:56.703Z",
+  "sourceSnapshotId": "2026-12-01_143529",
+  "snapshotDir": "2026-12-01_143529",
+  "newUnknownChange": true,
+  "keyFunctionCandidate": "critical:claim",
   "newLabels": [],
   "newRoutes": [],
   "newApiRoutes": [],
   "newKeywords": [],
-  "criticalKeywords": [],
+  "criticalKeywords": [
+    "claim"
+  ],
   "observedLabels": [
     "connect",
     "change wallet",
@@ -32,8 +34,8 @@
     "/pondsol"
   ],
   "liveApiRoutes": [
-    "/api/version",
     "/api/max/search",
+    "/api/version",
     "/api/auth/session",
     "/api/rewards/feed"
   ],
@@ -80,14 +82,6 @@
     "/api/rewards/feed"
   ],
   "observedApiSchemas": {
-    "/api/version": {
-      "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
-      "schemaPaths": [
-        "buildId"
-      ],
-      "size": 27,
-      "status": 200
-    },
     "/api/max/search": {
       "schemaFingerprint": "b033be8910c912395de110294e92411bb1f4c18fded5eeea530d9eb83a88859c",
       "schemaPaths": [
@@ -134,7 +128,15 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3251,
+      "size": 3184,
+      "status": 200
+    },
+    "/api/version": {
+      "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
+      "schemaPaths": [
+        "buildId"
+      ],
+      "size": 27,
       "status": 200
     },
     "/api/auth/session": {
@@ -173,6 +175,7 @@
     "spare"
   ],
   "observedCriticalKeywords": [
+    "claim",
     "active",
     "enabled",
     "disabled",
@@ -187,21 +190,21 @@
     "rewards"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-01_123539",
+    "previousSnapshotId": "2026-12-01_133543",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
       "apiRoutes": 0,
       "liveApiRoutes": 0,
       "keywords": 0,
-      "criticalKeywords": 0
+      "criticalKeywords": 1
     },
     "observedCounts": {
       "labels": 15,
       "routes": 3,
       "apiRoutes": 14,
       "keywords": 9,
-      "criticalKeywords": 12
+      "criticalKeywords": 13
     }
   }
 }
