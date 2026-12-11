@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T19:36:01.474Z",
+  "generatedAt": "2026-12-11T20:35:27.980Z",
   "retention": {
     "maxObservations": 720,
     "intendedCadenceMinutes": 60
@@ -506478,6 +506478,1035 @@
           "marketCountObserved": 9,
           "aggregateObservedLiquidityUsd": 27651.84,
           "aggregateObservedVolume24hUsd": 2242.44,
+          "executableQuotes": {
+            "status": "NOT_MEASURED_V1",
+            "note": "DEX market snapshots are not executable quotes. Size-aware buy/sell quotes will be added separately."
+          },
+          "source": {
+            "provider": "DexScreener",
+            "endpoint": "https://api.dexscreener.com/token-pairs/v1/solana/3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq"
+          }
+        },
+        {
+          "id": "paper",
+          "symbol": "PAPER",
+          "name": "PAPER",
+          "chain": "solana",
+          "address": "PAPERu8xjrqfjBLj8XG6FCiokuk7pG1GzUbRTYwX1nU",
+          "family": "event",
+          "status": "NO_MARKET_FOUND",
+          "observationQuality": "INSUFFICIENT_DATA",
+          "scoreNeutral": true,
+          "primaryMarket": null,
+          "topMarkets": [],
+          "marketCountObserved": 0,
+          "aggregateObservedLiquidityUsd": 0,
+          "aggregateObservedVolume24hUsd": 0,
+          "executableQuotes": {
+            "status": "NOT_MEASURED_V1",
+            "note": "DEX market snapshots are not executable quotes. Size-aware buy/sell quotes will be added separately."
+          },
+          "source": {
+            "provider": "DexScreener",
+            "endpoint": "https://api.dexscreener.com/token-pairs/v1/solana/PAPERu8xjrqfjBLj8XG6FCiokuk7pG1GzUbRTYwX1nU"
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "generatedAt": "2026-12-11T20:35:27.980Z",
+      "status": "PARTIAL",
+      "scoreNeutral": true,
+      "purpose": "Cross-chain factual market observation for PNDC, PORK, wPOND and PAPER. No trading recommendation or Radar score impact.",
+      "coverage": {
+        "requested": 4,
+        "observed": 3,
+        "ethereum": 2,
+        "solana": 1
+      },
+      "tokens": [
+        {
+          "id": "pndc",
+          "symbol": "PNDC",
+          "name": "Pond Coin",
+          "chain": "ethereum",
+          "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+          "family": "core",
+          "status": "OBSERVED",
+          "observationQuality": "MARKET_SNAPSHOT",
+          "scoreNeutral": true,
+          "primaryMarket": {
+            "dexId": "uniswap",
+            "pairAddress": "0xc64350c0eab6faeD8f17CC2CDff0761C53fb4152",
+            "url": "https://dexscreener.com/ethereum/0xc64350c0eab6faed8f17cc2cdff0761c53fb4152",
+            "baseToken": {
+              "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+              "symbol": "PNDC",
+              "name": "Pond Coin"
+            },
+            "quoteToken": {
+              "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+              "symbol": "WETH",
+              "name": "Wrapped Ether"
+            },
+            "priceNative": 1.788e-11,
+            "priceUsd": 2.581e-8,
+            "liquidityUsd": 30879.8,
+            "fdv": 10861672,
+            "marketCap": 10861672,
+            "volume": {
+              "m5": null,
+              "h1": 6.44,
+              "h6": 258.11,
+              "h24": 752.41
+            },
+            "priceChangePct": {
+              "m5": null,
+              "h1": 0.29,
+              "h6": 6.47,
+              "h24": 3.41
+            },
+            "transactions": {
+              "m5": {
+                "buys": 0,
+                "sells": 0
+              },
+              "h1": {
+                "buys": 1,
+                "sells": 1
+              },
+              "h6": {
+                "buys": 5,
+                "sells": 3
+              },
+              "h24": {
+                "buys": 12,
+                "sells": 13
+              }
+            },
+            "pairCreatedAt": 1691195663000
+          },
+          "topMarkets": [
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xc64350c0eab6faeD8f17CC2CDff0761C53fb4152",
+              "url": "https://dexscreener.com/ethereum/0xc64350c0eab6faed8f17cc2cdff0761c53fb4152",
+              "baseToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "quoteToken": {
+                "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+                "symbol": "WETH",
+                "name": "Wrapped Ether"
+              },
+              "priceNative": 1.788e-11,
+              "priceUsd": 2.581e-8,
+              "liquidityUsd": 30879.8,
+              "fdv": 10861672,
+              "marketCap": 10861672,
+              "volume": {
+                "m5": null,
+                "h1": 6.44,
+                "h6": 258.11,
+                "h24": 752.41
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": 0.29,
+                "h6": 6.47,
+                "h24": 3.41
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 1,
+                  "sells": 1
+                },
+                "h6": {
+                  "buys": 5,
+                  "sells": 3
+                },
+                "h24": {
+                  "buys": 12,
+                  "sells": 13
+                }
+              },
+              "pairCreatedAt": 1691195663000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0x4e3e944cac53e85d7c2b3bdfa3621c4a306de19c98e46494fa7477cd14e9e7a2",
+              "url": "https://dexscreener.com/ethereum/0x4e3e944cac53e85d7c2b3bdfa3621c4a306de19c98e46494fa7477cd14e9e7a2",
+              "baseToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "quoteToken": {
+                "address": "0x0000000000000000000000000000000000000000",
+                "symbol": "ETH",
+                "name": "Ether"
+              },
+              "priceNative": 1.784e-11,
+              "priceUsd": 2.572e-8,
+              "liquidityUsd": 11043.08,
+              "fdv": 10820269,
+              "marketCap": 10820269,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 177.37,
+                "h24": 558.32
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 5.2,
+                "h24": 3.26
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 4,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 9,
+                  "sells": 7
+                }
+              },
+              "pairCreatedAt": 1742204519000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xe8ea96efbe7b8e393159d5baa2b7c8e9a4d2304d6bb3e9f08f8f25a5499dad38",
+              "url": "https://dexscreener.com/ethereum/0xe8ea96efbe7b8e393159d5baa2b7c8e9a4d2304d6bb3e9f08f8f25a5499dad38",
+              "baseToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "quoteToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "priceNative": 3.2505,
+              "priceUsd": 2.543e-8,
+              "liquidityUsd": 5516.78,
+              "fdv": 10701358,
+              "marketCap": 10701358,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 118.95,
+                "h24": 414.08
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 2.9,
+                "h24": 1.06
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 2,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 3,
+                  "sells": 9
+                }
+              },
+              "pairCreatedAt": 1738358291000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xc026eB864dc9F9E820e010DdeeEB3c7cBaEbf365",
+              "url": "https://dexscreener.com/ethereum/0xc026eb864dc9f9e820e010ddeeeb3c7cbaebf365",
+              "baseToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "quoteToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "priceNative": 3.2538,
+              "priceUsd": 2.548e-8,
+              "liquidityUsd": 5365.15,
+              "fdv": 10721758,
+              "marketCap": 10721758,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 22.09,
+                "h24": 85.37
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 2.21,
+                "h24": 1.76
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 1,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 3,
+                  "sells": 5
+                }
+              },
+              "pairCreatedAt": 1706601083000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0x45393A85bC48798C48d19EaA61fF6B0b3aadB490",
+              "url": "https://dexscreener.com/ethereum/0x45393a85bc48798c48d19eaa61ff6b0b3aadb490",
+              "baseToken": {
+                "address": "0xfF541139c60bB38CE2159A13d656f0f38aA96ff4",
+                "symbol": "DI",
+                "name": "Degen Index"
+              },
+              "quoteToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "priceNative": 10741.1948,
+              "priceUsd": 0.0002765,
+              "liquidityUsd": 1628.5,
+              "fdv": 27652,
+              "marketCap": 27652,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 17.14,
+                "h24": 40.02
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 3.51,
+                "h24": 2.5
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 1,
+                  "sells": 2
+                },
+                "h24": {
+                  "buys": 4,
+                  "sells": 3
+                }
+              },
+              "pairCreatedAt": 1696396463000
+            }
+          ],
+          "marketCountObserved": 12,
+          "aggregateObservedLiquidityUsd": 55638.44,
+          "aggregateObservedVolume24hUsd": 1918.4199999999996,
+          "executableQuotes": {
+            "status": "NOT_MEASURED_V1",
+            "note": "DEX market snapshots are not executable quotes. Size-aware buy/sell quotes will be added separately."
+          },
+          "source": {
+            "provider": "DexScreener",
+            "endpoint": "https://api.dexscreener.com/token-pairs/v1/ethereum/0x423f4e6138E475D85CF7Ea071AC92097Ed631eea"
+          }
+        },
+        {
+          "id": "pork",
+          "symbol": "PORK",
+          "name": "PepeFork",
+          "chain": "ethereum",
+          "address": "0xb9f599ce614feb2e1bbe58f180f370d05b39344e",
+          "family": "core",
+          "status": "OBSERVED",
+          "observationQuality": "MARKET_SNAPSHOT",
+          "scoreNeutral": true,
+          "primaryMarket": {
+            "dexId": "uniswap",
+            "pairAddress": "0x331399c614cA67DEe86733E5A2FBA40DbB16827c",
+            "url": "https://dexscreener.com/ethereum/0x331399c614ca67dee86733e5a2fba40dbb16827c",
+            "baseToken": {
+              "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+              "symbol": "PORK",
+              "name": "PepeFork"
+            },
+            "quoteToken": {
+              "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+              "symbol": "WETH",
+              "name": "Wrapped Ether"
+            },
+            "priceNative": 5.435e-12,
+            "priceUsd": 7.832e-9,
+            "liquidityUsd": 153388.25,
+            "fdv": 3041979,
+            "marketCap": 3295233,
+            "volume": {
+              "m5": null,
+              "h1": null,
+              "h6": 101.7,
+              "h24": 341.47
+            },
+            "priceChangePct": {
+              "m5": null,
+              "h1": null,
+              "h6": 3.25,
+              "h24": 2.66
+            },
+            "transactions": {
+              "m5": {
+                "buys": 0,
+                "sells": 0
+              },
+              "h1": {
+                "buys": 0,
+                "sells": 0
+              },
+              "h6": {
+                "buys": 3,
+                "sells": 1
+              },
+              "h24": {
+                "buys": 9,
+                "sells": 10
+              }
+            },
+            "pairCreatedAt": 1706595743000
+          },
+          "topMarkets": [
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0x331399c614cA67DEe86733E5A2FBA40DbB16827c",
+              "url": "https://dexscreener.com/ethereum/0x331399c614ca67dee86733e5a2fba40dbb16827c",
+              "baseToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "quoteToken": {
+                "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+                "symbol": "WETH",
+                "name": "Wrapped Ether"
+              },
+              "priceNative": 5.435e-12,
+              "priceUsd": 7.832e-9,
+              "liquidityUsd": 153388.25,
+              "fdv": 3041979,
+              "marketCap": 3295233,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 101.7,
+                "h24": 341.47
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 3.25,
+                "h24": 2.66
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 3,
+                  "sells": 1
+                },
+                "h24": {
+                  "buys": 9,
+                  "sells": 10
+                }
+              },
+              "pairCreatedAt": 1706595743000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xd009a8caca18d542f8971cd343288965e6e61a544f16b52acd046e906480c8bc",
+              "url": "https://dexscreener.com/ethereum/0xd009a8caca18d542f8971cd343288965e6e61a544f16b52acd046e906480c8bc",
+              "baseToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "quoteToken": {
+                "address": "0x0000000000000000000000000000000000000000",
+                "symbol": "ETH",
+                "name": "Ether"
+              },
+              "priceNative": 5.43e-12,
+              "priceUsd": 7.825e-9,
+              "liquidityUsd": 91357.05,
+              "fdv": 3039234,
+              "marketCap": 3292260,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 365.9,
+                "h24": 1970.3
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 1.07,
+                "h24": 1.23
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 3,
+                  "sells": 4
+                },
+                "h24": {
+                  "buys": 11,
+                  "sells": 22
+                }
+              },
+              "pairCreatedAt": 1739128607000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xe8ea96efbe7b8e393159d5baa2b7c8e9a4d2304d6bb3e9f08f8f25a5499dad38",
+              "url": "https://dexscreener.com/ethereum/0xe8ea96efbe7b8e393159d5baa2b7c8e9a4d2304d6bb3e9f08f8f25a5499dad38",
+              "baseToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "quoteToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "priceNative": 3.2505,
+              "priceUsd": 2.543e-8,
+              "liquidityUsd": 5516.78,
+              "fdv": 10701358,
+              "marketCap": 10701358,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 118.95,
+                "h24": 414.08
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 2.9,
+                "h24": 1.06
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 2,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 3,
+                  "sells": 9
+                }
+              },
+              "pairCreatedAt": 1738358291000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xc026eB864dc9F9E820e010DdeeEB3c7cBaEbf365",
+              "url": "https://dexscreener.com/ethereum/0xc026eb864dc9f9e820e010ddeeeb3c7cbaebf365",
+              "baseToken": {
+                "address": "0x423f4e6138E475D85CF7Ea071AC92097Ed631eea",
+                "symbol": "PNDC",
+                "name": "Pond Coin"
+              },
+              "quoteToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "priceNative": 3.2538,
+              "priceUsd": 2.548e-8,
+              "liquidityUsd": 5365.15,
+              "fdv": 10721758,
+              "marketCap": 10721758,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 22.09,
+                "h24": 85.37
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 2.21,
+                "h24": 1.76
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 1,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 3,
+                  "sells": 5
+                }
+              },
+              "pairCreatedAt": 1706601083000
+            },
+            {
+              "dexId": "uniswap",
+              "pairAddress": "0xc47C20F194c4dEde0Fb63fa4e29bcC04B37C778A",
+              "url": "https://dexscreener.com/ethereum/0xc47c20f194c4dede0fb63fa4e29bcc04b37c778a",
+              "baseToken": {
+                "address": "0xb9f599ce614Feb2e1BBe58F180F370D05b39344E",
+                "symbol": "PORK",
+                "name": "PepeFork"
+              },
+              "quoteToken": {
+                "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+                "symbol": "WETH",
+                "name": "Wrapped Ether"
+              },
+              "priceNative": 5.439e-12,
+              "priceUsd": 7.873e-9,
+              "liquidityUsd": 194.2,
+              "fdv": 3057668,
+              "marketCap": 3312229,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 2.05,
+                "h24": 5.55
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": 4.3,
+                "h24": 0.39
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 1,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 2,
+                  "sells": 2
+                }
+              },
+              "pairCreatedAt": 1706805923000
+            }
+          ],
+          "marketCountObserved": 6,
+          "aggregateObservedLiquidityUsd": 255837.00999999998,
+          "aggregateObservedVolume24hUsd": 2817.0099999999998,
+          "executableQuotes": {
+            "status": "NOT_MEASURED_V1",
+            "note": "DEX market snapshots are not executable quotes. Size-aware buy/sell quotes will be added separately."
+          },
+          "source": {
+            "provider": "DexScreener",
+            "endpoint": "https://api.dexscreener.com/token-pairs/v1/ethereum/0xb9f599ce614feb2e1bbe58f180f370d05b39344e"
+          }
+        },
+        {
+          "id": "wpond",
+          "symbol": "wPOND",
+          "name": "POND COIN - WARPED",
+          "chain": "solana",
+          "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+          "family": "core",
+          "status": "OBSERVED",
+          "observationQuality": "MARKET_SNAPSHOT",
+          "scoreNeutral": true,
+          "primaryMarket": {
+            "dexId": "raydium",
+            "pairAddress": "HdM9481g5mXApUUsMSMxwVcRVcTde7nqLjGsgqMMf4P2",
+            "url": "https://dexscreener.com/solana/hdm9481g5mxapuusmsmxwvcrvctde7nqljgsgqmmf4p2",
+            "baseToken": {
+              "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+              "symbol": "wPOND",
+              "name": "POND COIN - WARPED"
+            },
+            "quoteToken": {
+              "address": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "name": "Wrapped SOL"
+            },
+            "priceNative": 8.631e-10,
+            "priceUsd": 4.839e-8,
+            "liquidityUsd": 24231.53,
+            "fdv": 1344139,
+            "marketCap": 1344139,
+            "volume": {
+              "m5": 1.11,
+              "h1": 3.25,
+              "h6": 279.75,
+              "h24": 1687.89
+            },
+            "priceChangePct": {
+              "m5": 0.05,
+              "h1": -1.07,
+              "h6": -2.78,
+              "h24": -3.85
+            },
+            "transactions": {
+              "m5": {
+                "buys": 2,
+                "sells": 0
+              },
+              "h1": {
+                "buys": 4,
+                "sells": 0
+              },
+              "h6": {
+                "buys": 8,
+                "sells": 6
+              },
+              "h24": {
+                "buys": 36,
+                "sells": 35
+              }
+            },
+            "pairCreatedAt": 1728504877000
+          },
+          "topMarkets": [
+            {
+              "dexId": "raydium",
+              "pairAddress": "HdM9481g5mXApUUsMSMxwVcRVcTde7nqLjGsgqMMf4P2",
+              "url": "https://dexscreener.com/solana/hdm9481g5mxapuusmsmxwvcrvctde7nqljgsgqmmf4p2",
+              "baseToken": {
+                "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+                "symbol": "wPOND",
+                "name": "POND COIN - WARPED"
+              },
+              "quoteToken": {
+                "address": "So11111111111111111111111111111111111111112",
+                "symbol": "SOL",
+                "name": "Wrapped SOL"
+              },
+              "priceNative": 8.631e-10,
+              "priceUsd": 4.839e-8,
+              "liquidityUsd": 24231.53,
+              "fdv": 1344139,
+              "marketCap": 1344139,
+              "volume": {
+                "m5": 1.11,
+                "h1": 3.25,
+                "h6": 279.75,
+                "h24": 1687.89
+              },
+              "priceChangePct": {
+                "m5": 0.05,
+                "h1": -1.07,
+                "h6": -2.78,
+                "h24": -3.85
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 2,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 4,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 8,
+                  "sells": 6
+                },
+                "h24": {
+                  "buys": 36,
+                  "sells": 35
+                }
+              },
+              "pairCreatedAt": 1728504877000
+            },
+            {
+              "dexId": "meteora",
+              "pairAddress": "GMyf2rWMyyGQFKsBMqE8AmsoNLhJCQsf1CYJG3GhYU6g",
+              "url": "https://dexscreener.com/solana/gmyf2rwmyygqfksbmqe8amsonlhjcqsf1cyjg3ghyu6g",
+              "baseToken": {
+                "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+                "symbol": "wPOND",
+                "name": "POND COIN - WARPED"
+              },
+              "quoteToken": {
+                "address": "So11111111111111111111111111111111111111112",
+                "symbol": "SOL",
+                "name": "Wrapped SOL"
+              },
+              "priceNative": 8.627e-10,
+              "priceUsd": 4.851e-8,
+              "liquidityUsd": 1608.98,
+              "fdv": 1347458,
+              "marketCap": 1347458,
+              "volume": {
+                "m5": null,
+                "h1": 0.22,
+                "h6": 4.63,
+                "h24": 32.07
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": -0.84,
+                "h6": -3.42,
+                "h24": -2.87
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 1,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 5,
+                  "sells": 1
+                },
+                "h24": {
+                  "buys": 7,
+                  "sells": 41
+                }
+              },
+              "pairCreatedAt": 1781407577000
+            },
+            {
+              "dexId": "meteora",
+              "pairAddress": "4Hj64HZw7DVNUGe17PDiNcgRSm1AXuMJ1va2D7Ja2zGx",
+              "url": "https://dexscreener.com/solana/4hj64hzw7dvnuge17pdincgrsm1axumj1va2d7ja2zgx",
+              "baseToken": {
+                "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+                "symbol": "wPOND",
+                "name": "POND COIN - WARPED"
+              },
+              "quoteToken": {
+                "address": "So11111111111111111111111111111111111111112",
+                "symbol": "SOL",
+                "name": "Wrapped SOL"
+              },
+              "priceNative": 8.587e-10,
+              "priceUsd": 4.873e-8,
+              "liquidityUsd": 653.19,
+              "fdv": 1353858,
+              "marketCap": 1353858,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 2.45,
+                "h24": 12.74
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": -2.35,
+                "h24": -2.68
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 0,
+                  "sells": 1
+                },
+                "h24": {
+                  "buys": 4,
+                  "sells": 3
+                }
+              },
+              "pairCreatedAt": 1742780879000
+            },
+            {
+              "dexId": "raydium",
+              "pairAddress": "4dZYxq34pbhawy5aPPHYnMeBjUNeS6LXrKTnhHPKSMSB",
+              "url": "https://dexscreener.com/solana/4dzyxq34pbhawy5apphynmebjunes6lxrktnhhpksmsb",
+              "baseToken": {
+                "address": "GoGoxxkBetBo4EYsHWhiyStVYkvbsAKdrp6dBpcy8a9E",
+                "symbol": "GOGO",
+                "name": "Gogo the Dragon"
+              },
+              "quoteToken": {
+                "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+                "symbol": "wPOND",
+                "name": "POND COIN - WARPED"
+              },
+              "priceNative": 0.001342,
+              "priceUsd": 6.493e-11,
+              "liquidityUsd": 408.06,
+              "fdv": 6492,
+              "marketCap": 6492,
+              "volume": {
+                "m5": null,
+                "h1": 0.15,
+                "h6": 0.23,
+                "h24": 4.47
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": -1.11,
+                "h6": -1.05,
+                "h24": -6.6
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 1,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 2,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 4,
+                  "sells": 8
+                }
+              },
+              "pairCreatedAt": 1729454994000
+            },
+            {
+              "dexId": "raydium",
+              "pairAddress": "D5bcacry1J8PjYkE6Q4XY5YPqKfDVRSi6L4CxnwMcDP7",
+              "url": "https://dexscreener.com/solana/d5bcacry1j8pjyke6q4xy5ypqkfdvrsi6l4cxnwmcdp7",
+              "baseToken": {
+                "address": "21Dt6Ne2tQ8wQ5j6G2zahtF1tskJqRmtSaaSwXjyBJVz",
+                "symbol": "PEPE",
+                "name": "PEPE DIAMOND"
+              },
+              "quoteToken": {
+                "address": "3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
+                "symbol": "wPOND",
+                "name": "POND COIN - WARPED"
+              },
+              "priceNative": 1236.7753,
+              "priceUsd": 0.00006031,
+              "liquidityUsd": 328.39,
+              "fdv": 59052,
+              "marketCap": 59052,
+              "volume": {
+                "m5": null,
+                "h1": null,
+                "h6": 3.49,
+                "h24": 22.11
+              },
+              "priceChangePct": {
+                "m5": null,
+                "h1": null,
+                "h6": -3.74,
+                "h24": -4.56
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h1": {
+                  "buys": 0,
+                  "sells": 0
+                },
+                "h6": {
+                  "buys": 2,
+                  "sells": 0
+                },
+                "h24": {
+                  "buys": 2,
+                  "sells": 4
+                }
+              },
+              "pairCreatedAt": 1742504120000
+            }
+          ],
+          "marketCountObserved": 9,
+          "aggregateObservedLiquidityUsd": 27368.329999999998,
+          "aggregateObservedVolume24hUsd": 1761.04,
           "executableQuotes": {
             "status": "NOT_MEASURED_V1",
             "note": "DEX market snapshots are not executable quotes. Size-aware buy/sell quotes will be added separately."
