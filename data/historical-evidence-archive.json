@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T19:35:42.276Z",
+  "updatedAt": "2026-12-17T20:35:27.392Z",
   "capacity": 720,
-  "entryCount": 640,
+  "entryCount": 641,
   "firstObservedAt": "2026-11-23T09:39:47.090Z",
-  "lastObservedAt": "2026-12-17T19:35:42.209Z",
-  "exactSweepCount": 640,
-  "latestSnapshotId": "2026-12-17_193514",
+  "lastObservedAt": "2026-12-17T20:35:27.340Z",
+  "exactSweepCount": 641,
+  "latestSnapshotId": "2026-12-17_203459",
   "entries": [
     {
       "id": "2026-11-23_093920__2026-11-23T09:39:47.090Z",
@@ -68399,6 +68399,209 @@
             "probeReason": null,
             "transition": "FIRST_OBSERVED",
             "lastLiveAt": "2026-12-17T19:35:32.534Z",
+            "liveTransitions": 0
+          }
+        ],
+        "unlockedFlags": [],
+        "activatedRoutes": []
+      },
+      "onchain": {
+        "available": true,
+        "fresh": true,
+        "movement": false,
+        "newExternalTransfers": 0,
+        "newExternalRecipients": 0,
+        "recipientLedger": {
+          "totalRecipients": 0,
+          "totalTransfers": 0,
+          "totalWPOND": 0,
+          "newTransfersThisSweep": 0,
+          "newRecipientsThisSweep": 0,
+          "lastObservedAt": null
+        },
+        "chainSummary": {
+          "checkedAt": null,
+          "status": "LIVE"
+        }
+      },
+      "provenance": {
+        "mode": "EXACT_SWEEP_ARCHIVE",
+        "sourceFiles": [
+          "latest.json",
+          "activation-timeline.json",
+          "activation-decision.json",
+          "chain-intelligence.json",
+          "reward-recipients.json",
+          "route-api-intelligence.json"
+        ],
+        "note": "This row preserves the decision inputs and observed evidence available during this exact sweep. It is suitable for future replay/calibration without reconstructing missing historical state."
+      }
+    },
+    {
+      "id": "2026-12-17_203459__2026-12-17T20:35:27.340Z",
+      "snapshotId": "2026-12-17_203459",
+      "generatedAt": "2026-12-17T20:35:27.340Z",
+      "scores": {
+        "radar": 118,
+        "semantic": 14,
+        "correlation": 8,
+        "evidenceConfidence": 76,
+        "activationTimeline": 38,
+        "decisionStrength": 49
+      },
+      "states": {
+        "decision": "RUNTIME_ACTIVATION",
+        "decisionSeverity": "HIGH",
+        "activationTimeline": "SURFACE_TRANSITION",
+        "featureActivation": "BUNDLE_SURFACE_DRIFT",
+        "correlation": "ISOLATED",
+        "onchain": "QUIET"
+      },
+      "gates": {
+        "activationTransition": true,
+        "runtimeEvidence": true,
+        "distributionEvidence": false,
+        "domainCount": 2,
+        "highConfidenceEvidence": 0
+      },
+      "evidence": {
+        "recentDomains": [
+          "semantic",
+          "route"
+        ],
+        "recentEvents": [
+          {
+            "type": "SEMANTIC_MATERIAL_CHANGE",
+            "domain": "semantic",
+            "subject": "first-party-bundles",
+            "seenAt": "2026-12-17T19:35:41.720Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          },
+          {
+            "type": "ROUTE_DORMANT_TO_LIVE",
+            "domain": "route",
+            "subject": "/rewards",
+            "seenAt": "2026-12-17T19:35:32.534Z",
+            "status": 200,
+            "confidence": null,
+            "sourceClass": null
+          },
+          {
+            "type": "ROUTE_LIVE_TO_DORMANT",
+            "domain": "route",
+            "subject": "/max",
+            "seenAt": "2026-12-17T19:35:32.534Z",
+            "status": 404,
+            "confidence": null,
+            "sourceClass": null
+          },
+          {
+            "type": "ROUTE_LIVE_TO_DORMANT",
+            "domain": "route",
+            "subject": "/publicgoods",
+            "seenAt": "2026-12-17T19:35:32.534Z",
+            "status": 404,
+            "confidence": null,
+            "sourceClass": null
+          }
+        ],
+        "strongestEvidence": [
+          {
+            "type": "ROUTE_DORMANT_TO_LIVE",
+            "domain": "route",
+            "subject": "/rewards",
+            "seenAt": "2026-12-17T19:35:32.534Z",
+            "status": null,
+            "confidence": 82,
+            "sourceClass": "HTTP_SURFACE_PROBE"
+          },
+          {
+            "type": "ROUTE_LIVE_TO_DORMANT",
+            "domain": "route",
+            "subject": "/max",
+            "seenAt": "2026-12-17T19:35:32.534Z",
+            "status": null,
+            "confidence": 72,
+            "sourceClass": "HTTP_SURFACE_PROBE"
+          },
+          {
+            "type": "ROUTE_LIVE_TO_DORMANT",
+            "domain": "route",
+            "subject": "/publicgoods",
+            "seenAt": "2026-12-17T19:35:32.534Z",
+            "status": null,
+            "confidence": 72,
+            "sourceClass": "HTTP_SURFACE_PROBE"
+          },
+          {
+            "type": "SEMANTIC_MATERIAL_CHANGE",
+            "domain": "semantic",
+            "subject": "first-party-bundles",
+            "seenAt": "2026-12-17T19:35:41.720Z",
+            "status": null,
+            "confidence": 58,
+            "sourceClass": "STATIC_BUNDLE_EVIDENCE"
+          }
+        ],
+        "newTimelineEvents": [],
+        "semanticHighValueEvidence": [],
+        "semanticReasons": [
+          "0 changed, 5 added, 5 removed bundles."
+        ],
+        "correlationDomains": {
+          "api": false,
+          "backend": false,
+          "semantic": false,
+          "webSurface": true,
+          "onchain": false,
+          "distributor": false,
+          "recipients": false
+        },
+        "temporalSequence": [
+          "webSurface",
+          "api",
+          "semantic"
+        ]
+      },
+      "surfaces": {
+        "dormantToLive": [],
+        "liveToDormant": [],
+        "freshDiscoveries": [],
+        "liveApiRoutes": [
+          {
+            "key": "API:/api/ai/context/memory/v2",
+            "kind": "API",
+            "route": "/api/ai/context/memory/v2",
+            "firstSeenAt": "2026-11-23T09:39:41.171Z",
+            "lastSeenAt": "2026-12-17T20:35:20.895Z",
+            "lastSnapshotId": "2026-12-17_203459",
+            "lastStatus": 405,
+            "live": true,
+            "exists": true,
+            "probed": true,
+            "probeMethod": "HEAD",
+            "probeReason": null,
+            "transition": "STILL_LIVE",
+            "lastLiveAt": "2026-12-17T20:35:20.895Z",
+            "liveTransitions": 0
+          },
+          {
+            "key": "API:/api/ai/trigger",
+            "kind": "API",
+            "route": "/api/ai/trigger",
+            "firstSeenAt": "2026-12-17T19:35:32.534Z",
+            "lastSeenAt": "2026-12-17T20:35:20.895Z",
+            "lastSnapshotId": "2026-12-17_203459",
+            "lastStatus": 405,
+            "live": true,
+            "exists": true,
+            "probed": true,
+            "probeMethod": "HEAD",
+            "probeReason": null,
+            "transition": "STILL_LIVE",
+            "lastLiveAt": "2026-12-17T20:35:20.895Z",
             "liveTransitions": 0
           }
         ],
