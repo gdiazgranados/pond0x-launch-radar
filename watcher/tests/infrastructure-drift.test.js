@@ -54,3 +54,26 @@ test("on-chain reward transfers are independent context, never proof of miner ac
   assert.equal(report.miningCoverage.state, "NO_MINER_SIGNAL");
   assert.match(report.chainContext.relationship,/neither miners/);
 });
+
+test("flat peer aggregate is bounded, historical and not miner evidence",()=>{
+  const traffic={flatMessages:19,withSignatureField:10,reportedPeersMin:1463,reportedPeersMax:1463,signature:"never-retain"};
+  const obs={...idle,generatedAt:time,visibility:"FLAT_PEER_TRAFFIC_ONLY",flatPeerTraffic:traffic};
+  const first=buildReport({routes:[mining()],observatory:obs,checkedAt:time});
+  assert.equal(first.miningCoverage.state,"NO_MINER_SIGNAL");
+  assert.equal(first.peerTrafficHistory[0].reportedPeersMax,1463);
+  assert.doesNotMatch(JSON.stringify(first),/never-retain/);
+  const nextAt=new Date(Date.parse(time)+3600000).toISOString();
+  const next=buildReport({routes:[mining()],observatory:{...obs,generatedAt:nextAt},checkedAt:nextAt,previous:first});
+  assert.equal(next.peerTrafficHistory.length,2);
+  const duplicate=buildReport({routes:[mining()],observatory:{...obs,generatedAt:nextAt},checkedAt:nextAt,previous:next});
+  assert.equal(duplicate.peerTrafficHistory.length,2);
+  const unavailable=buildReport({routes:[mining()],observatory:{...obs,subscriptionConfirmed:false},checkedAt:nextAt,previous:next});
+  assert.equal(unavailable.miningCoverage.observatory.flatPeerTraffic,null);
+  assert.equal(unavailable.peerTrafficHistory.length,2);
+});
+test("reject inconsistent counters and stale snapshots",()=>{
+  const obs={...idle,generatedAt:time,flatPeerTraffic:{flatMessages:1,withSignatureField:2,reportedPeersMin:3,reportedPeersMax:1}};
+  assert.equal(buildReport({routes:[mining()],observatory:obs,checkedAt:time}).peerTrafficHistory.length,0);
+  const stale={...obs,flatPeerTraffic:{flatMessages:1,withSignatureField:1,reportedPeersMin:3,reportedPeersMax:3}};
+  assert.equal(buildReport({routes:[mining()],observatory:stale,checkedAt:"2026-12-18T15:00:00Z"}).peerTrafficHistory.length,0);
+});

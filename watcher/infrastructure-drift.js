@@ -2,7 +2,7 @@
 
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { PUBLIC_ROUTES, summarizeRoute, buildReport } = require("./lib/infrastructure-drift");
+const { PUBLIC_ROUTES, summarizeRoute, buildReport, normalizeFlatPeerTraffic } = require("./lib/infrastructure-drift");
 
 const TARGET_ORIGIN = "https://www.pond0x.com";
 const OBSERVATORY = "https://pond0x-blockchain-graph-three.vercel.app/api/miners";
@@ -44,7 +44,8 @@ async function observeObservatory() {
     if (!Number.isFinite(age) || age < -120000 || age > 120000 || typeof data.status !== "string") return null;
     return { status: data.status, subscriptionConfirmed: data.subscriptionConfirmed,
       observedMinerSignals: data.observedMinerSignals, generatedAt: data.generatedAt,
-      visibility: typeof data.visibility === "string" ? data.visibility : null };
+      visibility: typeof data.visibility === "string" ? data.visibility : null,
+      flatPeerTraffic: normalizeFlatPeerTraffic(data.diagnostics?.flatPeerTraffic) };
   } catch { return null; }
 }
 
