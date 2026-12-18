@@ -1,4 +1,5 @@
 "use strict";
+const { buildNetworkIntelligence } = require("./network-intelligence");
 
 // Retain only protocol, host, and route template; never query strings, credentials,
 // fragments, WebSocket frames, cookie headers, wallet addresses, or full page text.
@@ -119,7 +120,7 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
   return {
     schemaVersion: 1, checkedAt, status, baselineAt: previous?.checkedAt || null,
     scope: "Unauthenticated public route observations; changes are not proof of infrastructure or contract migration.",
-    routes, chainContext, peerTrafficHistory: peers.history, legacyRoutes: LEGACY_ROUTES, changes: observedChanges,
+    routes, chainContext, networkIntelligence: buildNetworkIntelligence({observatory,peers,chain,previous,checkedAt}), peerTrafficHistory: peers.history, legacyRoutes: LEGACY_ROUTES, changes: observedChanges,
     miningCoverage: { state: coverageState, consecutiveSilentSweeps: silentSamples, reasons,
       observatory: observatory ? {
         status: observatory.status, subscriptionConfirmed: observatory.subscriptionConfirmed === true,

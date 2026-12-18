@@ -5,6 +5,7 @@ on:
     paths:
       - 'watcher/infrastructure-drift.js'
       - 'watcher/lib/infrastructure-drift.js'
+      - 'watcher/lib/network-intelligence.js'
       - '.github/workflows/infrastructure-preview.yml'
 
 permissions:
@@ -31,7 +32,7 @@ jobs:
         run: node watcher/infrastructure-drift.js
       - name: Summarize preview
         run: |
-          node -e 'const report = require("./public/data/infrastructure-drift.json"); console.log(JSON.stringify({checkedAt:report.checkedAt,status:report.status,routes:report.routes.map(({route,documentStatus,complete,walletGate,version,apiEndpoints,socketOrigins})=>({route,documentStatus,complete,walletGate,version,apiCount:apiEndpoints.length,socketOriginCount:socketOrigins.length})),miningCoverage:report.miningCoverage}, null, 2));'
+          node -e 'const report = require("./public/data/infrastructure-drift.json"); console.log(JSON.stringify({checkedAt:report.checkedAt,status:report.status,routes:report.routes.map(({route,documentStatus,complete,walletGate,version,apiEndpoints,socketOrigins})=>({route,documentStatus,complete,walletGate,version,apiCount:apiEndpoints.length,socketOriginCount:socketOrigins.length})),miningCoverage:report.miningCoverage,networkIntelligence:report.networkIntelligence,peerTrafficHistory:report.peerTrafficHistory}, null, 2));'
       - name: Retain sanitized diagnostic baseline
         uses: actions/upload-artifact@v4
         with:
