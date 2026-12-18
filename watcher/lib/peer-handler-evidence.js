@@ -74,3 +74,64 @@ function inspectPeerHandler(source, ts = require("typescript")) {
   return results;
 }
 module.exports={inspectPeerHandler};
+
+// Inspect bounded public syntax, not raw code or runtime values. Co-located
+// fields may describe an unrelated object; only report fixed property names.
+function inspectIdentityContract(source, ts = require("typescript")) {
+  const sf = ts.createSourceFile("public-mining.js", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const vocabulary = ["sig","publicKey","id","key","hash","hashrate","tx","reward","boost","status","peers"];
+  const fixed = new Set(vocabulary);
+  const strong = /\b(?:xMiner|peersx|peer_hash_validation|check_progress|submit_hash|peer_join|rig_initialized)\b/i;
+  const shapes = new Map();
+  const maxShapes=24;
+  let overflow=0;
+  const directTriple={object_literal:0,binding_pattern:0,nearMiningMarker:0};
+  const name=n=>n&&(ts.isIdentifier(n)||ts.isStringLiteral(n))?n.text:null;
+  function mark(kind, fields, node) {
+    const present=vocabulary.filter(x=>fields.has(x));
+    if(present.length<2 || !(fields.has("sig")||fields.has("publicKey")||(fields.has("key")&&fields.has("hash"))))return;
+    // Nearby mentions are evidence of source proximity, not dataflow.
+    const from=Math.max(0,node.getStart(sf)-1200),to=Math.min(source.length,node.end+1200);
+    const miningContext=strong.test(source.slice(from,to));
+    if(fields.has("sig")&&fields.has("publicKey")&&fields.has("id")){directTriple[kind]++;if(miningContext)directTriple.nearMiningMarker++;}
+    const key=kind+":"+present.join(",")+":"+miningContext;
+    const old=shapes.get(key);
+    if(old)old.count++;
+    else if(shapes.size<maxShapes)shapes.set(key,{kind,fields:present,miningContext,count:1});
+    else overflow++;
+  }
+  function visit(n){
+    if(ts.isObjectLiteralExpression(n)){
+      const fields=new Set();
+      for(const p of n.properties){
+        // Ignore spread, methods and computed names. These are explicit fields.
+        if(!ts.isPropertyAssignment(p)&&!ts.isShorthandPropertyAssignment(p))continue;
+        const field=name(p.name);if(fixed.has(field))fields.add(field);
+      }
+      mark("object_literal",fields,n);
+    }
+    if(ts.isObjectBindingPattern(n)){
+      const fields=new Set();
+      for(const p of n.elements){
+        if(p.dotDotDotToken)continue;
+        const field=name(p.propertyName||p.name);if(fixed.has(field))fields.add(field);
+      }
+      mark("binding_pattern",fields,n);
+    }
+    ts.forEachChild(n,visit);
+  }
+  visit(sf);
+  return {shapes:[...shapes.values()],overflow,directTriple};
+}
+// Fixed markers only: an exact source mention is not import, execution,
+// network or software-lineage evidence. Nothing outside the allowlist is saved.
+function technologyMarkers(source){
+  return {
+    magma:/\bmagma\b/i.test(source),
+    magmaLayer:/\bmagmalayer\b/i.test(source),
+    magmaPackageScope:/@magmalayer\//i.test(source),
+    msvp:/\bmsvp(?:-js)?\b/i.test(source),
+  };
+}
+module.exports.inspectIdentityContract=inspectIdentityContract;
+module.exports.technologyMarkers=technologyMarkers;

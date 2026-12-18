@@ -3,7 +3,7 @@
 const fs = require("node:fs/promises");
 const { chromium } = require("playwright");
 const { summarizeRoute } = require("./lib/infrastructure-drift");
-const { inspectPeerHandler } = require("./lib/peer-handler-evidence");
+const { inspectPeerHandler, inspectIdentityContract, technologyMarkers } = require("./lib/peer-handler-evidence");
 const ORIGIN = "https://www.pond0x.com";
 const MAX_SCRIPTS = 100;
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -86,7 +86,7 @@ function inspect(source) {
       }
     }
   }
-  return {signals,staticMiningApiReferences:[...references].sort(),nearbyMiningPropertyNames:[...fields].sort(),nearbyMiningEventStrings:[...eventLabels].sort(),safeTokenExcerpts:extractSafeFragments(source),peerHandlerEvidence:lower.includes("peersx")?inspectPeerHandler(source):[]};
+  return {signals,staticMiningApiReferences:[...references].sort(),nearbyMiningPropertyNames:[...fields].sort(),nearbyMiningEventStrings:[...eventLabels].sort(),safeTokenExcerpts:extractSafeFragments(source),peerHandlerEvidence:lower.includes("peersx")?inspectPeerHandler(source):[],identityContract:inspectIdentityContract(source)};
 }
 
 async function main() {
@@ -95,6 +95,7 @@ async function main() {
     browser = await chromium.launch({headless:true});
     const page = await browser.newPage();
     const seen = new Set(), pending = [], candidates = [], api = [], sockets = [];
+    const technologyMarkerAssets={magma:0,magmaLayer:0,magmaPackageScope:0,msvp:0};
     let bytes = 0, scriptsRead = 0, skipped = 0;
     page.on("websocket", ws => { if(sockets.length<80) sockets.push(ws.url()); });
     page.on("response", response => {
@@ -113,7 +114,10 @@ async function main() {
           const buf=await response.body();
           if(buf.length>MAX_SCRIPT||bytes+buf.length>MAX_BYTES){skipped++;return;}
           bytes+=buf.length;scriptsRead++;
-          const result=inspect(buf.toString("utf8"));
+          const source=buf.toString("utf8");
+          const markers=technologyMarkers(source);
+          for(const key of Object.keys(technologyMarkerAssets)) if(markers[key])technologyMarkerAssets[key]++;
+          const result=inspect(source);
           if(result)candidates.push({path:u.pathname,...result});
         }catch{skipped++;}
       })());
@@ -129,7 +133,7 @@ async function main() {
       walletGate:/connect (?:your (?:solana )?wallet|wallet) to get started/i.test(text),
       complete:response?.ok()===true&&u.origin===ORIGIN&&u.pathname==="/mining",api,sockets});
     const report={checkedAt:new Date().toISOString(),scope:"Public assets and ordinary logged-out requests only. Static strings and nearby property names do not establish API availability, schema, or mining semantics.",
-      route,scriptsObserved:seen.size,scriptsRead,skipped,bytesScanned:bytes,candidates:candidates.sort((a,b)=>a.path.localeCompare(b.path))};
+      route,scriptsObserved:seen.size,scriptsRead,skipped,bytesScanned:bytes,technologyMarkerAssets,candidates:candidates.sort((a,b)=>a.path.localeCompare(b.path))};
     await fs.writeFile("mining-public-bundle-report.json",JSON.stringify(report,null,2)+"\n");
     console.log(JSON.stringify(report,null,2));
   }finally{await browser?.close().catch(()=>{});}
