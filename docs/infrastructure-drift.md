@@ -1,0 +1,26 @@
+# Pond0x infrastructure continuity audit — 2026-12-18
+
+## Initial evidence (CDMX, UTC-6)
+- Dec 17 19:35:40: historical score 14, build fingerprint identifier 1797537537424.
+- Dec 17 20:35:41: historical score 146, BUNDLE_SURFACE_DRIFT; identifier changed to 1797560121942.
+- Dec 18 02:36:33: score 142, BUNDLE_SURFACE_DRIFT; identifier changed from 1797571855118 to 1797580495959.
+- Dec 18 08:36:41: score 39.75, MEDIUM, 111 captured responses; 88 first-party responses; 6 first-party API responses. The newest historical evidence and latest.json agree.
+- Dec 18 08:43:32–08:43:59: five production Observatory samples, 0 recognized miners / 0 signals; subscription status IDLE. Public Mining showed xMiner v3.1 and required a Solana wallet.
+- Dashboard headline displayed previous evening's score 146 while the heartbeat and historical tape were current.
+
+Source: radar-data/data/history.json and latest.json, retained snapshot 2026-12-18_143613; production UI and Vercel runtime logs. The two earlier raw snapshot directories were unavailable at review time, so the historic comparison uses the producer's retained feature-evidence records. No structural API-response drift was recorded in those selected sweeps. These observations are NOT a confirmed migration, launch, or proof that nobody is mining.
+
+## Changes
+1. Read-only hourly captures of nine current public routes, using independent browser contexts with no wallet/session/credential inputs. Route observations contain sanitized API route templates and WebSocket origins, not request bodies, frame contents or wallet identifiers. An origin change is not automatically a backend migration.
+2. Compare only successful, comparable public captures. A failed or gated observation never proves a service has disappeared. First run creates a baseline; future runs compare with prior report.
+3. Observe the public graph API once per sweep and retain only status, timing and aggregate miner-signal fields. Three recent confirmed-subscription sweeps with zero recognized events create a warning candidate, not a claim about total active miners.
+4. Carry independently reported wPOND distributor activity as context (with a freshness/coverage check). It is NOT a miner-activation or program-migration attribution. Program/transaction-level validation remains separate.
+5. Read fresh API snapshots; select newest valid full snapshot from canonical latest/history, label inconsistency and avoid advertising fully trusted state during mismatch.
+6. Report is published alongside radar-data and displayed by the dashboard. Alert candidates stay observation-only; no Telegram dispatch or production alert policy changes in this PR.
+
+## Validation and rollout
+- Existing hourly workflow invokes the collector after chain intelligence; the step is bounded to three minutes, non-blocking, and does not affect scoring or launch alerts.
+- First successful post-merge sweep is required for a real nine-route comparison. Confirm route coverage, then compare the second sweep.
+- Inspect the Observatory's diagnostic counters after its companion PR is released. If peer broadcasts are present but no recognized schema, obtain redacted schema evidence from public traffic and implement a verified decoder; do not guess alternate channels or credentials.
+- Validate CI and preview before merging; avoid changing production PONDSTREAM_WS_URL until a legitimate public source and message contract are confirmed.
+- No wallet connection, mining activation, on-chain transaction or new Telegram notification is performed.

@@ -16,6 +16,7 @@ import { RecentAlerts } from "./components/radar/RecentAlerts"
 import { TrendGraph } from "./components/radar/TrendGraph"
 import { SentinelPanel } from "./components/radar/SentinelPanel"
 import { ChainIntelligencePanel } from "./components/radar/ChainIntelligencePanel"
+import { InfrastructureDriftPanel } from "./components/radar/InfrastructureDriftPanel"
 import { FeatureActivationPanel } from "./components/radar/FeatureActivationPanel"
 import { MiningIntelligencePanel } from "./components/radar/MiningIntelligencePanel"
 
@@ -197,6 +198,8 @@ function getPriorityMode(data: RadarData | null) {
 export default function Home() {
   const {
     data,
+    infrastructureDrift,
+    snapshotConsistency,
     history,
     alerts,
     loading,
@@ -273,6 +276,10 @@ export default function Home() {
 
   const radarTrust = useMemo(() => {
   const heartbeatState = heartbeat.label
+
+  if (snapshotConsistency?.status && snapshotConsistency.status !== "CONSISTENT") {
+    return { label: "SNAPSHOT MISMATCH", description: "Radar files were published or fetched at different times.", detail: "Showing the newest valid full snapshot; treat mixed data as provisional.", dot: "bg-amber-400", text: "text-amber-400", badge: "border-amber-500/40 bg-amber-500/10 text-amber-300" }
+  }
 
   const webObservabilityState =
     current?.observability?.status || "UNKNOWN"
@@ -370,6 +377,7 @@ export default function Home() {
   }
 }, [
   heartbeat.label,
+  snapshotConsistency?.status,
   current?.observability?.status,
   chainIntelligence?.chainObservability?.status,
 ])
@@ -1005,6 +1013,7 @@ export default function Home() {
             </div>
           </div>
 
+          <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
           <FeatureActivationPanel
             data={current}
           />
@@ -1457,3 +1466,4 @@ export default function Home() {
     </main>
   )
 }
+
