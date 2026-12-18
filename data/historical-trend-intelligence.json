@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T04:35:44.786Z",
+  "generatedAt": "2026-12-18T05:36:31.834Z",
   "history": {
     "stage": "STRONG",
-    "exactSweepCount": 651,
-    "baselineSweepCount": 650,
+    "exactSweepCount": 652,
+    "baselineSweepCount": 651,
     "thresholds": {
       "preliminary": 24,
       "usable": 72,
@@ -12,34 +12,34 @@
     }
   },
   "current": {
-    "snapshotId": "2026-12-18_043516",
-    "generatedAt": "2026-12-18T04:35:44.426Z",
+    "snapshotId": "2026-12-18_053602",
+    "generatedAt": "2026-12-18T05:36:31.465Z",
     "decisionState": "WATCH"
   },
   "status": "EXTREME",
-  "anomalyScore": 99.3,
+  "anomalyScore": 99.5,
   "metrics": {
     "radar": {
-      "current": 39.75,
-      "historicalAverage": 1.98,
+      "current": 123,
+      "historicalAverage": 2.04,
       "historicalMax": 170,
-      "percentile": 99.1,
+      "percentile": 99.4,
       "percentileClass": "EXTREME",
       "shortTrend": "FLAT"
     },
     "semantic": {
-      "current": 0,
+      "current": 14,
       "historicalAverage": 0.22,
       "historicalMax": 100,
-      "percentile": 49.7,
-      "percentileClass": "NORMAL",
+      "percentile": 99.6,
+      "percentileClass": "EXTREME",
       "shortTrend": "FALLING"
     },
     "correlation": {
-      "current": 32,
-      "historicalAverage": 0.87,
+      "current": 43,
+      "historicalAverage": 0.92,
       "historicalMax": 61,
-      "percentile": 99.4,
+      "percentile": 99.6,
       "percentileClass": "EXTREME",
       "shortTrend": "RISING"
     },
@@ -60,10 +60,10 @@
       "shortTrend": "FALLING"
     },
     "decisionStrength": {
-      "current": 18,
-      "historicalAverage": 0.58,
+      "current": 25,
+      "historicalAverage": 0.6,
       "historicalMax": 56,
-      "percentile": 99.2,
+      "percentile": 99.4,
       "percentileClass": "EXTREME",
       "shortTrend": "FALLING"
     },
@@ -109,37 +109,43 @@
     },
     "freshDiscoveries": {
       "current": 11,
-      "historicalAverage": 0.12,
+      "historicalAverage": 0.13,
       "historicalMax": 40,
-      "percentile": 99.5,
+      "percentile": 99.4,
       "percentileClass": "EXTREME",
       "shortTrend": "RISING"
     }
   },
   "drivers": [
     {
-      "metric": "freshDiscoveries",
-      "value": 11,
-      "percentile": 99.5,
-      "trend": "RISING"
-    },
-    {
-      "metric": "correlation",
-      "value": 32,
-      "percentile": 99.4,
-      "trend": "RISING"
-    },
-    {
-      "metric": "decisionStrength",
-      "value": 18,
-      "percentile": 99.2,
+      "metric": "semantic",
+      "value": 14,
+      "percentile": 99.6,
       "trend": "FALLING"
     },
     {
+      "metric": "correlation",
+      "value": 43,
+      "percentile": 99.6,
+      "trend": "RISING"
+    },
+    {
       "metric": "radar",
-      "value": 39.75,
-      "percentile": 99.1,
+      "value": 123,
+      "percentile": 99.4,
       "trend": "FLAT"
+    },
+    {
+      "metric": "decisionStrength",
+      "value": 25,
+      "percentile": 99.4,
+      "trend": "FALLING"
+    },
+    {
+      "metric": "freshDiscoveries",
+      "value": 11,
+      "percentile": 99.4,
+      "trend": "RISING"
     }
   ],
   "methodology": "Score-neutral historical comparison of the latest exact sweep against prior exact sweeps. Percentiles and short trends are descriptive only and do not modify Radar scoring.",
