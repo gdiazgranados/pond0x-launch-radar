@@ -925,7 +925,7 @@ export default function Home() {
           />
         </section>
 
-        <section className="grid min-w-0 grid-cols-1 gap-5 [&>*]:min-w-0">
+        <section className="flex min-w-0 flex-col gap-5 [&>*]:min-w-0">
           {isPriorityView && (
             <div className="grid gap-5 xl:grid-cols-12">
               <div className="rounded-3xl border border-orange-500/30 bg-orange-500/10 p-4 sm:p-5 xl:col-span-8">
