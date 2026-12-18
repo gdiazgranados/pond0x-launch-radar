@@ -1,3 +1,5 @@
+import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
+
 type PeerTrafficPoint = { at: string; flatMessages: number; withSignatureField: number; reportedPeersMin: number; reportedPeersMax: number }
 const peerRange = (p: PeerTrafficPoint) => p.reportedPeersMin === p.reportedPeersMax ? p.reportedPeersMin.toLocaleString() : `${p.reportedPeersMin.toLocaleString()}–${p.reportedPeersMax.toLocaleString()}`
 
@@ -10,6 +12,7 @@ export type InfrastructureReport = {
   chainContext?: { status: string; checkedAt: string | null; activityState: string; rewardTransfersInAlertWindow: number | null; relationship: string }
   changes: { route: string; api: {added: string[]; removed: string[]}; sockets: {added: string[]; removed: string[]} }[]
   peerTrafficHistory?: PeerTrafficPoint[]
+  networkIntelligence?: NetworkIntelligence
   miningCoverage: { state: string; consecutiveSilentSweeps: number; reasons: string[]; observatory?: { visibility?: string | null; flatPeerTraffic?: PeerTrafficPoint | null } | null }
   alertCandidates: {type: string; severity: string; route?: string}[]
 }
@@ -40,6 +43,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
           <div className="mt-2 space-y-1">{[...peerHistory].reverse().slice(0,12).map(p => <div key={p.at} className="flex justify-between gap-3 text-xs"><span>{new Date(p.at).toLocaleString()}</span><span>{peerRange(p)}</span></div>)}</div>
         </details>}
       </div>
+      {report.networkIntelligence && <NetworkIntelligencePanel data={report.networkIntelligence} stale={!!stale}/> }
       {report.chainContext && <p className="mt-3 text-xs text-slate-400">On-chain context: {report.chainContext.status} · {report.chainContext.activityState}. {report.chainContext.relationship}</p>}
       {report.miningCoverage.reasons.map(reason => <p key={reason} className="mt-2 text-sm text-amber-300">{reason}</p>)}
       <div className="mt-4 overflow-x-auto"><table className="w-full text-left text-xs">

@@ -42,3 +42,17 @@ recent samples (within seven days). Missing/stale/invalid values are not
 imputed and no signatures, payloads, wallet addresses or identifiers are saved.
 The reported counter is score-neutral, observational, and does not trigger new
 Telegram messages. The research-only public bundle workflow is separate.
+
+## Network Intelligence (phase 2)
+- Retain independent evidence of current subscription connectivity, recognized
+  miner signals, and tracked Solana wPOND distributor transfers in five-minute and
+  one-hour windows. A true covered zero is distinct from missing/stale data.
+- Compare only disjoint reported counter intervals (overlapping intervals are
+  ambiguous); require three comparisons to describe a direction pattern,
+  without assuming an active-peer count or cumulative-counter definition.
+- Require complete, healthy distributor coverage and observations within two
+  minutes before presenting temporal co-observation. A matched observation does
+  not establish miner activity, reward attribution, causality, or migration.
+- Preserve up to 48 sanitized, deduplicated aligned samples over seven days.
+  The dashboard flags stale reports; no changes to scores, alert dispatch,
+  wallet flows, or upstream subscriptions.
