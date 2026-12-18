@@ -17,34 +17,38 @@ const STRONG = SIGNALS.slice(0, 10);
 function extractSafeFragments(source) {
   const ts = require("typescript");
   const allowed = new Set([...SIGNALS,"realtime","broadcast","payload","type","event","data","key","hash","sig","peer","peers","worker","miner","reward","boost","status","message","hashRate","unclaimed","nonce","difficulty","signature","on","channel","subscribe","send","join","socket","connect","setState","setHash","get","post","fetch","body","headers","json","method","statusCode","length","push","parse","stringify","toString","Math","Number","Object","Array","String","Boolean","undefined","null","true","false","peer_hash_validation","api/solana/mining/session","/api/solana/mining/session"]);
-  const tsScanner=ts.createScanner(ts.ScriptTarget.Latest,true,ts.LanguageVariant.Standard,source);
-  const tokens=[];
-  for(let k=tsScanner.scan();k!==ts.SyntaxKind.EndOfFileToken;k=tsScanner.scan()){
-    tokens.push({k,kind:ts.SyntaxKind[k],v:tsScanner.getTokenText(),value:tsScanner.getTokenValue()});
-    if(tokens.length>250000)break;
-  }
-  const anchors=new Set(["peer_hash_validation","peersx","check_progress","submit_hash","/api/solana/mining/session"]);
+  const anchors=["peer_hash_validation","peersx","check_progress","submit_hash","/api/solana/mining/session"];
   const excerpts=[];
-  for(let i=0;i<tokens.length&&excerpts.length<10;i++){
-    const tok=tokens[i];
-    if(tok.k!==ts.SyntaxKind.StringLiteral||!anchors.has(tok.value))continue;
-    if(excerpts.filter(x=>x.anchor===tok.value).length>=2)continue;
-    const aliases=new Map();
-    function safe(t){
-      if(t.k===ts.SyntaxKind.StringLiteral||t.k===ts.SyntaxKind.NoSubstitutionTemplateLiteral)
-        return allowed.has(t.value)?JSON.stringify(t.value):'"[literal]"';
-      if(t.k===ts.SyntaxKind.Identifier||t.k===ts.SyntaxKind.PrivateIdentifier){
-        if(allowed.has(t.v))return t.v;
-        if(!aliases.has(t.v))aliases.set(t.v,"v"+(aliases.size+1));
-        return aliases.get(t.v);
+  // Locate publicly verified literal substrings directly, then tokenize only a
+  // local window. The TypeScript scanner can otherwise lose lexical context on
+  // minified code containing templates or regular expressions.
+  for(const anchor of anchors){
+    let from=0;
+    for(let attempt=0;attempt<2;attempt++){
+      const i=source.toLowerCase().indexOf(anchor.toLowerCase(),from);
+      if(i<0)break;
+      from=i+anchor.length;
+      const window=source.slice(Math.max(0,i-280),Math.min(source.length,i+anchor.length+650));
+      const scanner=ts.createScanner(ts.ScriptTarget.Latest,true,ts.LanguageVariant.Standard,window);
+      const aliases=new Map();
+      function safe(k,v,value){
+        if(k===ts.SyntaxKind.StringLiteral||k===ts.SyntaxKind.NoSubstitutionTemplateLiteral)
+          return allowed.has(value)?JSON.stringify(value):'"[literal]"';
+        if(k===ts.SyntaxKind.Identifier||k===ts.SyntaxKind.PrivateIdentifier){
+          if(allowed.has(v))return v;
+          if(!aliases.has(v))aliases.set(v,"v"+(aliases.size+1));
+          return aliases.get(v);
+        }
+        if(k===ts.SyntaxKind.NumericLiteral||k===ts.SyntaxKind.BigIntLiteral)return "[number]";
+        const kind=ts.SyntaxKind[k];
+        if(k===ts.SyntaxKind.RegularExpressionLiteral||kind?.includes("Template")||kind==="Unknown")return "[redacted]";
+        const fixed=ts.tokenToString(k);
+        return fixed && /^[A-Za-z_{}()[\].,;:!?=<>+*%&|^~\-\/]+$/.test(fixed)?fixed:"[redacted]";
       }
-      if(t.k===ts.SyntaxKind.NumericLiteral||t.k===ts.SyntaxKind.BigIntLiteral)return "[number]";
-      if(t.k===ts.SyntaxKind.RegularExpressionLiteral||t.kind?.includes("Template")||t.kind==="Unknown")return "[redacted]";
-      // Never emit arbitrary token text. Only fixed punctuation and language keywords.
-      const fixed=ts.tokenToString(t.k);
-      return fixed && /^[A-Za-z_{}()[\].,;:!?=<>+*%&|^~\-\/]+$/.test(fixed)?fixed:"[redacted]";
+      const tokens=[];
+      for(let k=scanner.scan();k!==ts.SyntaxKind.EndOfFileToken&&tokens.length<350;k=scanner.scan())tokens.push(safe(k,scanner.getTokenText(),scanner.getTokenValue()));
+      excerpts.push({anchor,tokens:tokens.join(" ")});
     }
-    excerpts.push({anchor:tok.value,tokens:tokens.slice(Math.max(0,i-85),Math.min(tokens.length,i+145)).map(safe).join(" ")});
   }
   return excerpts;
 }
