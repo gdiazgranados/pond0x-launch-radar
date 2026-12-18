@@ -24,3 +24,8 @@ Source: radar-data/data/history.json and latest.json, retained snapshot 2026-12-
 - Inspect the Observatory's diagnostic counters after its companion PR is released. If peer broadcasts are present but no recognized schema, obtain redacted schema evidence from public traffic and implement a verified decoder; do not guess alternate channels or credentials.
 - Validate CI and preview before merging; avoid changing production PONDSTREAM_WS_URL until a legitimate public source and message contract are confirmed.
 - No wallet connection, mining activation, on-chain transaction or new Telegram notification is performed.
+
+A separate pull-request workflow, Infrastructure Preview (read-only), runs the public
+collector with read-only GitHub permissions, no repository data publishing and no
+wallet authentication. It retains the sanitized report for seven days to support
+review before enabling the production hourly collector.
