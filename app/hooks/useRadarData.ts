@@ -17,7 +17,13 @@ import type {
 import type { EvidenceLedger } from "../types/evidence"
 import type { MiningIntelligence } from "../components/radar/MiningIntelligencePanel"
 
+import type { InfrastructureReport } from "../components/radar/InfrastructureDriftPanel"
+
+type SnapshotConsistency = { status: string; latestAt: string | null; historyAt: string | null }
+
 type RadarApiResponse = {
+  infrastructureDrift?: InfrastructureReport | null
+  snapshotConsistency?: SnapshotConsistency | null
   evidenceLedger?: EvidenceLedger | null
   data?: RadarData | null
   latest?: RadarData | null
@@ -166,6 +172,8 @@ function sortAlerts(items: AlertItem[]) {
 
 export function useRadarData() {
   const [evidenceLedger, setEvidenceLedger] = useState<EvidenceLedger | null>(null)
+  const [infrastructureDrift, setInfrastructureDrift] = useState<InfrastructureReport | null>(null)
+  const [snapshotConsistency, setSnapshotConsistency] = useState<SnapshotConsistency | null>(null)
   const [data, setData] = useState<RadarData | null>(null)
   const [history, setHistory] = useState<RadarData[]>([])
   const [alerts, setAlerts] = useState<AlertItem[]>([])
@@ -235,6 +243,8 @@ export function useRadarData() {
     const normalizedHeartbeat =
       normalizeHeartbeatData(rawHeartbeat)
 
+    setInfrastructureDrift(json.infrastructureDrift || null)
+    setSnapshotConsistency(json.snapshotConsistency || null)
     setData(normalizedData)
     setHistory(normalizedHistory)
     setHeartbeatData((currentHeartbeat) => {
@@ -349,6 +359,8 @@ export function useRadarData() {
 
   return {
     evidenceLedger,
+    infrastructureDrift,
+    snapshotConsistency,
     data,
     history,
     alerts,
@@ -368,3 +380,4 @@ export function useRadarData() {
     refresh,
   }
 }
+

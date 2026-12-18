@@ -1,0 +1,41 @@
+name: Infrastructure Preview (read-only)
+
+on:
+  pull_request:
+    paths:
+      - 'watcher/infrastructure-drift.js'
+      - 'watcher/lib/infrastructure-drift.js'
+      - '.github/workflows/infrastructure-preview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  public-observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: watcher/package-lock.json
+      - name: Install collector dependencies
+        run: npm ci --prefix watcher
+      - name: Install Chromium
+        working-directory: watcher
+        run: npx playwright install chromium --with-deps
+      - name: Observe public routes without publishing
+        timeout-minutes: 3
+        run: node watcher/infrastructure-drift.js
+      - name: Summarize preview
+        run: |
+          node -e 'const report = require("./public/data/infrastructure-drift.json"); console.log(JSON.stringify({checkedAt:report.checkedAt,status:report.status,routes:report.routes.map(({route,documentStatus,complete,walletGate,version,apiEndpoints,socketOrigins})=>({route,documentStatus,complete,walletGate,version,apiCount:apiEndpoints.length,socketOriginCount:socketOrigins.length})),miningCoverage:report.miningCoverage}, null, 2));'
+      - name: Retain sanitized diagnostic baseline
+        uses: actions/upload-artifact@v4
+        with:
+          name: infrastructure-preview
+          path: public/data/infrastructure-drift.json
+          retention-days: 7
+          if-no-files-found: error
