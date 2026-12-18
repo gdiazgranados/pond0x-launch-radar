@@ -29,3 +29,16 @@ A separate pull-request workflow, Infrastructure Preview (read-only), runs the p
 collector with read-only GitHub permissions, no repository data publishing and no
 wallet authentication. It retains the sanitized report for seven days to support
 review before enabling the production hourly collector.
+
+## Flat peer traffic discovery (2026-12-18 09:26 CDMX)
+Production Observatory samples include flat peer messages that do not match
+the nested miner identity/hash decoder. At 09:26 a sample reported 19 such
+messages (10 with a signature field) and an upstream peers value of 1,463.
+The public xMiner v3.1 client references the peersx channel, field peers, and
+peer_hash_validation; the mining session endpoint is gated by a signed client
+flow. The upstream peers field must not be interpreted as active miners.
+The new hourly Radar observation retains a validated aggregate and up to 48
+recent samples (within seven days). Missing/stale/invalid values are not
+imputed and no signatures, payloads, wallet addresses or identifiers are saved.
+The reported counter is score-neutral, observational, and does not trigger new
+Telegram messages. The research-only public bundle workflow is separate.

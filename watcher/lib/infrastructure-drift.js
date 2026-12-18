@@ -35,6 +35,35 @@ function summarizeRoute({ route, documentStatus, finalRoute, version, walletGate
   };
 }
 
+// The Observatory exposes a bounded upstream counter, not a verified miner count.
+function normalizeFlatPeerTraffic(value) {
+  if (!value || typeof value !== "object") return null;
+  const {flatMessages, withSignatureField, reportedPeersMin, reportedPeersMax} = value;
+  const count = n => Number.isSafeInteger(n) && n >= 0 && n <= 1_000_000_000;
+  if (!count(flatMessages) || flatMessages === 0 || !count(withSignatureField) ||
+      withSignatureField > flatMessages || !count(reportedPeersMin) || !count(reportedPeersMax) ||
+      reportedPeersMin > reportedPeersMax) return null;
+  return {flatMessages, withSignatureField, reportedPeersMin, reportedPeersMax};
+}
+
+function peerHistory(previous, observatory, checkedAt) {
+  const now = Date.parse(checkedAt);
+  const points = new Map();
+  for (const p of Array.isArray(previous?.peerTrafficHistory) ? previous.peerTrafficHistory : []) {
+    const at = Date.parse(p?.at);
+    const aggregate = normalizeFlatPeerTraffic(p);
+    if (aggregate && Number.isFinite(at) && at <= now + 120000 && at >= now - 7 * 86400000) {
+      points.set(new Date(at).toISOString(), {at:new Date(at).toISOString(), ...aggregate});
+    }
+  }
+  const traffic = observatory?.subscriptionConfirmed === true ? normalizeFlatPeerTraffic(observatory.flatPeerTraffic) : null;
+  const sampleAt = Date.parse(observatory?.generatedAt || "");
+  const current = traffic && Number.isFinite(sampleAt) && Math.abs(now - sampleAt) <= 120000 ?
+    {at:new Date(sampleAt).toISOString(), ...traffic} : null;
+  if (current) points.set(current.at,current);
+  return {current,history:[...points.values()].sort((a,b)=>a.at.localeCompare(b.at)).slice(-48)};
+}
+
 function buildReport({ routes, previous, observatory, chain, checkedAt = new Date().toISOString() }) {
   const priorRoutes = new Map((previous?.routes || []).map(r => [r.route, r]));
   const observedChanges = [];
@@ -53,6 +82,7 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
     }
   }
   const mining = routes.find(r => r.route === "/mining");
+  const peers = peerHistory(previous, observatory, checkedAt);
   const observed = observatory && observatory.subscriptionConfirmed === true && observatory.status === "LIVE" &&
     observatory.observedMinerSignals > 0;
   const noSignal = observatory && observatory.subscriptionConfirmed === true &&
@@ -65,6 +95,7 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
   if (mining?.walletGate) reasons.push("Public mining route is wallet-gated; authenticated activity is not observed.");
   if (!mining?.complete) reasons.push("Mining route capture incomplete.");
   if (noSignal) reasons.push("Observatory acknowledged its subscription but reported zero recognized miner signals.");
+  if (peers.current) reasons.push("Flat peer traffic observed. Reported peers is an upstream numerical field, not a miner count.");
   if (!observed && !noSignal) reasons.push("Observatory subscription or payload could not be validated.");
   if (silentSamples >= 3) reasons.push("Three or more recent sweeps without a recognized miner signal: investigate coverage, not miner inactivity.");
   const chainAge = Date.parse(checkedAt) - Date.parse(chain?.generatedAt || "");
@@ -88,12 +119,13 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
   return {
     schemaVersion: 1, checkedAt, status, baselineAt: previous?.checkedAt || null,
     scope: "Unauthenticated public route observations; changes are not proof of infrastructure or contract migration.",
-    routes, chainContext, legacyRoutes: LEGACY_ROUTES, changes: observedChanges,
+    routes, chainContext, peerTrafficHistory: peers.history, legacyRoutes: LEGACY_ROUTES, changes: observedChanges,
     miningCoverage: { state: coverageState, consecutiveSilentSweeps: silentSamples, reasons,
       observatory: observatory ? {
         status: observatory.status, subscriptionConfirmed: observatory.subscriptionConfirmed === true,
         observedMinerSignals: Number.isFinite(observatory.observedMinerSignals) ? observatory.observedMinerSignals : null,
         generatedAt: observatory.generatedAt || null, visibility: observatory.visibility || null,
+        flatPeerTraffic: peers.current,
       } : null },
     alertCandidates: [
       ...(silentSamples >= 3 ? [{ type: "MINING_VISIBILITY_UNVERIFIED", severity: "WARNING", consecutiveSweeps: silentSamples }] : []),
@@ -101,4 +133,4 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
     ],
   };
 }
-module.exports = { PUBLIC_ROUTES, LEGACY_ROUTES, endpoint, summarizeRoute, buildReport };
+module.exports = { PUBLIC_ROUTES, LEGACY_ROUTES, endpoint, summarizeRoute, buildReport, normalizeFlatPeerTraffic };
