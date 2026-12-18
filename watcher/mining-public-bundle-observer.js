@@ -3,6 +3,7 @@
 const fs = require("node:fs/promises");
 const { chromium } = require("playwright");
 const { summarizeRoute } = require("./lib/infrastructure-drift");
+const { inspectPeerHandler } = require("./lib/peer-handler-evidence");
 const ORIGIN = "https://www.pond0x.com";
 const MAX_SCRIPTS = 100;
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -85,7 +86,7 @@ function inspect(source) {
       }
     }
   }
-  return {signals,staticMiningApiReferences:[...references].sort(),nearbyMiningPropertyNames:[...fields].sort(),nearbyMiningEventStrings:[...eventLabels].sort(),safeTokenExcerpts:extractSafeFragments(source)};
+  return {signals,staticMiningApiReferences:[...references].sort(),nearbyMiningPropertyNames:[...fields].sort(),nearbyMiningEventStrings:[...eventLabels].sort(),safeTokenExcerpts:extractSafeFragments(source),peerHandlerEvidence:lower.includes("peersx")?inspectPeerHandler(source):[]};
 }
 
 async function main() {

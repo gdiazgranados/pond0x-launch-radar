@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - watcher/mining-public-bundle-observer.js
+      - watcher/lib/peer-handler-evidence.js
+      - watcher/tests/peer-handler-evidence.test.js
       - .github/workflows/mining-public-bundle-preview.yml
 permissions:
   contents: read
@@ -21,6 +23,7 @@ jobs:
       - run: npm ci --prefix watcher
       - run: npx playwright install chromium --with-deps
         working-directory: watcher
+      - run: node --test watcher/tests/peer-handler-evidence.test.js
       - name: Inspect publicly loaded mining page bundles
         run: node watcher/mining-public-bundle-observer.js
         timeout-minutes: 2
