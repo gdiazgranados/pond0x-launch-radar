@@ -1,0 +1,31 @@
+name: Mining Public Bundle Discovery (read-only)
+on:
+  pull_request:
+    paths:
+      - watcher/mining-public-bundle-observer.js
+      - .github/workflows/mining-public-bundle-preview.yml
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: watcher/package-lock.json
+      - run: npm ci --prefix watcher
+      - run: npx playwright install chromium --with-deps
+        working-directory: watcher
+      - name: Inspect publicly loaded mining page bundles
+        run: node watcher/mining-public-bundle-observer.js
+        timeout-minutes: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mining-public-bundle-discovery
+          path: mining-public-bundle-report.json
+          retention-days: 7
+          if-no-files-found: error
