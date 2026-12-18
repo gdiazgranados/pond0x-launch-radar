@@ -1,42 +1,55 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T23:35:35.550Z",
-  "regime": "QUIET",
-  "confidence": 60,
-  "candidateRegime": "QUIET",
-  "candidateConfidence": 60,
+  "generatedAt": "2026-12-18T00:35:03.167Z",
+  "regime": "ELEVATED",
+  "confidence": 80,
+  "candidateRegime": "ELEVATED",
+  "candidateConfidence": 80,
   "history": {
     "stage": "STRONG",
-    "exactSweepCount": 645,
+    "exactSweepCount": 646,
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-17_233509",
-    "generatedAt": "2026-12-17T23:35:35.254Z",
-    "decisionState": "QUIET",
-    "activityScore": 4
+    "snapshotId": "2026-12-18_003435",
+    "generatedAt": "2026-12-18T00:35:02.863Z",
+    "decisionState": "WATCH",
+    "activityScore": 26
   },
   "baseline": {
     "recentWindowSweeps": 6,
     "previousWindowSweeps": 6,
-    "recentSixSweepAverageActivity": 147.83,
+    "recentSixSweepAverageActivity": 148.5,
     "previousSixSweepAverageActivity": 0
   },
   "trendContext": {
     "status": "EXTREME",
-    "anomalyScore": 92.5,
-    "driverCount": 1,
+    "anomalyScore": 97.2,
+    "driverCount": 3,
     "drivers": [
       {
         "metric": "radar",
+        "value": 14,
+        "percentile": 99.4,
+        "trend": "RISING"
+      },
+      {
+        "metric": "correlation",
+        "value": 8,
+        "percentile": 96.1,
+        "trend": "RISING"
+      },
+      {
+        "metric": "decisionStrength",
         "value": 4,
-        "percentile": 92.5,
+        "percentile": 96,
         "trend": "RISING"
       }
     ]
   },
   "reasons": [
-    "Observed activity does not satisfy a stronger regime definition."
+    "Historical anomaly score is 97.2.",
+    "3 high-percentile historical drivers are active."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
