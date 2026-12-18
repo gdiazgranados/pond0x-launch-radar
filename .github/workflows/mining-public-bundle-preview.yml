@@ -17,6 +17,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: watcher/package-lock.json
+      - run: npm ci
       - run: npm ci --prefix watcher
       - run: npx playwright install chromium --with-deps
         working-directory: watcher

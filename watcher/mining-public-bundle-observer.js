@@ -7,8 +7,47 @@ const ORIGIN = "https://www.pond0x.com";
 const MAX_SCRIPTS = 100;
 const MAX_BYTES = 15 * 1024 * 1024;
 const MAX_SCRIPT = 2 * 1024 * 1024;
-const SIGNALS = ["peersx", "blockengine", "xMiner", "check_progress", "submit_hash", "peer_join", "test_hash", "peer_leave", "rig_initialized", "hashrate", "hash_rate", "unclaimed"];
-const STRONG = SIGNALS.slice(0, 9);
+const SIGNALS = ["peersx", "blockengine", "xMiner", "check_progress", "submit_hash", "peer_join", "test_hash", "peer_leave", "rig_initialized", "peer_hash_validation", "hashrate", "hash_rate", "unclaimed"];
+const STRONG = SIGNALS.slice(0, 10);
+
+
+// Token-only excerpts: public JavaScript is not reproduced. Literal values are
+// withheld except known event names, generic field labels and protocol tokens.
+// Arbitrary identifiers are replaced consistently within each excerpt.
+function extractSafeFragments(source) {
+  const ts = require("typescript");
+  const allowed = new Set([...SIGNALS,"realtime","broadcast","payload","type","event","data","key","hash","sig","peer","peers","worker","miner","reward","boost","status","message","hashRate","unclaimed","nonce","difficulty","signature","on","channel","subscribe","send","join","socket","connect","setState","setHash","get","post","fetch","body","headers","json","method","statusCode","length","push","parse","stringify","toString","Math","Number","Object","Array","String","Boolean","undefined","null","true","false","peer_hash_validation","api/solana/mining/session","/api/solana/mining/session"]);
+  const tsScanner=ts.createScanner(ts.ScriptTarget.Latest,true,ts.LanguageVariant.Standard,source);
+  const tokens=[];
+  for(let k=tsScanner.scan();k!==ts.SyntaxKind.EndOfFileToken;k=tsScanner.scan()){
+    tokens.push({k,kind:ts.SyntaxKind[k],v:tsScanner.getTokenText(),value:tsScanner.getTokenValue()});
+    if(tokens.length>250000)break;
+  }
+  const anchors=new Set(["peer_hash_validation","peersx","check_progress","submit_hash","/api/solana/mining/session"]);
+  const excerpts=[];
+  for(let i=0;i<tokens.length&&excerpts.length<10;i++){
+    const tok=tokens[i];
+    if(tok.k!==ts.SyntaxKind.StringLiteral||!anchors.has(tok.value))continue;
+    if(excerpts.filter(x=>x.anchor===tok.value).length>=2)continue;
+    const aliases=new Map();
+    function safe(t){
+      if(t.k===ts.SyntaxKind.StringLiteral||t.k===ts.SyntaxKind.NoSubstitutionTemplateLiteral)
+        return allowed.has(t.value)?JSON.stringify(t.value):'"[literal]"';
+      if(t.k===ts.SyntaxKind.Identifier||t.k===ts.SyntaxKind.PrivateIdentifier){
+        if(allowed.has(t.v))return t.v;
+        if(!aliases.has(t.v))aliases.set(t.v,"v"+(aliases.size+1));
+        return aliases.get(t.v);
+      }
+      if(t.k===ts.SyntaxKind.NumericLiteral||t.k===ts.SyntaxKind.BigIntLiteral)return "[number]";
+      if(t.k===ts.SyntaxKind.RegularExpressionLiteral||t.kind?.includes("Template")||t.kind==="Unknown")return "[redacted]";
+      // Never emit arbitrary token text. Only fixed punctuation and language keywords.
+      const fixed=ts.tokenToString(t.k);
+      return fixed && /^[A-Za-z_{}()[\].,;:!?=<>+*%&|^~\-\/]+$/.test(fixed)?fixed:"[redacted]";
+    }
+    excerpts.push({anchor:tok.value,tokens:tokens.slice(Math.max(0,i-85),Math.min(tokens.length,i+145)).map(safe).join(" ")});
+  }
+  return excerpts;
+}
 
 // Inspect only public assets obtained through normal navigation; never execute captured
 // code, fetch guessed URLs, connect wallets, retain source, or log query parameters.
@@ -42,7 +81,7 @@ function inspect(source) {
       }
     }
   }
-  return {signals,staticMiningApiReferences:[...references].sort(),nearbyMiningPropertyNames:[...fields].sort(),nearbyMiningEventStrings:[...eventLabels].sort()};
+  return {signals,staticMiningApiReferences:[...references].sort(),nearbyMiningPropertyNames:[...fields].sort(),nearbyMiningEventStrings:[...eventLabels].sort(),safeTokenExcerpts:extractSafeFragments(source)};
 }
 
 async function main() {
