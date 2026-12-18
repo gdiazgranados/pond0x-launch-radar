@@ -15,7 +15,7 @@ Source: radar-data/data/history.json and latest.json, retained snapshot 2026-12-
 2. Compare only successful, comparable public captures. A failed or gated observation never proves a service has disappeared. First run creates a baseline; future runs compare with prior report.
 3. Observe the public graph API once per sweep and retain only status, timing and aggregate miner-signal fields. Three recent confirmed-subscription sweeps with zero recognized events create a warning candidate, not a claim about total active miners.
 4. Carry independently reported wPOND distributor activity as context (with a freshness/coverage check). It is NOT a miner-activation or program-migration attribution. Program/transaction-level validation remains separate.
-5. Read fresh API snapshots; select newest valid full snapshot from canonical latest/history, label inconsistency and avoid advertising fully trusted state during mismatch.
+5. Preserve the existing shared CDN and upstream cache policy, including uncached history. Select the newest valid full snapshot from canonical latest/history, label inconsistency and independently check displayed snapshot freshness rather than trusting heartbeat alone.
 6. Report is published alongside radar-data and displayed by the dashboard. Alert candidates stay observation-only; no Telegram dispatch or production alert policy changes in this PR.
 
 ## Validation and rollout

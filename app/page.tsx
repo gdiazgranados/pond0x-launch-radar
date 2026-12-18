@@ -274,11 +274,17 @@ export default function Home() {
     heartbeatData?.scheduleMinutes || 5
   )
 
+  const snapshotFreshness = getHeartbeatStatus(current?.generatedAt, heartbeatData?.scheduleMinutes || 60)
+
   const radarTrust = useMemo(() => {
   const heartbeatState = heartbeat.label
 
   if (snapshotConsistency?.status && snapshotConsistency.status !== "CONSISTENT") {
     return { label: "SNAPSHOT MISMATCH", description: "Radar files were published or fetched at different times.", detail: "Showing the newest valid full snapshot; treat mixed data as provisional.", dot: "bg-amber-400", text: "text-amber-400", badge: "border-amber-500/40 bg-amber-500/10 text-amber-300" }
+  }
+
+  if (snapshotFreshness.label !== "FRESH") {
+    return { label: "SNAPSHOT " + snapshotFreshness.label, description: "The displayed snapshot does not meet its own freshness threshold.", detail: "A recent heartbeat alone cannot validate old indicators.", dot: "bg-amber-400", text: "text-amber-400", badge: "border-amber-500/40 bg-amber-500/10 text-amber-300" }
   }
 
   const webObservabilityState =
@@ -378,6 +384,7 @@ export default function Home() {
 }, [
   heartbeat.label,
   snapshotConsistency?.status,
+  snapshotFreshness.label,
   current?.observability?.status,
   chainIntelligence?.chainObservability?.status,
 ])

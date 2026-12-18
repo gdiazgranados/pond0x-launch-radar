@@ -191,7 +191,7 @@ export function useRadarData() {
   const [clearIntelligence, setClearIntelligence] = useState<ClearIntelligence | null>(null)
 
   const loadRemoteRadar = useCallback(async (signal?: AbortSignal) => {
-    const res = await fetch(apiRadarUrl(), { signal, cache: "no-store" })
+    const res = await fetch(apiRadarUrl(), { signal })
 
     if (!res.ok) {
       throw new Error(`Radar API failed: ${res.status}`)
