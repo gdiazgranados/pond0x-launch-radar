@@ -925,9 +925,9 @@ export default function Home() {
           />
         </section>
 
-        <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <section className="grid min-w-0 grid-cols-1 gap-5 [&>*]:min-w-0">
           {isPriorityView && (
-            <div className="grid gap-5 xl:col-span-12 xl:grid-cols-12">
+            <div className="grid gap-5 xl:grid-cols-12">
               <div className="rounded-3xl border border-orange-500/30 bg-orange-500/10 p-4 sm:p-5 xl:col-span-8">
                 <SectionTitle title="Priority Readout" subtitle="Immediate signal interpretation" />
 
@@ -975,7 +975,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5 xl:col-span-12">
+          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
             <SectionTitle
               title="Flight Instruments"
               subtitle="Core radar metrics"
@@ -1025,7 +1025,7 @@ export default function Home() {
             data={current}
           />
 
-          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5 xl:col-span-12">
+          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
             <SectionTitle
               title="API Response Drift"
               subtitle="Structural changes detected in first-party API responses"
@@ -1122,7 +1122,7 @@ export default function Home() {
             )}
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5 xl:col-span-12">
+          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
             <SectionTitle
               title="Evidence Correlation"
               subtitle="Fresh evidence correlated across independent monitoring domains"
@@ -1197,7 +1197,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5 xl:col-span-12">
+          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
             <SectionTitle
               title="Temporal Correlation"
               subtitle="Evidence timing across the rolling historical window"
@@ -1273,7 +1273,7 @@ export default function Home() {
             </div>
           </div>
           {!isPriorityView && (
-            <div className="grid gap-5 xl:col-span-12 xl:grid-cols-2">
+            <div className="grid gap-5 xl:grid-cols-2">
               <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
                 <SectionTitle title="Signals & Tags" subtitle="Semantic surface scan" />
 
@@ -1369,11 +1369,11 @@ export default function Home() {
             </div>
           )}
 
-          <div className="min-w-0 xl:col-span-12">
+          <div className="min-w-0">
             <HistoryPanel history={recentHistory} />
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5 xl:col-span-12">
+          <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
             <SectionTitle title="Operational Intelligence" subtitle="Live operational side instruments" />
 
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -1426,7 +1426,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3 xl:col-span-12">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
               <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Velocity <IndicatorHelp label="Velocity" /></div>
               <div className="mt-2 text-2xl font-semibold text-cyan-300">
@@ -1448,15 +1448,15 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="min-w-0 xl:col-span-12">
+          <div className="min-w-0">
             <TrendGraph values={recentHistory.map((h) => h.score)} />
           </div>
 
-          <div className="min-w-0 xl:col-span-12">
+          <div className="min-w-0">
             <RecentAlerts alerts={alerts} />
           </div>
 
-          <div className="min-w-0 xl:col-span-12">
+          <div className="min-w-0">
             <ChainIntelligencePanel
               chain={chainIntelligence}
               baseline={chainBaseline}
@@ -1465,7 +1465,7 @@ export default function Home() {
             <MiningIntelligencePanel mining={miningIntelligence} />
           </div>
 
-          <div className="min-w-0 xl:col-span-12">
+          <div className="min-w-0">
             <SentinelPanel event={latestEvent} />
           </div>
         </section>
