@@ -56,3 +56,6 @@ Telegram messages. The research-only public bundle workflow is separate.
 - Preserve up to 48 sanitized, deduplicated aligned samples over seven days.
   The dashboard flags stale reports; no changes to scores, alert dispatch,
   wallet flows, or upstream subscriptions.
+
+### Public xMiner progress (Dec 19, 2026)
+A fresh acknowledged Observatory sample may report bounded `diagnostics.validProgress`. The watcher keeps only validated counters; public progress prevents a false legacy-decoder silence warning but does not count miners, authenticate work, establish chain identity, or verify rewards. SID/SIG exact tuple comparisons are sample-local candidates, not identity proofs. The existing scheduled sweep and delivery policy are unchanged; no new Telegram alert or RPC request is generated. Legacy recognized miner counts remain separate. Stale or malformed aggregates are not accepted as public progress evidence.

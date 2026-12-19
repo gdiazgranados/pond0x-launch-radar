@@ -4,9 +4,9 @@ const { endpoint, summarizeRoute, buildReport } = require("../lib/infrastructure
 
 const mining = overrides => summarizeRoute({ route: "/mining", documentStatus: 200, finalRoute: "/mining",
   version: "xMiner v3.1", walletGate: true, complete: true, api: [], sockets: [], ...overrides });
-const idle = { status: "IDLE", subscriptionConfirmed: true, observedMinerSignals: 0 };
-const live = { status: "LIVE", subscriptionConfirmed: true, observedMinerSignals: 1 };
 const time = "2026-12-18T14:00:00Z";
+const idle = { generatedAt:time, status: "IDLE", subscriptionConfirmed: true, observedMinerSignals: 0 };
+const live = { generatedAt:time, status: "LIVE", subscriptionConfirmed: true, observedMinerSignals: 1 };
 
 test("redacts query strings, dynamic IDs, socket paths and rejects credentials", () => {
   assert.equal(endpoint("https://api.example.org/account/abcdefghijklmnopqrstuvwxyz123456?token=secret#abc"), "https://api.example.org/account/:id");
@@ -21,11 +21,11 @@ test("connected zero signals must not imply no miners", () => {
 test("three consecutive recent quiet sweeps create a warning candidate", () => {
   let previous;
   for (let i = 0; i < 3; i++) {
-    previous = buildReport({ routes: [mining()], observatory: idle, previous, checkedAt: new Date(Date.parse(time) + i * 3600000).toISOString() });
+    previous = buildReport({ routes: [mining()], observatory: {...idle,generatedAt:new Date(Date.parse(time)+i*3600000).toISOString()}, previous, checkedAt: new Date(Date.parse(time) + i * 3600000).toISOString() });
   }
   assert.equal(previous.miningCoverage.consecutiveSilentSweeps, 3);
   assert.equal(previous.alertCandidates[0].type, "MINING_VISIBILITY_UNVERIFIED");
-  const gap = buildReport({ routes: [mining()], observatory: idle, previous, checkedAt: "2026-12-19T14:00:00Z" });
+  const gap = buildReport({ routes: [mining()], observatory: {...idle,generatedAt:"2026-12-19T14:00:00Z"}, previous, checkedAt: "2026-12-19T14:00:00Z" });
   assert.equal(gap.miningCoverage.consecutiveSilentSweeps, 1);
 });
 test("new API or socket host yields structural public change, not migration proof", () => {
@@ -76,4 +76,18 @@ test("reject inconsistent counters and stale snapshots",()=>{
   assert.equal(buildReport({routes:[mining()],observatory:obs,checkedAt:time}).peerTrafficHistory.length,0);
   const stale={...obs,flatPeerTraffic:{flatMessages:1,withSignatureField:1,reportedPeersMin:3,reportedPeersMax:3}};
   assert.equal(buildReport({routes:[mining()],observatory:stale,checkedAt:"2026-12-18T15:00:00Z"}).peerTrafficHistory.length,0);
+});
+
+const progress={version:1,examined:4,validFrames:4,malformedValidFrames:0,runningWithReward:4,runningWithoutReward:0,joining:0,joiningWithReward:0,claiming:0,expired:0,otherStatus:0,sidFrames:2,sigFrames:2,bothIdFrames:0,noIdFrames:0,sidGroups:1,sigOnlyGroups:1,sidRunningClaimGroups:0,sigOnlyRunningClaimGroups:0,overflow:0,correlation:{version:1,comparableFrames:4,matchedTuples:2,ambiguousTuples:0,sidOnlyTuples:0,sigOnlyTuples:0,directPairs:0,candidatePairs:1,repeatedMarkerPairs:1,conflictingPairs:0,incomplete:false,secret:"never retain"}};
+test("fresh public progress resets legacy silent sweeps without identifying miners",()=>{
+ const obs={...idle,generatedAt:time,validProgress:progress};
+ const r=buildReport({routes:[mining()],observatory:obs,previous:{checkedAt:time,miningCoverage:{consecutiveSilentSweeps:4}},checkedAt:time});
+ assert.equal(r.miningCoverage.state,"PUBLIC_PROGRESS_OBSERVED");assert.equal(r.miningCoverage.consecutiveSilentSweeps,0);assert.equal(r.networkIntelligence.recognizedMinerSignals,0);assert.equal(r.networkIntelligence.publicProgress.runningWithReward,4);assert.equal(r.networkIntelligence.publicProgress.correlation.repeatedMarkerPairs,1);assert.doesNotMatch(JSON.stringify(r),/never retain/);assert.equal(r.alertCandidates.length,0);
+});
+test("stale or malformed progress is not evidence; direct counts cannot be manufactured",()=>{
+ const {normalizeValidProgress}=require("../lib/public-mining-progress");
+ assert.equal(normalizeValidProgress({...progress,runningWithReward:5}),null);
+ assert.equal(normalizeValidProgress({...progress,correlation:{...progress.correlation,repeatedMarkerPairs:2}}).correlation,null);
+ const r=buildReport({routes:[mining()],observatory:{...idle,generatedAt:"2026-12-17T14:00:00Z",validProgress:progress},checkedAt:time});
+ assert.equal(r.miningCoverage.state,"UNVERIFIED");assert.equal(r.miningCoverage.consecutiveSilentSweeps,0);assert.equal(r.networkIntelligence.publicProgress,null);
 });
