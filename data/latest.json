@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-19_073510__2026-12-19T07:35:50.330Z",
-  "snapshotId": "2026-12-19_073510",
+  "id": "2026-12-19_074650__2026-12-19T07:47:30.626Z",
+  "snapshotId": "2026-12-19_074650",
   "totalFiles": 87,
   "added": 0,
   "changed": 0,
@@ -8,15 +8,15 @@
   "movementPct": 0,
   "addedPct": 0,
   "changedPct": 0,
-  "rawScore": 39.75,
+  "rawScore": 44.75,
   "rawActivationProbability": 0,
   "movementPercent": 0,
   "addedPercent": 0,
   "changedPercent": 0,
-  "scorePercent": 80.51,
+  "scorePercent": 83.02,
   "activationProbability": 0,
-  "score": 39.75,
-  "intensityClass": "MEDIUM",
+  "score": 44.75,
+  "intensityClass": "HIGH",
   "overdrive": false,
   "portalArmed": false,
   "launchImminent": false,
@@ -24,9 +24,9 @@
     "account"
   ],
   "backendSignals": [],
-  "patternScore": 20,
+  "patternScore": 35,
   "patterns": [],
-  "level": "MEDIUM",
+  "level": "HIGH",
   "significance": "WATCH",
   "rarityScore": 0,
   "focusAreas": [
@@ -46,9 +46,9 @@
   "summary": "No changes detected across 87 analyzed files.",
   "note": "No strong signals at this time.",
   "changedFiles": [],
-  "generatedAt": "2026-12-19T07:35:50.330Z",
-  "trend": -10,
-  "trendDirection": "DOWN",
+  "generatedAt": "2026-12-19T07:47:30.626Z",
+  "trend": -5,
+  "trendDirection": "FLAT",
   "breakdown": {
     "frontend": {
       "raw": 60,
@@ -60,9 +60,10 @@
       ]
     },
     "infra": {
-      "raw": 20,
-      "weighted": 5,
+      "raw": 40,
+      "weighted": 10,
       "hits": [
+        "auth_api",
         "account_api"
       ]
     },
@@ -164,6 +165,7 @@
       "api_surface"
     ],
     "infra": [
+      "auth_api",
       "account_api"
     ],
     "rewards": [],
@@ -171,7 +173,7 @@
       "api_surface_candidate"
     ],
     "frontendScore": 60,
-    "infraScore": 20,
+    "infraScore": 40,
     "rewardsScore": 0,
     "behaviorScore": 25,
     "movementPct": 0,
@@ -195,7 +197,7 @@
     "hasApiSurface": true,
     "hasClaimApi": false,
     "hasRewardApi": false,
-    "hasAuthApi": false,
+    "hasAuthApi": true,
     "hasAccountApi": true,
     "hasEligibleTrue": false,
     "hasCanClaimTrue": false,
@@ -260,14 +262,14 @@
       {
         "domain": "api",
         "seenAt": "2026-12-19T07:35:50.330Z",
-        "source": "current",
+        "source": "history",
         "detail": null
       },
       {
         "domain": "semantic",
         "seenAt": "2026-12-19T07:35:50.330Z",
-        "source": "current",
-        "detail": "ACTIVATION_RELEVANT_PROXY"
+        "source": "history",
+        "detail": null
       }
     ],
     "firstSeenAt": "2026-12-19T07:35:50.330Z",
@@ -587,15 +589,57 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-19_063459",
+      "baselineSnapshotId": "2026-12-19_073510",
       "status": "DRIFT",
       "newSurfaceCount": 5,
-      "missingSurfaceCount": 7,
+      "missingSurfaceCount": 5,
       "newHostCount": 0,
       "missingHostCount": 0,
       "newHosts": [],
       "missingHosts": [],
       "newSurfaces": [
+        {
+          "url": "https://pbs.twimg.com/profile_images/1829507405899608064/5J71gUmG_normal.png",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1824033044245753856/9IUvdvMH_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1792657233911631872/TR1vKYPp_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1809754046837764096/_NtsEzAI_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1762245330446475264/QHWkh-Zu_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        }
+      ],
+      "missingSurfaces": [
         {
           "url": "https://pbs.twimg.com/profile_images/1800815353787781120/MI16hMm2_normal.jpg",
           "origin": "https://pbs.twimg.com",
@@ -613,6 +657,14 @@
           "resourceType": "image"
         },
         {
+          "url": "https://pbs.twimg.com/profile_images/1802368697304240129/dIVrPbZh_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
           "url": "https://pbs.twimg.com/profile_images/1807058019915550720/Wo8FOaHA_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
@@ -621,73 +673,7 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1761825676855033856/eQHH1KdB_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
           "url": "https://pbs.twimg.com/profile_images/1824032751508471808/VRnVZcpW_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        }
-      ],
-      "missingSurfaces": [
-        {
-          "url": "https://pbs.twimg.com/profile_images/1574195511669805057/DOCyvbVg_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1243898651425910784/UY4URbq9_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1753285300196171776/7lpjSIst_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1765515497028612096/lDhADy2G_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1763075168815968257/QifIr3BR_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1762245330446475264/QHWkh-Zu_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1829507405899608064/5J71gUmG_normal.png",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -710,60 +696,58 @@
     "firstPartyApiCount": 6
   },
   "discovery": {
-    "checkedAt": "2026-12-19T07:35:28.852Z",
-    "sourceSnapshotId": "2026-12-19_073510",
-    "snapshotDir": "2026-12-19_073510",
+    "checkedAt": "2026-12-19T07:47:08.848Z",
+    "sourceSnapshotId": "2026-12-19_074650",
+    "snapshotDir": "2026-12-19_074650",
     "newUnknownChange": true,
-    "keyFunctionCandidate": "api:/account/2956wv5aftp6uukoesehhxckhc5kvrm9hpukhqezr456",
+    "keyFunctionCandidate": "api:/account/1zrhfwwgrhnr6glh27av3wvypzu7pr9hbykpmcfsune",
     "newLabels": [
-      "0.01 sol",
-      "@benlee",
-      "@deano",
-      "@garikhakobian",
-      "@phunk3258",
-      "boosted mining",
-      "boosts",
-      "de",
-      "ga",
-      "now",
-      "ph",
-      "view transaction",
-      "×156",
-      "×20",
-      "×44"
+      "5u",
+      "5uki…zkn2",
+      "@barbedwire",
+      "@porkius",
+      "@scottpaton22",
+      "ba",
+      "bm",
+      "bmum…9jeb",
+      "gn",
+      "gnn5…emnx",
+      "sc",
+      "×158",
+      "×2",
+      "×26",
+      "×42"
     ],
     "newRoutes": [
-      "/account/2956wv5aftp6uukoesehhxckhc5kvrm9hpukhqezr456",
-      "/account/8fqusc3fmcmvrxmtiharbggmfvzxmxnkh6reemlcq8yr",
-      "/account/are1qrbxx7p9ij6w6kmqpqs7mdbkk7pxmpirgr685uoy",
-      "/account/bivuxy9oepvr3snfmwc9csixv6ew56opvmjpzkvtnmci",
-      "/account/cr9iuis184yngaxkjebatwe8xpkmch9fznbxzbgyf73y",
-      "/account/elkraqw9yvygdot7lrkeyn2paq7dmfa8vxbc7z3gzcwd",
-      "/account/gemgnoh5fp8eqfbrnjvscsbfeif4gwosgjkcebvd6ebl"
+      "/account/1zrhfwwgrhnr6glh27av3wvypzu7pr9hbykpmcfsune",
+      "/account/2n7j1iurpxv3fjka1qtjjpmjtuqkraxfhzmu924xwhjd",
+      "/account/5ukiojboieqbybwpajy1sj7f3winoxt2mhvfn1khzkn2",
+      "/account/6zqhhrnfextggmbvys7smonf2bunzdx3z8fzdxvz9zj3",
+      "/account/bmumj9gwafr9msaarjlcxrahanqspy5uqz1grdlb9jeb",
+      "/account/gnn51cf6rgos7pay7m7mahohhfmpftrb4authg92emnx",
+      "/account/j77ncmkxlpaadskvemnangd5pzjgkvdvf3deipnyyoza"
     ],
     "newApiRoutes": [
-      "/account/2956wv5aftp6uukoesehhxckhc5kvrm9hpukhqezr456",
-      "/account/8fqusc3fmcmvrxmtiharbggmfvzxmxnkh6reemlcq8yr",
-      "/account/are1qrbxx7p9ij6w6kmqpqs7mdbkk7pxmpirgr685uoy",
-      "/account/bivuxy9oepvr3snfmwc9csixv6ew56opvmjpzkvtnmci",
-      "/account/cr9iuis184yngaxkjebatwe8xpkmch9fznbxzbgyf73y",
-      "/account/elkraqw9yvygdot7lrkeyn2paq7dmfa8vxbc7z3gzcwd",
-      "/account/gemgnoh5fp8eqfbrnjvscsbfeif4gwosgjkcebvd6ebl"
+      "/account/1zrhfwwgrhnr6glh27av3wvypzu7pr9hbykpmcfsune",
+      "/account/2n7j1iurpxv3fjka1qtjjpmjtuqkraxfhzmu924xwhjd",
+      "/account/5ukiojboieqbybwpajy1sj7f3winoxt2mhvfn1khzkn2",
+      "/account/6zqhhrnfextggmbvys7smonf2bunzdx3z8fzdxvz9zj3",
+      "/account/bmumj9gwafr9msaarjlcxrahanqspy5uqz1grdlb9jeb",
+      "/account/gnn51cf6rgos7pay7m7mahohhfmpftrb4authg92emnx",
+      "/account/j77ncmkxlpaadskvemnangd5pzjgkvdvf3deipnyyoza"
     ],
     "newLiveApiRoutes": [],
     "newKeywords": [
-      "5uoy",
-      "are1",
-      "benlee",
-      "boosted",
-      "boosts",
-      "coco0x",
-      "deano",
-      "garikhakobian",
-      "phunk3258",
-      "tossi",
-      "transaction",
-      "view"
+      "5uki",
+      "9jeb",
+      "barbedwire",
+      "bmum",
+      "emnx",
+      "gnn5",
+      "pontios",
+      "porkius",
+      "scottpaton22",
+      "zkn2"
     ],
     "criticalKeywords": [],
     "apiResponseDrift": {
@@ -773,17 +757,17 @@
     }
   },
   "whyItMatters": "Low activity but high-sensitivity changes suggest stealth deployment.",
-  "alphaScore": 31,
+  "alphaScore": 32,
   "alphaClass": "WATCH",
   "triggerState": "WATCHING",
   "suggestedAction": "Watch closely and wait for confirmation.",
   "activationState": "IDLE",
   "activationAction": "No fresh activation event confirmed.",
-  "eventType": "NOISE",
+  "eventType": "ELEVATED SIGNAL EVENT",
   "signalRegime": "TRANSITIONAL SIGNAL",
   "signalFusion": "UNCLASSIFIED SIGNAL MIX",
-  "priority": "MEDIUM",
+  "priority": "HIGH",
   "eta": "unknown",
-  "signature": "MEDIUM::35::AUTH::",
-  "alertSignature": "47fedd4ac4b6a3fd8d1748192b643d30fdee8992467f53a33fc160597cbcc384"
+  "signature": "HIGH::40::AUTH::",
+  "alertSignature": "07f41b0f73bfed1c20b6636b0eaf5e5ed460b25eb4f20a5ca3b866cdb55c1d86"
 }
