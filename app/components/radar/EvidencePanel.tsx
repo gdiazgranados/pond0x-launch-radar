@@ -1,21 +1,27 @@
 import { IndicatorHelp } from "./IndicatorHelp"
 import Link from "next/link"
+import type { RadarReadFreshness } from "../../lib/radar-read-freshness"
 import type { EvidenceLedger, EvidenceDeliveryState, TelegramDeliveryTest } from "../../types/evidence"
 
-export function EvidencePanel({ ledger, delivery, test }: { ledger: EvidenceLedger | null; delivery?: EvidenceDeliveryState | null; test?: TelegramDeliveryTest | null }) {
+export function EvidencePanel({ ledger, delivery, test, freshness }: { freshness?: RadarReadFreshness | null; ledger: EvidenceLedger | null; delivery?: EvidenceDeliveryState | null; test?: TelegramDeliveryTest | null }) {
   const records = Array.isArray(delivery?.records) ? delivery.records : []
   const sentRecords = records.filter(r=>r.status==="SENT")
   const latestSent = sentRecords[sentRecords.length - 1]
   const transport = test?.status==="SENT" ? (delivery?.mode || "Awaiting activation baseline") : "Awaiting confirmed test"
+  const displayCurrent=freshness?.status==="COHERENT"
   const statusFor = (id:string) => records.find(r=>r.id===id)
   return <section className="mt-5 rounded-2xl border border-cyan-500/20 bg-[#05070a] p-5">
     <h2 className="text-lg font-semibold text-white">Evidence &amp; Telegram <IndicatorHelp label="Evidence & Telegram" /></h2>
     <p className="mt-2 text-sm text-slate-400">Shared evidence archive · Separately verified Telegram delivery</p>
     <div className="mt-3 grid gap-3 md:grid-cols-3">
       <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">Transport: <span className={test?.status==="SENT"?"text-emerald-300":"text-amber-300"}>{test?.status==="SENT"?"Test accepted":"Not confirmed"}</span><div className="mt-1 text-xs text-slate-500">{test?.sentAt || "—"}</div></div>
-      <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">General alerts: {transport}<div className="mt-1 text-xs text-slate-500">INFO / WARNING · CRITICAL reserved</div><div className="mt-1 text-xs text-slate-500">Last checked: {delivery?.checkedAt || "—"}</div></div>
+      <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">General alerts: {displayCurrent ? transport : "Unverified freshness"}<div className="mt-1 text-xs text-slate-500">INFO / WARNING · CRITICAL reserved</div><div className="mt-1 text-xs text-slate-500">Last checked: {delivery?.checkedAt || "—"}</div></div>
       <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">Last real evidence alert: {latestSent?.sentAt || "None recorded"}</div>
     </div>
+    {!displayCurrent && <div className="mt-3 rounded-xl border border-amber-400/30 bg-amber-400/5 p-3 text-sm text-amber-200">
+      Dashboard data freshness: {freshness?.status || "UNKNOWN"}. The values below are last observed, not a verified current sweep.
+      {freshness?.issues?.length ? <p className="mt-1 text-xs">{freshness.issues.join(" · ")}</p> : null}
+    </div>}
     {!ledger ? <p className="mt-4 text-slate-400">Awaiting the first published evidence sweep. Missing data does not mean no activity.</p> : <>
       <p className="mt-2 text-xs text-slate-500">Evaluated: {ledger.generatedAt} · Historical snapshot, not a live feed</p>
       <div className="mt-4 grid gap-3 md:grid-cols-3">

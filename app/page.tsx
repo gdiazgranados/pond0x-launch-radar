@@ -207,6 +207,7 @@ export default function Home() {
     chainIntelligence,
     chainBaseline,
     miningIntelligence,
+    readFreshness,
     evidenceLedger,
     telegramDeliveryTest,
     evidenceDeliveryState,
@@ -906,7 +907,7 @@ export default function Home() {
           </div>
         </header>
 
-        <EvidencePanel ledger={evidenceLedger} delivery={evidenceDeliveryState} test={telegramDeliveryTest} />
+        <EvidencePanel freshness={readFreshness} ledger={evidenceLedger} delivery={evidenceDeliveryState} test={telegramDeliveryTest} />
 
         <section className="mb-5 grid gap-4 xl:grid-cols-[1.1fr_0.9fr]">
           <HeartbeatPanel
