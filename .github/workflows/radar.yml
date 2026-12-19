@@ -196,7 +196,7 @@ jobs:
           rm -rf /tmp/radar-data
           if git ls-remote --exit-code --heads origin radar-data; then git worktree add /tmp/radar-data origin/radar-data; else git worktree add -b radar-data /tmp/radar-data; fi
           mkdir -p /tmp/radar-data/data /tmp/radar-data/snapshots
-          rsync -a --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' --exclude='telegram-delivery-test.json' --exclude='evidence-delivery-state.json' .publish/data/ /tmp/radar-data/data/
+          rsync -ac --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' --exclude='telegram-delivery-test.json' --exclude='evidence-delivery-state.json' .publish/data/ /tmp/radar-data/data/
           rsync -a --delete .publish/snapshots/ /tmp/radar-data/snapshots/
           cd /tmp/radar-data
           cp "$GITHUB_WORKSPACE/.publish/data/heartbeat.json" data/heartbeat.json
@@ -204,7 +204,10 @@ jobs:
           git config user.name "radar-bot"
           git config user.email "bot@radar.ai"
           git add data snapshots
-          git add -f data/heartbeat.json data/latest.json
+          git add -f data/heartbeat.json data/latest.json data/evidence-ledger.json data/evidence-state.json
+          for file in evidence-ledger.json evidence-state.json; do
+            cmp -s "data/$file" "$GITHUB_WORKSPACE/.publish/data/$file" || { echo "$file mismatch before commit"; exit 1; }
+          done
           cmp -s data/heartbeat.json "$GITHUB_WORKSPACE/.publish/data/heartbeat.json" || { echo "heartbeat mismatch before commit"; exit 1; }
           cmp -s data/latest.json "$GITHUB_WORKSPACE/.publish/data/latest.json" || { echo "latest mismatch before commit"; exit 1; }
           git commit -m "Auto radar data update" || echo "No changes"
@@ -212,6 +215,10 @@ jobs:
           git show HEAD:data/latest.json > /tmp/committed-latest.json
           cmp -s /tmp/committed-heartbeat.json "$GITHUB_WORKSPACE/.publish/data/heartbeat.json" || { echo "committed heartbeat mismatch"; exit 1; }
           cmp -s /tmp/committed-latest.json "$GITHUB_WORKSPACE/.publish/data/latest.json" || { echo "committed latest mismatch"; exit 1; }
+          for file in evidence-ledger.json evidence-state.json; do
+            git show "HEAD:data/$file" > "/tmp/committed-$file"
+            cmp -s "/tmp/committed-$file" "$GITHUB_WORKSPACE/.publish/data/$file" || { echo "$file committed mismatch"; exit 1; }
+          done
           git push origin HEAD:radar-data
           cd -
           git worktree remove /tmp/radar-data --force || true
