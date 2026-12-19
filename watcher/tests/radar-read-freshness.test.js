@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {radarReadUrl,assessRadarRead}=require("../../app/lib/radar-read-freshness.ts");
+const {radarReadUrl,assessRadarRead,requiresFreshRadarRead}=require("../../app/lib/radar-read-freshness.ts");
 const now=Date.parse("2026-12-19T18:53:00Z"), iso=ms=>new Date(ms).toISOString();
 const all={latest:iso(now-4*60000),heartbeat:iso(now-4*60000+1000),ledger:iso(now-4*60000),infrastructure:iso(now-4*60000-1000),delivery:iso(now-4*60000+12000),telegram:iso(now-4*60000-500),heartbeatStatus:"success"};
 test("short-lived stable raw URL avoids independently cached branch URLs",()=>{
@@ -20,3 +20,5 @@ test("stale ledger or mismatched delivery not represented as current",()=>{
  assert.equal(assessRadarRead({...all,telegram:null},now).status,"MISSING");
  assert.equal(assessRadarRead({...all,heartbeatStatus:"running"},now).status,"INCONSISTENT");
 });
+
+test("refresh is bounded to six status artifacts; heavy historical files keep prior cache policy",()=>{for(const f of ["latest.json","heartbeat.json","evidence-ledger.json","infrastructure-drift.json","evidence-delivery-state.json","telegram-health.json"])assert.equal(requiresFreshRadarRead(f),true);for(const f of ["history.json","reward-recipients.json","chain-intelligence.json","clear-intelligence.json"])assert.equal(requiresFreshRadarRead(f),false)});

@@ -1,3 +1,6 @@
+// Small status artifacts must agree; larger historical/analytical files retain their existing cache policy.
+const FRESH_RADAR_FILES = new Set(["latest.json","heartbeat.json","evidence-ledger.json","infrastructure-drift.json","evidence-delivery-state.json","telegram-health.json"])
+export function requiresFreshRadarRead(file: string): boolean { return FRESH_RADAR_FILES.has(file) }
 // One short-lived cache key per server response, not a unique URL per visitor.
 export function radarReadUrl(base: string, file: string, now: number): string {
   const url = new URL(base.replace(/\/+$/, "") + "/" + file.replace(/^\/+/, ""))

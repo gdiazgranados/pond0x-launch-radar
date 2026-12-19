@@ -7,21 +7,17 @@ function source(path) {
   return readFileSync(join(process.cwd(), path), "utf8")
 }
 
-test("radar API uses stable upstream URLs and shared CDN caching", () => {
+test("radar API refreshes the six bounded status files and retains shared CDN caching", () => {
   const route = source("app/api/radar/route.ts")
-
+  const helper = source("app/lib/radar-read-freshness.ts")
   assert.equal(route.includes("?t=${Date.now()}"), false)
-  // Only history.json bypasses the Next.js Data Cache.
-  // Other radar artifacts retain 60-second revalidation.
-  assert.match(
-    route,
-    /file === "history\.json"\s*\?\s*\{\s*cache: "no-store"\s*\}\s*:\s*\{\s*next: \{\s*revalidate: 60\s*\}\s*\}/
-  )
+  assert.match(route, /requiresFreshRadarRead\(file\)/)
+  assert.match(route, /fresh \|\| file === "history\.json" \? \{ cache: "no-store"/)
   assert.match(route, /next: \{ revalidate: 60 \}/)
-  assert.match(
-    route,
-    /s-maxage=60, stale-while-revalidate=300/
-  )
+  assert.match(route, /"Vercel-CDN-Cache-Control": "public, s-maxage=60"/)
+  assert.match(route, /readFreshness.status === "COHERENT"/)
+  assert.match(route, /\{ "Cache-Control": "no-store" \}/)
+  assert.match(helper, /Math.floor\(now \/ 60_000\)/)
 })
 
 test("radar API excludes unused heavy historical artifacts", () => {

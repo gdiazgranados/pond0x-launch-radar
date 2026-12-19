@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server"
-import { radarReadUrl, assessRadarRead } from "../../lib/radar-read-freshness"
+import { radarReadUrl, assessRadarRead, requiresFreshRadarRead } from "../../lib/radar-read-freshness"
 import { selectCurrentSnapshot } from "../../lib/snapshot-consistency"
 import clearResearchBaseline from "../../../public/data/clear-intelligence.json"
 
 const RADAR_DATA_BASE = process.env.NEXT_PUBLIC_RADAR_DATA_BASE || "https://raw.githubusercontent.com/gdiazgranados/pond0x-launch-radar/radar-data/data"
-export const dynamic = "force-dynamic"
 async function loadRemoteJson(file: string, readAt: number) {
   try {
-    const res = await fetch(radarReadUrl(RADAR_DATA_BASE, file, readAt), { cache: "no-store", signal: AbortSignal.timeout(15_000) })
+    const fresh = requiresFreshRadarRead(file)
+    const url = fresh ? radarReadUrl(RADAR_DATA_BASE, file, readAt) : `${RADAR_DATA_BASE}/${file.replace(/^\/+/, "")}`
+    const res = await fetch(url, fresh || file === "history.json" ? { cache: "no-store", signal: AbortSignal.timeout(15_000) } : { next: { revalidate: 60 }, signal: AbortSignal.timeout(15_000) })
     if (["infrastructure-drift.json","telegram-delivery-test.json","evidence-delivery-state.json"].includes(file) && res.status === 404) return null
     if (!res.ok) throw new Error(`${file} failed (${res.status})`)
     return await res.json()
@@ -35,7 +36,7 @@ export async function GET() {
     const compactRecipients = compactRecipientLedger(rewardRecipients || chainIntelligence?.recipientLedger)
     const mergedChainIntelligence = chainIntelligence ? { ...chainIntelligence, recipientLedger: compactRecipients, distributorIntelligence: distributorIntelligence || null } : compactRecipients || distributorIntelligence ? { recipientLedger: compactRecipients, distributorIntelligence: distributorIntelligence || null } : null
     const headers: Record<string,string> = readFreshness.status === "COHERENT" ? { "Cache-Control": "public, max-age=0, must-revalidate", "Vercel-CDN-Cache-Control": "public, s-maxage=60" } : { "Cache-Control": "no-store" }
-    return NextResponse.json({ readFreshness, evidenceLedger, telegramDeliveryTest, evidenceDeliveryState, alerts: Array.isArray(alertsHistory) ? alertsHistory.filter(item => item?.sentAt) : [], latest: current, snapshotConsistency: consistency, infrastructureDrift, history: normalizedHistory, heartbeat, sentinelState, sentinelEvents, chainIntelligence: mergedChainIntelligence, chainBaseline, systemHealth, telegramHealth, miningIntelligence, clearIntelligence: clearIntelligence || clearResearchBaseline, source: "remote-radar-data", fetchedAt: new Date().toISOString() }, { headers })
+    return NextResponse.json({ evidenceLedger, readFreshness, telegramDeliveryTest, evidenceDeliveryState, alerts: Array.isArray(alertsHistory) ? alertsHistory.filter(item => item?.sentAt) : [], latest: current, snapshotConsistency: consistency, infrastructureDrift, history: normalizedHistory, heartbeat, sentinelState, sentinelEvents, chainIntelligence: mergedChainIntelligence, chainBaseline, systemHealth, telegramHealth, miningIntelligence, clearIntelligence: clearIntelligence || clearResearchBaseline, source: "remote-radar-data", fetchedAt: new Date().toISOString() }, { headers })
   } catch (err) {
     console.error("Radar API error:", err)
     return NextResponse.json({ error: "Radar API failed", details: err instanceof Error ? err.message : "unknown" }, { status: 500 })
