@@ -19,7 +19,7 @@ export type InfrastructureReport = {
 
 export function InfrastructureDriftPanel({ report, now }: { report: InfrastructureReport | null; now: number | null }) {
   const stale = report && now !== null && now - Date.parse(report.checkedAt) > 2 * 60 * 60 * 1000
-  const verified = report?.miningCoverage.state === "LIVE_CONFIRMED" && !stale
+  const verified = ["LIVE_CONFIRMED","PUBLIC_PROGRESS_OBSERVED"].includes(report?.miningCoverage.state??"") && !stale
   const peer = report?.miningCoverage.observatory?.flatPeerTraffic
   const peerHistory = report?.peerTrafficHistory ?? []
   return <section className="mb-5 rounded-3xl border border-white/10 bg-[#071019] p-5">

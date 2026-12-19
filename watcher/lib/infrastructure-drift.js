@@ -1,4 +1,5 @@
 "use strict";
+const { freshProgress }=require("./public-mining-progress");
 const { buildNetworkIntelligence } = require("./network-intelligence");
 
 // Retain only protocol, host, and route template; never query strings, credentials,
@@ -84,20 +85,25 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
   }
   const mining = routes.find(r => r.route === "/mining");
   const peers = peerHistory(previous, observatory, checkedAt);
-  const observed = observatory && observatory.subscriptionConfirmed === true && observatory.status === "LIVE" &&
+  const progress=freshProgress(observatory,checkedAt);
+  const publicObserved=!!progress?.validFrames;
+  const obsAge=Date.parse(checkedAt)-Date.parse(observatory?.generatedAt||"");
+  const acknowledged=Number.isFinite(obsAge)&&Math.abs(obsAge)<=120000&&observatory?.subscriptionConfirmed===true&&["LIVE","IDLE","CACHED"].includes(observatory.status);
+  const observed = acknowledged && observatory.status === "LIVE" &&
     observatory.observedMinerSignals > 0;
-  const noSignal = observatory && observatory.subscriptionConfirmed === true &&
+  const noSignal = !publicObserved && acknowledged &&
     observatory.observedMinerSignals === 0;
   const priorAge = Date.parse(checkedAt) - Date.parse(previous?.checkedAt || "");
   const priorConsecutive = priorAge >= 0 && priorAge <= 3 * 60 * 60 * 1000;
   const silentSamples = noSignal ? (priorConsecutive ? (previous?.miningCoverage?.consecutiveSilentSweeps || 0) : 0) + 1 : 0;
-  const coverageState = observed ? "LIVE_CONFIRMED" : noSignal ? "NO_MINER_SIGNAL" : "UNVERIFIED";
+  const coverageState = observed ? "LIVE_CONFIRMED" : publicObserved ? "PUBLIC_PROGRESS_OBSERVED" : noSignal ? "NO_MINER_SIGNAL" : "UNVERIFIED";
   const reasons = [];
   if (mining?.walletGate) reasons.push("Public mining route is wallet-gated; authenticated activity is not observed.");
   if (!mining?.complete) reasons.push("Mining route capture incomplete.");
+  if (publicObserved) reasons.push("xMiner public valid progress frames observed; RUNNING/reward and CLAIMING are reported events, not identified miners or settlements.");
   if (noSignal) reasons.push("Observatory acknowledged its subscription but reported zero recognized miner signals.");
   if (peers.current) reasons.push("Flat peer traffic observed. Reported peers is an upstream numerical field, not a miner count.");
-  if (!observed && !noSignal) reasons.push("Observatory subscription or payload could not be validated.");
+  if (!observed && !publicObserved && !noSignal) reasons.push("Observatory subscription or payload could not be validated.");
   if (silentSamples >= 3) reasons.push("Three or more recent sweeps without a recognized miner signal: investigate coverage, not miner inactivity.");
   const chainAge = Date.parse(checkedAt) - Date.parse(chain?.generatedAt || "");
   const chainFresh = chainAge >= -120000 && chainAge <= 15 * 60 * 1000;
@@ -114,7 +120,7 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
     reasons.push("Tracked distributor transfers coexist with zero recognized miner signals; review transaction-level relationship before attributing mining activity.");
   }
   let status = "BASELINE";
-  if (routes.some(r => !r.complete) || !observed) status = "COVERAGE_UNVERIFIED";
+  if (routes.some(r => !r.complete) || (!observed && !publicObserved)) status = "COVERAGE_UNVERIFIED";
   else if (observedChanges.length) status = "SURFACE_DRIFT";
   else if (previous) status = "STABLE";
   return {
@@ -126,7 +132,7 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
         status: observatory.status, subscriptionConfirmed: observatory.subscriptionConfirmed === true,
         observedMinerSignals: Number.isFinite(observatory.observedMinerSignals) ? observatory.observedMinerSignals : null,
         generatedAt: observatory.generatedAt || null, visibility: observatory.visibility || null,
-        flatPeerTraffic: peers.current,
+        flatPeerTraffic: peers.current, validProgress: progress,
       } : null },
     alertCandidates: [
       ...(silentSamples >= 3 ? [{ type: "MINING_VISIBILITY_UNVERIFIED", severity: "WARNING", consecutiveSweeps: silentSamples }] : []),

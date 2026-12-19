@@ -2,6 +2,7 @@
 
 // Independent evidence layers. None is a measurement of all active miners.
 // Reuse only bounded aggregates. Never retain signatures, keys, wallet rows or raw frames.
+const {freshProgress}=require("./public-mining-progress");
 const MAX_SKEW_MS = 120_000;
 const MAX_GAP_MS = 3 * 60 * 60 * 1000;
 const MAX_HISTORY = 48;
@@ -81,7 +82,8 @@ function buildNetworkIntelligence({observatory,peers,chain,previous,checkedAt}) 
   const confirmed = obsFresh && observatory?.subscriptionConfirmed===true && ["LIVE","IDLE","CACHED"].includes(observatory.status);
   const signals = confirmed && int(observatory?.observedMinerSignals) && (observatory.observedMinerSignals===0 || observatory.status==="LIVE") ? observatory.observedMinerSignals : null;
   const transport = confirmed ? "SUBSCRIPTION_CONFIRMED" : "SUBSCRIPTION_UNVERIFIED";
-  const mining = signals===null?"MINING_UNVERIFIED":signals>0?"RECOGNIZED_MINER_SIGNALS":"NO_RECOGNIZED_MINER_SIGNALS";
+  const publicProgress=freshProgress(observatory,checkedAt);
+  const mining = publicProgress?.validFrames?"PUBLIC_PROGRESS_OBSERVED":signals===null?"MINING_UNVERIFIED":signals>0?"RECOGNIZED_MINER_SIGNALS":"NO_RECOGNIZED_MINER_SIGNALS";
   const distribution = distributionEvidence(chain,checkedAt);
   const p=peers?.current;
   const current = confirmed&&signals!==null&&validRange(p)&&distribution.transfers5m!==null ?
@@ -94,10 +96,12 @@ function buildNetworkIntelligence({observatory,peers,chain,previous,checkedAt}) 
   if(current)prior.set(current.at,current);
   const alignedHistory=[...prior.values()].sort((a,b)=>a.at.localeCompare(b.at)).slice(-MAX_HISTORY);
   const relationship = !current?"SOURCES_NOT_ALIGNED":
+    publicProgress?.validFrames && current.transfers5m>0?"PUBLIC_PROGRESS_AND_TRACKED_DISTRIBUTOR_TRANSFERS":
+    publicProgress?.validFrames?"PUBLIC_PROGRESS_NO_RECENT_TRACKED_TRANSFERS":
     current.recognizedMinerSignals===0 && current.transfers5m>0?"DISTRIBUTOR_TRANSFERS_WITHOUT_RECOGNIZED_MINER_SIGNALS":
     current.recognizedMinerSignals>0 && current.transfers5m>0?"COINCIDENT_SIGNALS_AND_TRANSFERS":
     current.recognizedMinerSignals>0?"RECOGNIZED_SIGNALS_NO_RECENT_TRACKED_TRANSFERS":"NO_RECOGNIZED_SIGNALS_OR_RECENT_TRACKED_TRANSFERS";
-  return {version:1,checkedAt,transport,mining,recognizedMinerSignals:signals,counter:peerPattern(peers?.history||[],p),distribution,
+  return {version:1,checkedAt,transport,mining,recognizedMinerSignals:signals,publicProgress,counter:peerPattern(peers?.history||[],p),distribution,
     alignment:{state:relationship,skewSeconds:current?.skewSeconds??null,windowSeconds:MAX_SKEW_MS/1000,alignedSamples:alignedHistory.length,
       interpretation:"Temporal comparison of independent observations only; neither proves mining volume, identity, causation, or protocol migration."},
     alignedHistory};

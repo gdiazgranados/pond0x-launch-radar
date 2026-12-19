@@ -4,6 +4,8 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { PUBLIC_ROUTES, summarizeRoute, buildReport, normalizeFlatPeerTraffic } = require("./lib/infrastructure-drift");
 
+const { normalizeValidProgress } = require("./lib/public-mining-progress");
+
 const TARGET_ORIGIN = "https://www.pond0x.com";
 const OBSERVATORY = "https://pond0x-blockchain-graph-three.vercel.app/api/miners";
 const CHAIN_PATH = path.join(__dirname, "..", "public", "data", "chain-intelligence.json");
@@ -38,6 +40,7 @@ async function captureRoute(browser, route) {
 async function observeObservatory() {
   try {
     const res = await fetch(OBSERVATORY, { signal: AbortSignal.timeout(12_000), cache: "no-store" });
+    if (!res.ok) return null;
     const data = await res.json();
     // Never retain miner rows or identifiers. Reject stale snapshots.
     const age = Date.now() - Date.parse(data.generatedAt || "");
@@ -45,7 +48,8 @@ async function observeObservatory() {
     return { status: data.status, subscriptionConfirmed: data.subscriptionConfirmed,
       observedMinerSignals: data.observedMinerSignals, generatedAt: data.generatedAt,
       visibility: typeof data.visibility === "string" ? data.visibility : null,
-      flatPeerTraffic: normalizeFlatPeerTraffic(data.diagnostics?.flatPeerTraffic) };
+      flatPeerTraffic: normalizeFlatPeerTraffic(data.diagnostics?.flatPeerTraffic),
+      validProgress: normalizeValidProgress(data.diagnostics?.validProgress) };
   } catch { return null; }
 }
 
