@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-19T08:37:35.207Z",
+  "checkedAt": "2026-12-19T09:35:45.113Z",
   "status": "COVERAGE_UNVERIFIED",
-  "baselineAt": "2026-12-19T08:33:28.436Z",
+  "baselineAt": "2026-12-19T08:37:35.207Z",
   "scope": "Unauthenticated public route observations; changes are not proof of infrastructure or contract migration.",
   "routes": [
     {
@@ -21,7 +21,6 @@
         "https://plugin.jup.ag",
         "https://pulse.walletconnect.org",
         "https://www.pond0x.com/",
-        "https://www.pond0x.com/api/activity",
         "https://www.pond0x.com/api/auth/session",
         "https://www.pond0x.com/api/max/search",
         "https://www.pond0x.com/api/promotions",
@@ -259,37 +258,37 @@
   ],
   "chainContext": {
     "status": "TRACKED_DISTRIBUTOR_HEALTHY",
-    "checkedAt": "2026-12-19T08:37:19.004Z",
+    "checkedAt": "2026-12-19T09:35:28.383Z",
     "activityState": "QUIET",
     "rewardTransfersInAlertWindow": 0,
     "relationship": "Independent wPOND distributor context only; identifies neither miners nor a migrated program."
   },
   "networkIntelligence": {
     "version": 1,
-    "checkedAt": "2026-12-19T08:37:35.207Z",
+    "checkedAt": "2026-12-19T09:35:45.113Z",
     "transport": "SUBSCRIPTION_CONFIRMED",
     "mining": "NO_RECOGNIZED_MINER_SIGNALS",
     "recognizedMinerSignals": 0,
     "counter": {
       "pattern": "BIDIRECTIONAL",
-      "comparisons": 22,
+      "comparisons": 23,
       "up": 7,
-      "down": 14,
+      "down": 15,
       "unchanged": 0,
       "overlap": 1,
       "lastComparison": {
-        "fromAt": "2026-12-19T08:33:28.368Z",
-        "toAt": "2026-12-19T08:37:35.162Z",
-        "elapsedMs": 246794,
-        "lowerDelta": 1,
-        "upperDelta": 1,
-        "direction": "UP"
+        "fromAt": "2026-12-19T08:37:35.162Z",
+        "toAt": "2026-12-19T09:35:45.060Z",
+        "elapsedMs": 3489898,
+        "lowerDelta": -3,
+        "upperDelta": -3,
+        "direction": "DOWN"
       },
       "interpretation": "Direction describes reported counter ranges only; does not establish cumulative semantics, sessions, or miner count."
     },
     "distribution": {
       "state": "TRACKED_DISTRIBUTOR_QUIET_1H",
-      "checkedAt": "2026-12-19T08:37:19.004Z",
+      "checkedAt": "2026-12-19T09:35:28.383Z",
       "transfers5m": 0,
       "transfers1h": 0,
       "wpond5m": 0,
@@ -297,9 +296,9 @@
     },
     "alignment": {
       "state": "NO_RECOGNIZED_SIGNALS_OR_RECENT_TRACKED_TRANSFERS",
-      "skewSeconds": 16,
+      "skewSeconds": 17,
       "windowSeconds": 120,
-      "alignedSamples": 22,
+      "alignedSamples": 23,
       "interpretation": "Temporal comparison of independent observations only; neither proves mining volume, identity, causation, or protocol migration."
     },
     "alignedHistory": [
@@ -566,6 +565,18 @@
         "wpond5m": 0,
         "wpond1h": 0,
         "skewSeconds": 16
+      },
+      {
+        "at": "2026-12-19T09:35:45.060Z",
+        "chainAt": "2026-12-19T09:35:28.383Z",
+        "reportedPeersMin": 1420,
+        "reportedPeersMax": 1420,
+        "recognizedMinerSignals": 0,
+        "transfers5m": 0,
+        "transfers1h": 0,
+        "wpond5m": 0,
+        "wpond1h": 0,
+        "skewSeconds": 17
       }
     ]
   },
@@ -730,6 +741,13 @@
       "withSignatureField": 8,
       "reportedPeersMin": 1423,
       "reportedPeersMax": 1423
+    },
+    {
+      "at": "2026-12-19T09:35:45.060Z",
+      "flatMessages": 16,
+      "withSignatureField": 8,
+      "reportedPeersMin": 1420,
+      "reportedPeersMax": 1420
     }
   ],
   "legacyRoutes": {
@@ -741,10 +759,10 @@
     {
       "route": "/",
       "api": {
-        "added": [
+        "added": [],
+        "removed": [
           "https://www.pond0x.com/api/activity"
-        ],
-        "removed": []
+        ]
       },
       "sockets": {
         "added": [],
@@ -758,7 +776,7 @@
   ],
   "miningCoverage": {
     "state": "NO_MINER_SIGNAL",
-    "consecutiveSilentSweeps": 23,
+    "consecutiveSilentSweeps": 24,
     "reasons": [
       "Public mining route is wallet-gated; authenticated activity is not observed.",
       "Observatory acknowledged its subscription but reported zero recognized miner signals.",
@@ -769,14 +787,14 @@
       "status": "IDLE",
       "subscriptionConfirmed": true,
       "observedMinerSignals": 0,
-      "generatedAt": "2026-12-19T08:37:35.162Z",
+      "generatedAt": "2026-12-19T09:35:45.060Z",
       "visibility": "FLAT_PEER_TRAFFIC_ONLY",
       "flatPeerTraffic": {
-        "at": "2026-12-19T08:37:35.162Z",
+        "at": "2026-12-19T09:35:45.060Z",
         "flatMessages": 16,
         "withSignatureField": 8,
-        "reportedPeersMin": 1423,
-        "reportedPeersMax": 1423
+        "reportedPeersMin": 1420,
+        "reportedPeersMax": 1420
       }
     }
   },
@@ -784,7 +802,7 @@
     {
       "type": "MINING_VISIBILITY_UNVERIFIED",
       "severity": "WARNING",
-      "consecutiveSweeps": 23
+      "consecutiveSweeps": 24
     },
     {
       "type": "PUBLIC_SURFACE_CHANGED",
