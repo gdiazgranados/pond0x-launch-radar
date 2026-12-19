@@ -22,3 +22,7 @@ export type EvidenceLedger = {
   issues: string[]
   events: EvidenceEvent[]
 }
+
+export type TelegramDeliveryTest = { version:number; status:string; sentAt?:string; checkedAt?:string }
+export type EvidenceDeliveryRecord = {id:string;level:string;status:string;kind:string;observedAt:string;updatedAt:string;sentAt?:string;message?:string}
+export type EvidenceDeliveryState = {version:number;mode:string;enabledAt:string;checkedAt:string;records:EvidenceDeliveryRecord[]}

@@ -9,6 +9,11 @@ const dataDir = path.join(__dirname, "..", "public", "data");
 const outputFile = path.join(dataDir, "telegram-health.json");
 const lastAlertFile = path.join(dataDir, "last-alert.json");
 const chainNotifyStateFile = path.join(dataDir, "chain-notify-state.json");
+const evidenceDeliveryFile = path.join(dataDir, "evidence-delivery-state.json");
+const crossChainDeliveryFile = path.join(dataDir, "cross-chain-reactivation.json");
+function latestSent(...values) {
+  return values.filter(v=>typeof v==="string"&&Number.isFinite(Date.parse(v))).sort((a,b)=>Date.parse(b)-Date.parse(a))[0] || null;
+}
 
 async function readJsonSafe(file) {
   try {
@@ -61,6 +66,8 @@ async function main() {
   const checkedAt = new Date().toISOString();
   const lastAlert = await readJsonSafe(lastAlertFile);
   const chainState = await readJsonSafe(chainNotifyStateFile);
+  const evidence = await readJsonSafe(evidenceDeliveryFile);
+  const cross = await readJsonSafe(crossChainDeliveryFile);
 
   const health = {
     checkedAt,
@@ -70,8 +77,8 @@ async function main() {
     chatReachable: false,
     botUsername: null,
     chatTitle: null,
-    lastSuccessfulAlertAt: lastAlert?.sentAt || null,
-    lastSuccessfulChainAlertAt: chainState?.lastSentAt || null,
+    lastSuccessfulAlertAt: latestSent(lastAlert?.sentAt, ...(evidence?.records || []).filter(r=>r.status==="SENT").map(r=>r.sentAt)),
+    lastSuccessfulChainAlertAt: latestSent(chainState?.lastSentAt, ...(cross?.deliveries || []).filter(r=>r.status==="SENT").map(r=>r.sentAt)),
     lastError: null,
   };
 

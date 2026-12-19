@@ -9,11 +9,21 @@ async function read(file, fallback) {
   catch (error) { if (error.code === "ENOENT") return fallback; throw error; }
 }
 async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now = Date.now(), chainOnly = false } = {}) {
-  const [chain, latest, previous, ledger, recipients] = await Promise.all([
+  const [chain, latest, previous, ledger, recipients, infraReport] = await Promise.all([
     read(path.join(dataDir, "chain-intelligence.json"), {}), read(path.join(dataDir, "latest.json"), {}),
     read(path.join(dataDir, "evidence-state.json"), {}), read(path.join(dataDir, "evidence-ledger.json"), { events: [] }),
-    read(path.join(dataDir, "reward-recipients.json"), {})]);
-  const result = evaluateEvidence({ chain, latest, previous, now, chainOnly });
+    read(path.join(dataDir, "reward-recipients.json"), {}),
+    read(path.join(dataDir, "infrastructure-drift.json"), {})]);
+  const infrastructure = {
+    schemaVersion: infraReport.schemaVersion || null, checkedAt: infraReport.checkedAt || null, baselineAt: infraReport.baselineAt || null,
+    routes: (Array.isArray(infraReport.routes) ? infraReport.routes : []).map(r=>({route:r.route,complete:r.complete})),
+    changes: Array.isArray(infraReport.changes) ? infraReport.changes : [],
+    miningCoverage: {observatory: infraReport.miningCoverage?.observatory ? {
+      generatedAt:infraReport.miningCoverage.observatory.generatedAt,subscriptionConfirmed:infraReport.miningCoverage.observatory.subscriptionConfirmed,
+      status:infraReport.miningCoverage.observatory.status,observedMinerSignals:infraReport.miningCoverage.observatory.observedMinerSignals,
+    } : null}
+  };
+  const result = evaluateEvidence({ chain, latest, infrastructure, previous, now, chainOnly });
   await fs.mkdir(path.join(dataDir, "evidence-events"), { recursive: true });
   const write = (name, value) => fs.writeFile(path.join(dataDir, name), JSON.stringify(value, null, 2) + "\n");
   // Archive event records before advancing the cursor. All files are published in one git commit.
@@ -31,7 +41,8 @@ async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now
   const sweep = { observedAt: result.generatedAt, chainOnly,
     chain: { alertWindow: chain.alertWindow || null, entities: chain.entities || null },
     latest: { id: latest.id || null, generatedAt: latest.generatedAt || null,
-      featureActivationEvidence: latest.featureActivationEvidence || null } };
+      featureActivationEvidence: latest.featureActivationEvidence || null },
+    infrastructure: chainOnly ? null : infrastructure };
   const sweepId = require("node:crypto").createHash("sha256").update(JSON.stringify([
     chain.alertWindow?.endAt || null, chainOnly ? null : latest.generatedAt || null, chainOnly])).digest("hex").slice(0, 24);
   try { await fs.writeFile(path.join(dataDir, "evidence-sweeps", `${sweepId}.json`), JSON.stringify(sweep, null, 2) + "\n", { flag: "wx" }); }
@@ -47,7 +58,7 @@ async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now
     buildMiningIntelligence(chain, recipients, distributorIntelligence, new Date(now))
   );
   await write("evidence-state.json", result.state);
-  console.log(`Observation only: ${result.events.length} new events; ${result.events.filter(event => event.decision.eligible).length} would notify; 0 sent`);
+  console.log(`Evidence evaluation only: ${result.events.length} new events; ${result.events.filter(event => event.decision.eligible).length} eligible; delivery handled independently`);
   return result;
 }
 if (require.main === module) run({ chainOnly: process.argv.includes("--chain-only") }).catch(error => { console.error(error); process.exitCode = 1; });

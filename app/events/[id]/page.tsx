@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import type { EvidenceEvent } from "../../types/evidence"
+import type { EvidenceEvent, EvidenceDeliveryState } from "../../types/evidence"
 
 export const dynamic = "force-dynamic"
 
@@ -13,16 +13,18 @@ export default async function EvidencePage({ params }: { params: Promise<{ id: s
   if (!response.ok) throw new Error("Evidence archive temporarily unavailable")
   const event: EvidenceEvent = await response.json()
   if (event.id !== id || event.delivery.status !== "OBSERVATION_ONLY") throw new Error("Unsupported evidence record")
-  return <main className="min-h-screen bg-[#020406] px-5 py-10 text-slate-200">
+  const delivery = await fetch(`${base}/evidence-delivery-state.json`,{cache:"no-store"}).then(async r=>r.ok?await r.json() as EvidenceDeliveryState:null).catch(()=>null)
+  const record = Array.isArray(delivery?.records)?delivery.records.find(r=>r.id===id):undefined
+  return <main data-evidence-id={event.id} className="min-h-screen bg-[#020406] px-5 py-10 text-slate-200">
     <div className="mx-auto max-w-5xl">
       <Link href="/" className="text-cyan-300">← Pond0x Radar</Link>
       <h1 className="mt-6 text-2xl font-semibold text-white">{event.kind.replaceAll("_", " ")}</h1>
       <p className="mt-2 text-sm text-slate-400">Event {event.id} · {event.observedAt}</p>
-      <p className="mt-4 text-amber-200">Observation only — not sent to Telegram.</p>
-      <p className="mt-2">{event.decision.eligible ? "Would notify" : "Below notification threshold"}: {event.decision.reason}</p>
+      <p className="mt-4 text-amber-200">Delivery: {record?.status || "Not confirmed"}{record?.level ? " · "+record.level : ""}{record?.sentAt ? " · "+record.sentAt : ""}</p>
+      <p className="mt-2">{event.decision.eligible ? "Eligible" : "Below notification threshold"}: {event.decision.reason}</p>
       <p className="mt-2 text-sm text-slate-400">This record describes its original interval. It does not assert current claim availability.</p>
       <h2 className="mt-8 text-lg font-semibold">Message preview</h2>
-      <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-white/5 p-5 text-sm">{event.message}</pre>
+      <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-white/5 p-5 text-sm">{record?.message || event.message}</pre>
       <h2 className="mt-8 text-lg font-semibold">Supporting evidence</h2>
       {event.evidence.transfers?.map(transfer => <article key={transfer.id} className="mt-3 rounded-xl border border-white/10 p-4 text-sm">
         <p className="text-cyan-200">{transfer.kind} · {transfer.occurredAt}</p>
