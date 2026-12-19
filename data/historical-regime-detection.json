@@ -1,35 +1,61 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T12:35:40.873Z",
-  "regime": "QUIET",
-  "confidence": 85,
-  "candidateRegime": "QUIET",
-  "candidateConfidence": 85,
+  "generatedAt": "2026-12-19T13:35:59.626Z",
+  "regime": "ELEVATED",
+  "confidence": 80,
+  "candidateRegime": "ELEVATED",
+  "candidateConfidence": 80,
   "history": {
     "stage": "STRONG",
-    "exactSweepCount": 690,
+    "exactSweepCount": 691,
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-19_123459",
-    "generatedAt": "2026-12-19T12:35:40.578Z",
-    "decisionState": "QUIET",
-    "activityScore": 0
+    "snapshotId": "2026-12-19_133514",
+    "generatedAt": "2026-12-19T13:35:59.270Z",
+    "decisionState": "WATCH",
+    "activityScore": 196.25
   },
   "baseline": {
     "recentWindowSweeps": 6,
     "previousWindowSweeps": 6,
-    "recentSixSweepAverageActivity": 93.17,
-    "previousSixSweepAverageActivity": 101.58
+    "recentSixSweepAverageActivity": 74.54,
+    "previousSixSweepAverageActivity": 108.75
   },
   "trendContext": {
-    "status": "NORMAL",
-    "anomalyScore": 0,
-    "driverCount": 0,
-    "drivers": []
+    "status": "EXTREME",
+    "anomalyScore": 97.5,
+    "driverCount": 4,
+    "drivers": [
+      {
+        "metric": "radar",
+        "value": 116.25,
+        "percentile": 98.9,
+        "trend": "FLAT"
+      },
+      {
+        "metric": "correlation",
+        "value": 32,
+        "percentile": 97,
+        "trend": "FALLING"
+      },
+      {
+        "metric": "freshDiscoveries",
+        "value": 6,
+        "percentile": 97,
+        "trend": "FALLING"
+      },
+      {
+        "metric": "decisionStrength",
+        "value": 18,
+        "percentile": 96.9,
+        "trend": "FALLING"
+      }
+    ]
   },
   "reasons": [
-    "Current exact sweep has no meaningful activation, evidence, or historical-driver activity."
+    "Historical anomaly score is 97.5.",
+    "4 high-percentile historical drivers are active."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
