@@ -57,7 +57,7 @@ function infra(ts,count,changes=[]){
 test("comparable infrastructure change produces INFO without query strings or unverified migration",()=>{
  const sample=infra(now,0,[{route:"/mining",previousVersion:"xMiner v3.1",currentVersion:"xMiner v3.2",api:{added:["https://www.pond0x.com/api/mining/work","https://x.test/?secret=1"],removed:[]},sockets:{added:[],removed:[]}}]);
  const result=evaluateEvidence({infrastructure:sample,now});
- const e=result.events.find(x=>x.kind==="INFRASTRUCTURE_CHANGE");assert.ok(e);assert.equal(e.evidence.changes.length,2);assert.equal(level(e),"INFO");assert.doesNotMatch(JSON.stringify(e),/secret/);
+ const e=result.events.find(x=>x.kind==="INFRASTRUCTURE_CHANGE");assert.ok(e);assert.equal(e.evidence.changes.length,1);assert.equal(level(e),"INFO");assert.doesNotMatch(JSON.stringify(e),/secret/);
  const retry=evaluateEvidence({infrastructure:sample,previous:result.state,now});assert.ok(!retry.events.some(e=>e.kind==="INFRASTRUCTURE_CHANGE"));
 });
 test("recognized miner transition only after comparable zero sample, not peer count",()=>{
@@ -67,4 +67,18 @@ test("recognized miner transition only after comparable zero sample, not peer co
  let c=evaluateEvidence({infrastructure:infra(now+60000,3),previous:b.state,now:now+60000});assert.ok(!c.events.some(e=>e.kind==="MINER_SIGNAL_OBSERVED"));
  assert.ok(!evaluateEvidence({infrastructure:infra(now,2),now}).events.some(e=>e.kind==="MINER_SIGNAL_OBSERVED"));
  assert.ok(!evaluateEvidence({infrastructure:infra(now-4*3600000,2),now,previous:a.state}).events.some(e=>e.kind==="MINER_SIGNAL_OBSERVED"));
+});
+
+test("endpoint flapping is suppressed; two complete comparable captures confirm change",()=>{
+ const endpoint="https://www.pond0x.com/api/activity";
+ const a=infra(now-60000,0,[{route:"/mining",api:{added:[endpoint],removed:[]}}]);
+ a.routes[0].apiEndpoints=[endpoint];
+ const first=evaluateEvidence({infrastructure:a,now:now-60000});
+ assert.ok(!first.events.some(e=>e.kind==="INFRASTRUCTURE_CHANGE"));
+ const b=infra(now,0);b.routes[0].apiEndpoints=[endpoint];
+ const confirmed=evaluateEvidence({infrastructure:b,previous:first.state,now});
+ assert.ok(confirmed.events.some(e=>e.kind==="INFRASTRUCTURE_CHANGE"&&e.evidence.changes[0].target.includes(endpoint)));
+ const flap=infra(now,0,[{route:"/mining",api:{added:[],removed:[endpoint]}}]);flap.routes[0].apiEndpoints=[];
+ assert.ok(!evaluateEvidence({infrastructure:flap,previous:first.state,now}).events.some(e=>e.kind==="INFRASTRUCTURE_CHANGE"));
+ assert.ok(!evaluateEvidence({infrastructure:infra(now,0),previous:first.state,now}).events.some(e=>e.kind==="INFRASTRUCTURE_CHANGE"));
 });

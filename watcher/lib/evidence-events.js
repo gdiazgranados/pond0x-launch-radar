@@ -102,6 +102,20 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
   if (!chainOnly && infrastructure.schemaVersion === 1 && fresh(infrastructure.checkedAt, now) &&
       infraAt > (Date.parse(state.infrastructureProcessedThrough) || 0)) {
     const changes = [];
+    const pending = [];
+    // A single capture can miss a lazily loaded endpoint. Confirm its observed
+    // presence/absence in the next distinct complete route sample.
+    for (const p of array(state.pendingInfrastructureEndpoints)) {
+      if (!routes.has(p.route) || !safeEndpoint(p.value) || !["api","socket"].includes(p.category) ||
+          typeof p.present !== "boolean" || infraAt <= Date.parse(p.at) || infraAt - Date.parse(p.at) > 3 * HOUR) continue;
+      const current = array(infrastructure.routes).find(r=>r.route===p.route && r.complete===true);
+      const values = p.category==="api" ? current?.apiEndpoints : current?.socketOrigins;
+      if (!Array.isArray(values)) continue;
+      if (values.includes(p.value)===p.present) changes.push({
+        kind:p.category+(p.present?"_newly_observed":"_not_observed"),
+        target:p.route+" · "+p.value,before:p.present?"not observed":"observed",after:p.present?"observed":"not observed"
+      });
+    }
     if (Number.isFinite(infraBefore) && infraBefore < infraAt && infraAt - infraBefore <= 3 * HOUR) {
       for (const row of array(infrastructure.changes)) {
         if (!routes.has(row.route)) continue;
@@ -112,11 +126,12 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
         if (Number.isInteger(row.previousStatus) && Number.isInteger(row.currentStatus) && row.previousStatus !== row.currentStatus && row.previousStatus >= 100 && row.previousStatus <= 599 && row.currentStatus >= 100 && row.currentStatus <= 599)
           changes.push({kind:"http_status_changed",target:row.route,before:row.previousStatus,after:row.currentStatus});
         for (const [category, diff] of [["api",row.api],["socket",row.sockets]]) {
-          for (const value of array(diff?.added).filter(safeEndpoint)) changes.push({kind:category+"_newly_observed",target:row.route+" · "+value,before:"not observed",after:"observed"});
-          for (const value of array(diff?.removed).filter(safeEndpoint)) changes.push({kind:category+"_not_observed",target:row.route+" · "+value,before:"observed",after:"not observed"});
+          for (const value of array(diff?.added).filter(safeEndpoint)) pending.push({route:row.route,category,value,present:true,at:infrastructure.checkedAt});
+          for (const value of array(diff?.removed).filter(safeEndpoint)) pending.push({route:row.route,category,value,present:false,at:infrastructure.checkedAt});
         }
       }
     }
+    state.pendingInfrastructureEndpoints=pending.slice(0,200);
     if (changes.length) event("INFRASTRUCTURE_CHANGE", {changes:changes.slice(0,30), additionalChanges:Math.max(0,changes.length-30)}, {startAt:infrastructure.baselineAt,endAt:infrastructure.checkedAt},true,"Comparable public capture changed; not proof of migration, shutdown, claims, or launch");
     const obs = infrastructure.miningCoverage?.observatory;
     const obsAt = Date.parse(obs?.generatedAt);

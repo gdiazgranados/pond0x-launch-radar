@@ -16,7 +16,7 @@ async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now
     read(path.join(dataDir, "infrastructure-drift.json"), {})]);
   const infrastructure = {
     schemaVersion: infraReport.schemaVersion || null, checkedAt: infraReport.checkedAt || null, baselineAt: infraReport.baselineAt || null,
-    routes: (Array.isArray(infraReport.routes) ? infraReport.routes : []).map(r=>({route:r.route,complete:r.complete})),
+    routes: (Array.isArray(infraReport.routes) ? infraReport.routes : []).map(r=>({route:r.route,complete:r.complete,apiEndpoints:Array.isArray(r.apiEndpoints)?r.apiEndpoints:null,socketOrigins:Array.isArray(r.socketOrigins)?r.socketOrigins:null})),
     changes: Array.isArray(infraReport.changes) ? infraReport.changes : [],
     miningCoverage: {observatory: infraReport.miningCoverage?.observatory ? {
       generatedAt:infraReport.miningCoverage.observatory.generatedAt,subscriptionConfirmed:infraReport.miningCoverage.observatory.subscriptionConfirmed,
