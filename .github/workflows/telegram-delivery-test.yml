@@ -1,0 +1,86 @@
+name: Telegram Delivery Test (one-time)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_test:
+        description: "Send exactly one clearly labelled test message to the existing Radar channel"
+        type: boolean
+        default: false
+        required: true
+concurrency:
+  group: pond0x-radar-data-writer
+  cancel-in-progress: false
+jobs:
+  test:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm_test == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Reserve, send and record one test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          node <<'NODE'
+          const repo = process.env.GITHUB_REPOSITORY;
+          const token = process.env.TELEGRAM_TOKEN;
+          const chat = process.env.TELEGRAM_CHAT_ID;
+          if (repo !== "gdiazgranados/pond0x-launch-radar" || !token || !chat || !process.env.GH_TOKEN) {
+            console.error("Wrong repository or missing configuration");
+            process.exit(1);
+          }
+          const url = "https://api.github.com/repos/" + repo + "/contents/data/telegram-delivery-test.json";
+          const headers = {
+            authorization: "Bearer " + process.env.GH_TOKEN,
+            accept: "application/vnd.github+json",
+            "content-type": "application/json"
+          };
+          async function put(record, sha) {
+            const response = await fetch(url, {
+              method: "PUT", headers, redirect: "error", signal: AbortSignal.timeout(15000),
+              body: JSON.stringify({
+                branch: "radar-data", message: "Record one-time Telegram transport test",
+                content: Buffer.from(JSON.stringify(record, null, 2) + "\n").toString("base64"),
+                ...(sha ? { sha } : {})
+              })
+            });
+            if (!response.ok) throw Error("Receipt write failed");
+            const result = await response.json();
+            if (typeof result.content?.sha !== "string") throw Error("Receipt write unconfirmed");
+            return result.content.sha;
+          }
+          async function main() {
+            const existing = await fetch(url + "?ref=radar-data", { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
+            if (existing.ok) { console.log("Test already reserved or recorded. No repeat."); return; }
+            if (existing.status !== 404) throw Error("Cannot verify existing receipt");
+            const record = {
+              version: 1, status: "RESERVED", runId: process.env.GITHUB_RUN_ID,
+              reservedAt: new Date().toISOString(), purpose: "TELEGRAM_TRANSPORT_TEST"
+            };
+            const sha = await put(record);
+            const message = "✅ POND0X RADAR — DELIVERY TEST\n\nOne-time Telegram transport validation.\nThis is a TEST, not a launch, mining, rewards or bridge activity signal.\n\nNetwork Observatory: https://pond0x-blockchain-graph-three.vercel.app/observatory";
+            try {
+              const response = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+                method: "POST", headers: { "content-type": "application/json" },
+                body: JSON.stringify({ chat_id: chat, text: message, link_preview_options: { is_disabled: true } }),
+                redirect: "error", signal: AbortSignal.timeout(12000)
+              });
+              const result = await response.json();
+              if (response.ok && result.ok === true && Number.isSafeInteger(result.result?.message_id)) {
+                record.status = "SENT";
+                record.sentAt = new Date().toISOString();
+              } else record.status = response.status >= 400 && response.status < 500 ? "REJECTED" : "UNCONFIRMED";
+            } catch { record.status = "UNCONFIRMED"; }
+            record.checkedAt = new Date().toISOString();
+            await put(record, sha);
+            console.log("Telegram transport test:", record.status);
+            if (record.status !== "SENT") process.exitCode = 1;
+          }
+          main().catch(() => { console.error("Transport test failed or receipt uncertain; no automatic retry"); process.exitCode = 1; });
+          NODE
