@@ -1,5 +1,7 @@
 # Shared evidence strategy — observation release
 
+> Historical observation-release design. For the current evidence-based transport, see [evidence-delivery.md](evidence-delivery.md). The legacy predictive senders remain disabled.
+
 This replaces two independent Telegram interpretations with one persisted event evaluation.
 **This release contains no live Telegram transport. Both legacy senders are disabled.**
 Merging it pauses their outgoing alerts, while keeping data collection and the existing hourly schedule.

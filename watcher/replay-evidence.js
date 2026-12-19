@@ -10,7 +10,7 @@ function replay(samples) {
   for (const sample of [...samples].sort((a, b) => Date.parse(a.observedAt || a.generatedAt) - Date.parse(b.observedAt || b.generatedAt))) {
     const now = Date.parse(sample.observedAt || sample.generatedAt);
     if (!sample.chain?.alertWindow?.evidence || !Number.isFinite(now)) { unsupported++; continue; }
-    const result = evaluateEvidence({ chain: sample.chain, latest: sample.latest || {}, previous, now, chainOnly: sample.chainOnly === true });
+    const result = evaluateEvidence({ chain: sample.chain, latest: sample.latest || {}, infrastructure: sample.infrastructure || {}, previous, now, chainOnly: sample.chainOnly === true });
     previous = result.state; supported++; events.push(...result.events);
   }
   return { mode: 'REPLAY_ONLY', samples: samples.length, supported, unsupported,

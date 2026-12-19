@@ -7,7 +7,7 @@ const array = value => Array.isArray(value) ? value : [];
 const fresh = (value, now) => Number.isFinite(Date.parse(value)) && Date.parse(value) <= now && now - Date.parse(value) <= 90 * 60000;
 
 // Pure evaluation. No transport, credentials, filesystem, or browser-side scoring.
-function evaluateEvidence({ chain = {}, latest = {}, previous = {}, now = Date.now(), chainOnly = false }) {
+function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previous = {}, now = Date.now(), chainOnly = false }) {
   const state = structuredClone(previous);
   state.seen = state.seen || {};
   // Keep transfer identities longer than the producer's maximum 24-hour fetch horizon.
@@ -89,6 +89,47 @@ function evaluateEvidence({ chain = {}, latest = {}, previous = {}, now = Date.n
     previousBuildId: feature.previousBuildId || null, currentBuildId: feature.currentBuildId || null },
     { startAt: previous.webProcessedThrough || latest.generatedAt, endAt: latest.generatedAt }, true,
     "Observed access or flag transition; claim availability is not established");
+  // A separate, comparable unauthenticated infrastructure sample. A missing
+  // endpoint in a capture does not prove a route is unavailable.
+  const infraAt = Date.parse(infrastructure.checkedAt);
+  const infraBefore = Date.parse(infrastructure.baselineAt);
+  const routes = new Set(["/","/mining","/swap","/spawn","/water","/pondsol","/solana/leaderboard","/friends","/solana/spare"]);
+  const safeEndpoint = value => {
+    if (typeof value !== "string" || value.length > 240) return false;
+    try { const u = new URL(value); return ["https:","http:","ws:","wss:"].includes(u.protocol) && !u.username && !u.password && !u.search && !u.hash && (u.hostname === "www.pond0x.com" || u.pathname === "/"); } catch { return false; }
+  };
+  const version = value => typeof value === "string" && /^xMiner v[0-9.]{1,12}$/i.test(value);
+  if (!chainOnly && infrastructure.schemaVersion === 1 && fresh(infrastructure.checkedAt, now) &&
+      infraAt > (Date.parse(state.infrastructureProcessedThrough) || 0)) {
+    const changes = [];
+    if (Number.isFinite(infraBefore) && infraBefore < infraAt && infraAt - infraBefore <= 3 * HOUR) {
+      for (const row of array(infrastructure.changes)) {
+        if (!routes.has(row.route)) continue;
+        const current = array(infrastructure.routes).find(r => r.route === row.route);
+        if (current?.complete !== true) continue;
+        if (row.previousVersion !== row.currentVersion && version(row.previousVersion) && version(row.currentVersion))
+          changes.push({kind:"version_changed",target:row.route,before:row.previousVersion,after:row.currentVersion});
+        if (Number.isInteger(row.previousStatus) && Number.isInteger(row.currentStatus) && row.previousStatus !== row.currentStatus && row.previousStatus >= 100 && row.previousStatus <= 599 && row.currentStatus >= 100 && row.currentStatus <= 599)
+          changes.push({kind:"http_status_changed",target:row.route,before:row.previousStatus,after:row.currentStatus});
+        for (const [category, diff] of [["api",row.api],["socket",row.sockets]]) {
+          for (const value of array(diff?.added).filter(safeEndpoint)) changes.push({kind:category+"_newly_observed",target:row.route+" · "+value,before:"not observed",after:"observed"});
+          for (const value of array(diff?.removed).filter(safeEndpoint)) changes.push({kind:category+"_not_observed",target:row.route+" · "+value,before:"observed",after:"not observed"});
+        }
+      }
+    }
+    if (changes.length) event("INFRASTRUCTURE_CHANGE", {changes:changes.slice(0,30), additionalChanges:Math.max(0,changes.length-30)}, {startAt:infrastructure.baselineAt,endAt:infrastructure.checkedAt},true,"Comparable public capture changed; not proof of migration, shutdown, claims, or launch");
+    const obs = infrastructure.miningCoverage?.observatory;
+    const obsAt = Date.parse(obs?.generatedAt);
+    const valid = obs?.subscriptionConfirmed === true && Number.isInteger(obs.observedMinerSignals) && obs.observedMinerSignals >= 0 && Math.abs(infraAt-obsAt) <= 120000;
+    if (valid && obsAt > (Date.parse(state.minerObservation?.at) || 0)) {
+      const prior = state.minerObservation;
+      if (prior?.count === 0 && obsAt - Date.parse(prior.at) <= 3*HOUR && obs.status === "LIVE" && obs.observedMinerSignals > 0) {
+        event("MINER_SIGNAL_OBSERVED",{changes:[{kind:"recognized_signal_transition",target:"Observatory recognized miner signals in sample",before:0,after:obs.observedMinerSignals}]},{startAt:prior.at,endAt:obs.generatedAt},true,"Recognized signal appeared after a comparable zero-signal sample; not a verified miner count or payout");
+      }
+      state.minerObservation={at:obs.generatedAt,count:obs.observedMinerSignals};
+    }
+    state.infrastructureProcessedThrough=infrastructure.checkedAt;
+  }
   // Temporal co-occurrence is context, never proof of causality or an extra notification.
   if (transfers.length && webChanges.length && Math.abs(end - Date.parse(latest.generatedAt)) <= 15 * 60000) {
     for (const record of events) {
@@ -115,7 +156,7 @@ function evaluateEvidence({ chain = {}, latest = {}, previous = {}, now = Date.n
 }
 
 function formatEvidenceMessage(event) {
-  const titles = { FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem" };
+  const titles = { FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed" };
   const rows = array(event.evidence.transfers);
   const lines = [titles[event.kind], `Interval: ${event.interval.startAt} — ${event.interval.endAt}`];
   if (rows.length) {
@@ -125,7 +166,9 @@ function formatEvidenceMessage(event) {
       lines.push(`Amount (${mint}): ${rows.filter(row => row.mint === mint).reduce((sum, row) => sum + row.amount, 0)}`);
     }
   }
-  if (event.evidence.changes) lines.push(`Web transitions: ${event.evidence.changes.length}`);
+  if (event.evidence.changes) lines.push(`Observed transitions: ${event.evidence.changes.length}`);
+  if (event.kind === "INFRASTRUCTURE_CHANGE") lines.push("Public observations only; capture differences do not prove migration or endpoint shutdown.");
+  if (event.kind === "MINER_SIGNAL_OBSERVED") lines.push("Recognized signals are not a verified miner count, wallet attribution or reward payment.");
   if (event.evidence.issues) lines.push(...event.evidence.issues);
   lines.push(`Web: ${event.context.webStatus}`, "Claims available: NOT CONFIRMED");
   if (event.context.coObserved) lines.push(event.context.correlation);

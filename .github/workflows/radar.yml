@@ -189,13 +189,14 @@ jobs:
           if (bundled.status !== "success") throw new Error(`Bundled heartbeat status is not success: ${bundled.status}`); console.log(`Publish heartbeat verified: ${bundled.lastSuccessAt}`);
           '
       - name: Publish to radar-data branch
+        id: publish_radar
         run: |
           git fetch origin radar-data || true
           git worktree prune
           rm -rf /tmp/radar-data
           if git ls-remote --exit-code --heads origin radar-data; then git worktree add /tmp/radar-data origin/radar-data; else git worktree add -b radar-data /tmp/radar-data; fi
           mkdir -p /tmp/radar-data/data /tmp/radar-data/snapshots
-          rsync -a --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' --exclude='telegram-delivery-test.json' .publish/data/ /tmp/radar-data/data/
+          rsync -a --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' --exclude='telegram-delivery-test.json' --exclude='evidence-delivery-state.json' .publish/data/ /tmp/radar-data/data/
           rsync -a --delete .publish/snapshots/ /tmp/radar-data/snapshots/
           cd /tmp/radar-data
           cp "$GITHUB_WORKSPACE/.publish/data/heartbeat.json" data/heartbeat.json
@@ -237,6 +238,7 @@ jobs:
           if ! git diff --cached --quiet; then git commit -m "Reserve cross-chain observations"; fi
           git push origin HEAD:radar-data
       - name: Deliver reserved cross-chain evidence
+        id: cross_chain_delivery
         if: ${{ !cancelled() && steps.cross_chain.outcome == 'success' && github.ref == 'refs/heads/main' }}
         timeout-minutes: 2
         env:
@@ -251,5 +253,44 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Record cross-chain Telegram delivery outcome"
             git push origin HEAD:radar-data
+          fi
+          cd "$GITHUB_WORKSPACE"
+
+      - name: Reserve general evidence alerts
+        id: general_reservation
+        if: ${{ !cancelled() && steps.publish_radar.outcome == 'success' && steps.cross_chain_delivery.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          git fetch origin radar-data
+          git worktree prune
+          rm -rf /tmp/general-evidence-state
+          git worktree add --detach /tmp/general-evidence-state origin/radar-data
+          node watcher/evidence-delivery.js reserve /tmp/general-evidence-state/data
+          cd /tmp/general-evidence-state
+          git config user.name "radar-bot"
+          git config user.email "bot@radar.ai"
+          if [ -f data/evidence-delivery-state.json ]; then
+            git add -f data/evidence-delivery-state.json
+            if ! git diff --cached --quiet; then git commit -m "Reserve published evidence alerts"; fi
+            git push origin HEAD:radar-data
+          fi
+      - name: Deliver reserved general evidence alerts
+        if: ${{ !cancelled() && steps.general_reservation.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        timeout-minutes: 3
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          trap 'git worktree remove /tmp/general-evidence-state --force || true' EXIT
+          node watcher/evidence-delivery.js deliver /tmp/general-evidence-state/data
+          cd /tmp/general-evidence-state
+          if [ -f data/evidence-delivery-state.json ]; then
+            git add -f data/evidence-delivery-state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Record evidence Telegram delivery outcomes"
+              git push origin HEAD:radar-data
+            fi
           fi
           cd "$GITHUB_WORKSPACE"

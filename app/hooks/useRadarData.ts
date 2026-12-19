@@ -14,7 +14,7 @@ import type {
   TelegramHealth,
 } from "../types/radar"
 
-import type { EvidenceLedger } from "../types/evidence"
+import type { EvidenceLedger, TelegramDeliveryTest, EvidenceDeliveryState } from "../types/evidence"
 import type { MiningIntelligence } from "../components/radar/MiningIntelligencePanel"
 
 import type { InfrastructureReport } from "../components/radar/InfrastructureDriftPanel"
@@ -25,6 +25,8 @@ type RadarApiResponse = {
   infrastructureDrift?: InfrastructureReport | null
   snapshotConsistency?: SnapshotConsistency | null
   evidenceLedger?: EvidenceLedger | null
+  telegramDeliveryTest?: TelegramDeliveryTest | null
+  evidenceDeliveryState?: EvidenceDeliveryState | null
   data?: RadarData | null
   latest?: RadarData | null
   latestData?: RadarData | null
@@ -172,6 +174,8 @@ function sortAlerts(items: AlertItem[]) {
 
 export function useRadarData() {
   const [evidenceLedger, setEvidenceLedger] = useState<EvidenceLedger | null>(null)
+  const [telegramDeliveryTest,setTelegramDeliveryTest]=useState<TelegramDeliveryTest|null>(null)
+  const [evidenceDeliveryState,setEvidenceDeliveryState]=useState<EvidenceDeliveryState|null>(null)
   const [infrastructureDrift, setInfrastructureDrift] = useState<InfrastructureReport | null>(null)
   const [snapshotConsistency, setSnapshotConsistency] = useState<SnapshotConsistency | null>(null)
   const [data, setData] = useState<RadarData | null>(null)
@@ -222,6 +226,8 @@ export function useRadarData() {
       ? json.sentinelEvents
       : []
     setEvidenceLedger(json.evidenceLedger || null)
+    setTelegramDeliveryTest(json.telegramDeliveryTest || null)
+    setEvidenceDeliveryState(json.evidenceDeliveryState || null)
 
     const normalizedData =
       rawData
@@ -359,6 +365,8 @@ export function useRadarData() {
 
   return {
     evidenceLedger,
+    telegramDeliveryTest,
+    evidenceDeliveryState,
     infrastructureDrift,
     snapshotConsistency,
     data,

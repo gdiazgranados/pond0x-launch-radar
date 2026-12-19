@@ -208,6 +208,8 @@ export default function Home() {
     chainBaseline,
     miningIntelligence,
     evidenceLedger,
+    telegramDeliveryTest,
+    evidenceDeliveryState,
     sentinelEvents,
   } = useRadarData()
   const latestEvent = sentinelEvents[0] ?? null
@@ -904,7 +906,7 @@ export default function Home() {
           </div>
         </header>
 
-        <EvidencePanel ledger={evidenceLedger} />
+        <EvidencePanel ledger={evidenceLedger} delivery={evidenceDeliveryState} test={telegramDeliveryTest} />
 
         <section className="mb-5 grid gap-4 xl:grid-cols-[1.1fr_0.9fr]">
           <HeartbeatPanel
