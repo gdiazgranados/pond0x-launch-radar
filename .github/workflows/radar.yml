@@ -195,7 +195,7 @@ jobs:
           rm -rf /tmp/radar-data
           if git ls-remote --exit-code --heads origin radar-data; then git worktree add /tmp/radar-data origin/radar-data; else git worktree add -b radar-data /tmp/radar-data; fi
           mkdir -p /tmp/radar-data/data /tmp/radar-data/snapshots
-          rsync -a --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' .publish/data/ /tmp/radar-data/data/
+          rsync -a --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' --exclude='telegram-delivery-test.json' .publish/data/ /tmp/radar-data/data/
           rsync -a --delete .publish/snapshots/ /tmp/radar-data/snapshots/
           cd /tmp/radar-data
           cp "$GITHUB_WORKSPACE/.publish/data/heartbeat.json" data/heartbeat.json
