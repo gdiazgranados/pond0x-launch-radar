@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-19_103507__2026-12-19T10:35:52.783Z",
-  "snapshotId": "2026-12-19_103507",
+  "id": "2026-12-19_113504__2026-12-19T11:35:50.612Z",
+  "snapshotId": "2026-12-19_113504",
   "totalFiles": 87,
   "added": 0,
   "changed": 0,
@@ -8,66 +8,108 @@
   "movementPct": 0,
   "addedPct": 0,
   "changedPct": 0,
-  "rawScore": 0,
-  "rawActivationProbability": 0,
+  "rawScore": 111.25,
+  "rawActivationProbability": 35,
   "movementPercent": 0,
   "addedPercent": 0,
   "changedPercent": 0,
-  "scorePercent": 0,
-  "activationProbability": 0,
-  "score": 0,
-  "intensityClass": "LOW",
-  "overdrive": false,
+  "scorePercent": 100,
+  "activationProbability": 35,
+  "score": 111.25,
+  "intensityClass": "EXTREME",
+  "overdrive": true,
   "portalArmed": false,
   "launchImminent": false,
-  "signals": [],
+  "signals": [
+    "account",
+    "claim"
+  ],
   "backendSignals": [],
-  "patternScore": 0,
-  "patterns": [],
-  "level": "LOW",
-  "significance": "NONE",
+  "patternScore": 35,
+  "patterns": [
+    {
+      "tag": "REWARD_PREP",
+      "boost": 20,
+      "confidence": "HIGH",
+      "reasons": [
+        "Reward logic detected in code or strings",
+        "No confirming on-chain movement yet"
+      ]
+    }
+  ],
+  "level": "CRITICAL",
+  "significance": "HIGH",
   "rarityScore": 0,
-  "focusAreas": [],
-  "sensitiveHits": [],
+  "focusAreas": [
+    "REWARDS",
+    "AUTH",
+    "ACCOUNT",
+    "CLAIM"
+  ],
+  "sensitiveHits": [
+    "reward",
+    "rewards",
+    "auth",
+    "account",
+    "claim"
+  ],
   "changeTypes": [],
-  "insight": "No significant activity detected",
-  "confidence": 0.2,
-  "tags": [],
+  "insight": "New API surface or critical discovery candidate detected alongside activation signals",
+  "confidence": 0.92,
+  "tags": [
+    "AUTH",
+    "REWARDS",
+    "REWARD_PREP"
+  ],
   "summary": "No changes detected across 87 analyzed files.",
-  "note": "No strong signals at this time.",
+  "note": "Very strong signals of real activation or an imminent launch.",
   "changedFiles": [],
-  "generatedAt": "2026-12-19T10:35:52.783Z",
-  "trend": 0,
-  "trendDirection": "FLAT",
+  "generatedAt": "2026-12-19T11:35:50.612Z",
+  "trend": 39.1,
+  "trendDirection": "UP",
   "breakdown": {
     "frontend": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 80,
+      "weighted": 28,
+      "hits": [
+        "wallet_strings",
+        "cta_change",
+        "auth_flow",
+        "api_surface"
+      ]
     },
     "infra": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 20,
+      "weighted": 5,
+      "hits": [
+        "account_api"
+      ]
     },
     "rewards": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 75,
+      "weighted": 18.75,
+      "hits": [
+        "reward_logic",
+        "reward_activation",
+        "claim_signal"
+      ]
     },
     "behavior": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 50,
+      "weighted": 7.5,
+      "hits": [
+        "wallet_auth_reward_convergence",
+        "api_surface_candidate"
+      ]
     },
     "onchain": {
       "raw": 0,
       "hits": []
     },
-    "patternBoost": 0,
-    "weightedBoost": 0,
-    "discoveryApiCount": 0,
-    "discoveryKeywordCount": 0,
+    "patternBoost": 20,
+    "weightedBoost": 32,
+    "discoveryApiCount": 12,
+    "discoveryKeywordCount": 1,
     "backendSignalCount": 0
   },
   "featureActivationEvidence": {
@@ -140,14 +182,28 @@
     "activationCluster": false
   },
   "advancedSignals": {
-    "frontend": [],
-    "infra": [],
-    "rewards": [],
-    "behavior": [],
-    "frontendScore": 0,
-    "infraScore": 0,
-    "rewardsScore": 0,
-    "behaviorScore": 0,
+    "frontend": [
+      "wallet_strings",
+      "cta_change",
+      "auth_flow",
+      "api_surface"
+    ],
+    "infra": [
+      "account_api"
+    ],
+    "rewards": [
+      "reward_logic",
+      "reward_activation",
+      "claim_signal"
+    ],
+    "behavior": [
+      "wallet_auth_reward_convergence",
+      "api_surface_candidate"
+    ],
+    "frontendScore": 80,
+    "infraScore": 20,
+    "rewardsScore": 75,
+    "behaviorScore": 50,
     "movementPct": 0,
     "recentChangesCount": 0,
     "onchainStatus": "QUIET",
@@ -156,83 +212,99 @@
     "hasOnchainMovement": false,
     "onchainScore": 0,
     "onchain": [],
-    "hasWalletStrings": false,
+    "hasWalletStrings": true,
     "hasConnectUI": false,
     "hasDisabledState": false,
     "hasEnabledState": false,
-    "hasRewardLogic": false,
-    "hasRewardActivation": false,
-    "hasAuthSignals": false,
-    "hasClaimSignal": false,
+    "hasRewardLogic": true,
+    "hasRewardActivation": true,
+    "hasAuthSignals": true,
+    "hasClaimSignal": true,
     "hasEligibilitySignal": false,
     "hasActiveSignal": false,
-    "hasApiSurface": false,
+    "hasApiSurface": true,
     "hasClaimApi": false,
     "hasRewardApi": false,
     "hasAuthApi": false,
-    "hasAccountApi": false,
+    "hasAccountApi": true,
     "hasEligibleTrue": false,
     "hasCanClaimTrue": false,
     "hasEnabledTrue": false,
     "hasActiveTrue": false,
     "hasRewardsArray": false,
     "hasNewChunks": false,
-    "hasVisibleCTAChange": false
+    "hasVisibleCTAChange": true
   },
   "evidenceCorrelation": {
     "apiResponseDrift": false,
-    "newApiRoute": false,
-    "newLiveApiRoute": false,
+    "newApiRoute": true,
+    "newLiveApiRoute": true,
     "backendSignal": false,
-    "criticalKeyword": false,
-    "semanticMaterial": false,
-    "activationRelevantSemantic": false,
+    "criticalKeyword": true,
+    "semanticMaterial": true,
+    "activationRelevantSemantic": true,
     "surfaceMovement": false,
     "onchainMovement": false,
     "fundingActive": false,
     "rewardActivity": false,
     "externalClaimTransfer": false,
     "newRecipient": false,
-    "evidenceCount": 0,
-    "domainCount": 0,
+    "evidenceCount": 5,
+    "domainCount": 2,
     "domains": {
-      "api": false,
+      "api": true,
       "backend": false,
-      "semantic": false,
+      "semantic": true,
       "webSurface": false,
       "onchain": false,
       "distributor": false,
       "recipients": false
     },
-    "score": 0,
-    "level": "NONE",
+    "score": 32,
+    "level": "LOW",
     "componentScores": {
-      "api": 0,
+      "api": 12,
       "backend": 0,
-      "semantic": 0,
+      "semantic": 20,
       "webSurface": 0,
       "onchain": 0,
       "distributor": 0,
       "recipients": 0
     },
     "convergenceBonus": 0,
-    "semanticScore": 0,
-    "semanticScoreSource": "FEATURE_SEMANTIC_ENGINE",
-    "semanticClassification": null,
+    "semanticScore": 100,
+    "semanticScoreSource": "DISCOVERY_PROXY",
+    "semanticClassification": "ACTIVATION_RELEVANT_PROXY",
     "newExternalTransfers": 0,
     "newExternalRecipients": 0,
-    "classification": "NONE"
+    "classification": "MULTI_SURFACE"
   },
   "temporalCorrelation": {
     "windowMinutes": 60,
-    "domainCount": 0,
-    "sequence": [],
-    "events": [],
-    "firstSeenAt": null,
-    "lastSeenAt": null,
-    "spanMinutes": null,
+    "domainCount": 2,
+    "sequence": [
+      "api",
+      "semantic"
+    ],
+    "events": [
+      {
+        "domain": "api",
+        "seenAt": "2026-12-19T11:35:50.612Z",
+        "source": "current",
+        "detail": null
+      },
+      {
+        "domain": "semantic",
+        "seenAt": "2026-12-19T11:35:50.612Z",
+        "source": "current",
+        "detail": "ACTIVATION_RELEVANT_PROXY"
+      }
+    ],
+    "firstSeenAt": "2026-12-19T11:35:50.612Z",
+    "lastSeenAt": "2026-12-19T11:35:50.612Z",
+    "spanMinutes": 0,
     "observedSequencePattern": null,
-    "classification": "NONE",
+    "classification": "LOOSE",
     "interpretation": "No strong cross-domain temporal sequence is established yet."
   },
   "surfaceDiscovery": {
@@ -340,11 +412,15 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 0,
-        "sourceClasses": [],
-        "resourceTypes": {},
-        "present": false,
-        "driftState": "MISSING"
+        "requestCount": 6,
+        "sourceClasses": [
+          "THIRD_PARTY"
+        ],
+        "resourceTypes": {
+          "image": 6
+        },
+        "present": true,
+        "driftState": "NEW"
       },
       {
         "host": "plugin.jup.ag",
@@ -457,11 +533,15 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 0,
-        "sourceClasses": [],
-        "resourceTypes": {},
-        "present": false,
-        "driftState": "MISSING"
+        "requestCount": 6,
+        "sourceClasses": [
+          "THIRD_PARTY"
+        ],
+        "resourceTypes": {
+          "image": 6
+        },
+        "present": true,
+        "driftState": "NEW"
       },
       {
         "host": "plugin.jup.ag",
@@ -494,9 +574,9 @@
       }
     ],
     "inventory": {
-      "requestCount": 129,
+      "requestCount": 135,
       "firstPartyRequestCount": 103,
-      "thirdPartyRequestCount": 26,
+      "thirdPartyRequestCount": 32,
       "unknownRequestCount": 0,
       "hosts": [
         "api.web3modal.org",
@@ -506,6 +586,7 @@
         "jup.ag",
         "mainnet.helius-rpc.com",
         "mm-sdk-analytics.api.cx.metamask.io",
+        "pbs.twimg.com",
         "plugin.jup.ag",
         "pulse.walletconnect.org",
         "wsrv.nl",
@@ -519,6 +600,7 @@
         "https://jup.ag",
         "https://mainnet.helius-rpc.com",
         "https://mm-sdk-analytics.api.cx.metamask.io",
+        "https://pbs.twimg.com",
         "https://plugin.jup.ag",
         "https://pulse.walletconnect.org",
         "https://wsrv.nl",
@@ -527,7 +609,7 @@
       "resourceTypes": {
         "document": 1,
         "font": 4,
-        "image": 3,
+        "image": 9,
         "stylesheet": 11,
         "script": 73,
         "fetch": 37
@@ -535,18 +617,25 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-19_093501",
+      "baselineSnapshotId": "2026-12-19_103507",
       "status": "DRIFT",
-      "newSurfaceCount": 0,
-      "missingSurfaceCount": 7,
-      "newHostCount": 0,
-      "missingHostCount": 1,
-      "newHosts": [],
-      "missingHosts": [
+      "newSurfaceCount": 7,
+      "missingSurfaceCount": 1,
+      "newHostCount": 1,
+      "missingHostCount": 0,
+      "newHosts": [
         "pbs.twimg.com"
       ],
-      "newSurfaces": [],
-      "missingSurfaces": [
+      "missingHosts": [],
+      "newSurfaces": [
+        {
+          "url": "https://fonts.gstatic.com/l/font",
+          "origin": "https://fonts.gstatic.com",
+          "sourceHost": "fonts.gstatic.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "font"
+        },
         {
           "url": "https://pbs.twimg.com/profile_images/1841147822638329859/2Mcc07Hs_normal.png",
           "origin": "https://pbs.twimg.com",
@@ -556,7 +645,7 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1829507405899608064/5J71gUmG_normal.png",
+          "url": "https://pbs.twimg.com/profile_images/1641093509280153608/KyLS6L_P_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -564,7 +653,7 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1804237544470556672/fMidsgdj_normal.jpg",
+          "url": "https://pbs.twimg.com/profile_images/1466620649078591489/Atas_8um_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -572,7 +661,7 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1792657233911631872/TR1vKYPp_normal.jpg",
+          "url": "https://pbs.twimg.com/profile_images/1753285300196171776/7lpjSIst_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -580,7 +669,7 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1678847869040615426/uSi3CtvJ_normal.jpg",
+          "url": "https://pbs.twimg.com/profile_images/1768975249922469888/4yrZcezk_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -588,20 +677,22 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1769383849476202496/stwa-_LZ_normal.jpg",
+          "url": "https://pbs.twimg.com/profile_images/1762245330446475264/QHWkh-Zu_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
           "method": "GET",
           "resourceType": "image"
-        },
+        }
+      ],
+      "missingSurfaces": [
         {
-          "url": "https://pbs.twimg.com/profile_images/1659712989094608896/QNRdw1Lx_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
+          "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+          "origin": "https://fonts.gstatic.com",
+          "sourceHost": "fonts.gstatic.com",
           "sourceClass": "THIRD_PARTY",
           "method": "GET",
-          "resourceType": "image"
+          "resourceType": "font"
         }
       ]
     }
@@ -613,41 +704,107 @@
     "reasons": [],
     "navigationOk": true,
     "documentCaptured": true,
-    "capturedResponseCount": 110,
-    "firstPartyResponseCount": 87,
-    "apiResponseCount": 21,
-    "firstPartyApiCount": 5
+    "capturedResponseCount": 111,
+    "firstPartyResponseCount": 88,
+    "apiResponseCount": 22,
+    "firstPartyApiCount": 6
   },
   "discovery": {
-    "checkedAt": "2026-12-19T10:35:28.552Z",
-    "sourceSnapshotId": "2026-12-19_103507",
-    "snapshotDir": "2026-12-19_103507",
-    "newUnknownChange": false,
-    "keyFunctionCandidate": null,
-    "newLabels": [],
-    "newRoutes": [],
-    "newApiRoutes": [],
-    "newLiveApiRoutes": [],
-    "newKeywords": [],
-    "criticalKeywords": [],
+    "checkedAt": "2026-12-19T11:35:25.453Z",
+    "sourceSnapshotId": "2026-12-19_113504",
+    "snapshotDir": "2026-12-19_113504",
+    "newUnknownChange": true,
+    "keyFunctionCandidate": "critical:claim",
+    "newLabels": [
+      "1m",
+      "@cryptosouz",
+      "@hansel004",
+      "@madproducers",
+      "cg",
+      "cgxz…vsqo",
+      "cr",
+      "ma",
+      "mining",
+      "now",
+      "started a mining session",
+      "swapped tokens",
+      "swaps",
+      "×200",
+      "×21"
+    ],
+    "newRoutes": [
+      "/account/2v89qrdadfo9j7ezsqfe88gud4a6behfxoj6nad5qvqh",
+      "/account/6vad25t6dsqtxhnexvwhxq7aknfrqrgc5gsbe5snqbt5",
+      "/account/8336tksn8ovbt5vr2ssnso2btbkryudvfuhh29u6gkmf",
+      "/account/89u1cj4nbeaepjgnaut5ee6hclpvi8itxubjdeeih1ln",
+      "/account/ac5zhv3awks5vs8mxpddmzgr8nzrfhicbp7etcjxapzn",
+      "/account/cgxza3t51xtwvpybbj9kicdhkme8lh4ntbnw8tf7vsqo",
+      "/account/ctb9mnnjnahempggceprg7wpqrnk8hlm3eu4jzefmglf",
+      "/account/eaxernrk7vz8j8qbarx6w5b6xxpghbvm21zsg2u94bdt",
+      "/account/fcc1zwbfwpnpnkkzpavyfwc6bquj4inzwxvquuwvdjtg",
+      "/account/h1avt6zruuvfzov5cg371trsc16barj3qahf4esmfh79",
+      "/account/j77ncmkxlpaadskvemnangd5pzjgkvdvf3deipnyyoza"
+    ],
+    "newApiRoutes": [
+      "/account/2v89qrdadfo9j7ezsqfe88gud4a6behfxoj6nad5qvqh",
+      "/account/6vad25t6dsqtxhnexvwhxq7aknfrqrgc5gsbe5snqbt5",
+      "/account/8336tksn8ovbt5vr2ssnso2btbkryudvfuhh29u6gkmf",
+      "/account/89u1cj4nbeaepjgnaut5ee6hclpvi8itxubjdeeih1ln",
+      "/account/ac5zhv3awks5vs8mxpddmzgr8nzrfhicbp7etcjxapzn",
+      "/account/cgxza3t51xtwvpybbj9kicdhkme8lh4ntbnw8tf7vsqo",
+      "/account/ctb9mnnjnahempggceprg7wpqrnk8hlm3eu4jzefmglf",
+      "/account/eaxernrk7vz8j8qbarx6w5b6xxpghbvm21zsg2u94bdt",
+      "/account/fcc1zwbfwpnpnkkzpavyfwc6bquj4inzwxvquuwvdjtg",
+      "/account/h1avt6zruuvfzov5cg371trsc16barj3qahf4esmfh79",
+      "/account/j77ncmkxlpaadskvemnangd5pzjgkvdvf3deipnyyoza",
+      "/api/activity"
+    ],
+    "newLiveApiRoutes": [
+      "/api/activity"
+    ],
+    "newKeywords": [
+      "0421",
+      "2v89",
+      "89u1",
+      "boosted",
+      "boosts",
+      "cgxz",
+      "cryptosouz",
+      "h1ln",
+      "hansel004",
+      "madproducers",
+      "mining",
+      "orchid",
+      "qvqh",
+      "session",
+      "started",
+      "swapped",
+      "tokens",
+      "transaction",
+      "view",
+      "vsqo"
+    ],
+    "criticalKeywords": [
+      "claim"
+    ],
     "apiResponseDrift": {
       "detected": false,
       "changedRouteCount": 0,
       "changedRoutes": []
     }
   },
-  "whyItMatters": "",
-  "alphaScore": 0,
-  "alphaClass": "NOISE",
-  "triggerState": "IDLE",
-  "suggestedAction": "Ignore noise and continue baseline monitoring.",
+  "whyItMatters": "Reward claim infrastructure appears to be activating. Low activity but high-sensitivity changes suggest stealth deployment. Reward systems are a primary focus of current changes.",
+  "alphaScore": 94,
+  "alphaClass": "CRITICAL",
+  "triggerState": "TRIGGERED",
+  "suggestedAction": "Critical signal. Treat as imminent event candidate and escalate immediately.",
   "activationState": "IDLE",
   "activationAction": "No fresh activation event confirmed.",
-  "eventType": "NOISE",
-  "signalRegime": "NOISE DISGUISED AS SIGNAL",
-  "signalFusion": "UNCLASSIFIED SIGNAL MIX",
+  "eventType": "AUTH STACK CHANGE",
+  "signalRegime": "TRANSITIONAL SIGNAL",
+  "signalFusion": "ELEVATED MULTI-SIGNAL EVENT",
   "priority": "LOW",
-  "eta": "unknown",
-  "signature": "LOW::0::::",
-  "alertSignature": "f0c184b60154c177bdd0b20d65914ab31f8abe0ea067ccbc883f82d4adf64c92"
+  "eta": "24h - 72h",
+  "signature": "CRITICAL::110::AUTH|REWARDS|REWARD_PREP::REWARD_PREP",
+  "alertSignature": "95651e9b69fc0d53f311c823f46e3bd7e818ede8f35af902f129e8a4fe00867f"
 }
