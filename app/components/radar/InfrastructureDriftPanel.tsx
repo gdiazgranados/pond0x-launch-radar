@@ -3,7 +3,8 @@ import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkInt
 type PeerTrafficPoint = { at: string; flatMessages: number; withSignatureField: number; reportedPeersMin: number; reportedPeersMax: number }
 const peerRange = (p: PeerTrafficPoint) => p.reportedPeersMin === p.reportedPeersMax ? p.reportedPeersMin.toLocaleString() : `${p.reportedPeersMin.toLocaleString()}–${p.reportedPeersMax.toLocaleString()}`
 
-type BlockengineObservation = { observedAt: string; sample: {frames:number;nonEmptyFrames:number;maxPoolSize:number;orderRows:number;candidateCount:number}; matched:number; matches:{status:string;source:string;destination:string;state?:string;destinationReference?:boolean;token?:string}[] }
+type BlockengineObservation = { observedAt: string; sample: {frames:number;nonEmptyFrames:number;maxPoolSize:number;orderRows:number;candidateCount:number;rowShapes?:{nativeWarped:number;nativeEth:number;nativeOther:number;unrecognized:number}}; matched:number; matches:{status:string;source:string;destination:string;state?:string;destinationReference?:boolean;token?:string}[] }
+const dlAssetLabel:Record<string,string>={PNDC:"PNDC",PORK:"PORK",WARP_WPOND:"Warp wPOND (Ethereum)",WPOND:"wPOND (Solana)",WORMHOLE_PNDC:"Wormhole PNDC (Solana)",other:"Other / unknown"};
 type BlockengineCapture = {state:string;checkedAt:string;latest:BlockengineObservation|null;firstNonEmpty:BlockengineObservation|null;lastNonEmpty:BlockengineObservation|null;firstDlnMatch:BlockengineObservation|null;lastDlnMatch:BlockengineObservation|null}
 export type InfrastructureReport = {
   blockengineCapture?: BlockengineCapture
@@ -58,7 +59,9 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         </div>
         <p className="mt-2 text-xs text-slate-400">First nonempty observation: {capture.firstNonEmpty?new Date(capture.firstNonEmpty.observedAt).toLocaleString():"Not yet observed"}</p>
         <p className="mt-1 text-xs text-slate-400">Last nonempty observation: {capture.lastNonEmpty?new Date(capture.lastNonEmpty.observedAt).toLocaleString()+" · max "+capture.lastNonEmpty.sample.maxPoolSize+" rows":"Not yet observed"}</p>
+        {capture.lastNonEmpty?.sample.rowShapes&&<p className="mt-1 text-xs text-slate-400">Last nonempty sample rows · native warped label: {capture.lastNonEmpty.sample.rowShapes.nativeWarped} · native eth label: {capture.lastNonEmpty.sample.rowShapes.nativeEth} · other native: {capture.lastNonEmpty.sample.rowShapes.nativeOther} · unrecognized: {capture.lastNonEmpty.sample.rowShapes.unrecognized}. Labels only, not attributed assets or miners.</p>}
         <p className="mt-1 text-xs text-slate-400">Last DLN match: {capture.lastDlnMatch?new Date(capture.lastDlnMatch.observedAt).toLocaleString()+" · "+capture.lastDlnMatch.matched+" API match(es)":"Not yet observed"}</p>
+        {capture.lastDlnMatch?.matches.filter(m=>m.status==="matched").map((m,i)=><p key={i} className="mt-1 text-xs text-cyan-300">DLN API · {m.source==="1"?"Ethereum":"Solana"} → {m.destination==="1"?"Ethereum":"Solana"} · requested asset: {dlAssetLabel[m.token??"other"]??"Unknown"} · {m.state??"unknown state"} · destination reference {m.destinationReference?"present":"not established"}</p>)}
         <p className="mt-2 text-xs text-slate-400">Hourly bounded samples, not continuous monitoring. Empty or unavailable does not establish absence of mining or rewards. API matches do not prove on-chain finality or a mining payout.</p>
       </div>}
       {report.networkIntelligence && <NetworkIntelligencePanel data={report.networkIntelligence} stale={!!stale}/> }
