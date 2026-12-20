@@ -3,7 +3,10 @@ import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkInt
 type PeerTrafficPoint = { at: string; flatMessages: number; withSignatureField: number; reportedPeersMin: number; reportedPeersMax: number }
 const peerRange = (p: PeerTrafficPoint) => p.reportedPeersMin === p.reportedPeersMax ? p.reportedPeersMin.toLocaleString() : `${p.reportedPeersMin.toLocaleString()}–${p.reportedPeersMax.toLocaleString()}`
 
+type BlockengineObservation = { observedAt: string; sample: {frames:number;nonEmptyFrames:number;maxPoolSize:number;orderRows:number;candidateCount:number}; matched:number; matches:{status:string;source:string;destination:string;state?:string;destinationReference?:boolean;token?:string}[] }
+type BlockengineCapture = {state:string;checkedAt:string;latest:BlockengineObservation|null;firstNonEmpty:BlockengineObservation|null;lastNonEmpty:BlockengineObservation|null;firstDlnMatch:BlockengineObservation|null;lastDlnMatch:BlockengineObservation|null}
 export type InfrastructureReport = {
+  blockengineCapture?: BlockengineCapture
   checkedAt: string
   status: string
   baselineAt: string | null
@@ -22,6 +25,9 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
   const verified = ["LIVE_CONFIRMED","PUBLIC_PROGRESS_OBSERVED"].includes(report?.miningCoverage.state??"") && !stale
   const peer = report?.miningCoverage.observatory?.flatPeerTraffic
   const peerHistory = report?.peerTrafficHistory ?? []
+  const capture=report?.blockengineCapture
+  const probeFresh=!!capture?.latest&&now!==null&&now-Date.parse(capture.latest.observedAt)>=-120000&&now-Date.parse(capture.latest.observedAt)<2*60*60*1000
+  const hasPoolFrame=probeFresh&&(capture?.latest?.sample.frames??0)>0
   return <section className="mb-5 rounded-3xl border border-white/10 bg-[#071019] p-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-lg font-semibold text-white">Infrastructure Drift Monitor</h2>
@@ -43,6 +49,18 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
           <div className="mt-2 space-y-1">{[...peerHistory].reverse().slice(0,12).map(p => <div key={p.at} className="flex justify-between gap-3 text-xs"><span>{new Date(p.at).toLocaleString()}</span><span>{peerRange(p)}</span></div>)}</div>
         </details>}
       </div>
+      {capture && <div className="mt-4 min-w-0 rounded-xl border border-white/10 p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-semibold">Blockengine · DLN evidence</h3><span className="text-xs text-amber-300">{probeFresh?capture.state.replaceAll("_"," "):"NO FRESH SAMPLE"}</span></div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <div className="min-w-0 rounded-lg border border-white/10 p-2"><p className="text-xs text-slate-400">Max pool size in sample</p><p className="text-xl">{hasPoolFrame?capture.latest?.sample.maxPoolSize:"—"}</p></div>
+          <div className="min-w-0 rounded-lg border border-white/10 p-2"><p className="text-xs text-slate-400">Order-shaped rows</p><p className="text-xl">{hasPoolFrame?capture.latest?.sample.orderRows:"—"}</p></div>
+          <div className="min-w-0 rounded-lg border border-white/10 p-2"><p className="text-xs text-slate-400">DLN API matches</p><p className="text-xl text-cyan-300">{hasPoolFrame?capture.latest?.matched:"—"}</p></div>
+        </div>
+        <p className="mt-2 text-xs text-slate-400">First nonempty observation: {capture.firstNonEmpty?new Date(capture.firstNonEmpty.observedAt).toLocaleString():"Not yet observed"}</p>
+        <p className="mt-1 text-xs text-slate-400">Last nonempty observation: {capture.lastNonEmpty?new Date(capture.lastNonEmpty.observedAt).toLocaleString()+" · max "+capture.lastNonEmpty.sample.maxPoolSize+" rows":"Not yet observed"}</p>
+        <p className="mt-1 text-xs text-slate-400">Last DLN match: {capture.lastDlnMatch?new Date(capture.lastDlnMatch.observedAt).toLocaleString()+" · "+capture.lastDlnMatch.matched+" API match(es)":"Not yet observed"}</p>
+        <p className="mt-2 text-xs text-slate-400">Hourly bounded samples, not continuous monitoring. Empty or unavailable does not establish absence of mining or rewards. API matches do not prove on-chain finality or a mining payout.</p>
+      </div>}
       {report.networkIntelligence && <NetworkIntelligencePanel data={report.networkIntelligence} stale={!!stale}/> }
       {report.chainContext && <p className="mt-3 text-xs text-slate-400">On-chain context: {report.chainContext.status} · {report.chainContext.activityState}. {report.chainContext.relationship}</p>}
       {report.miningCoverage.reasons.map(reason => <p key={reason} className="mt-2 text-sm text-amber-300">{reason}</p>)}

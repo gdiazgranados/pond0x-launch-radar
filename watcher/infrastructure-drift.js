@@ -5,6 +5,7 @@ const path = require("node:path");
 const { PUBLIC_ROUTES, summarizeRoute, buildReport, normalizeFlatPeerTraffic } = require("./lib/infrastructure-drift");
 
 const { normalizeValidProgress } = require("./lib/public-mining-progress");
+const { captureBlockengine } = require("./lib/blockengine-capture");
 
 const TARGET_ORIGIN = "https://www.pond0x.com";
 const OBSERVATORY = "https://pond0x-blockchain-graph-three.vercel.app/api/miners";
@@ -73,6 +74,7 @@ async function main() {
   let chain = null;
   try { chain = JSON.parse(await fs.readFile(CHAIN_PATH, "utf8")); } catch {}
   const report = buildReport({ routes, previous, observatory, chain });
+  report.blockengineCapture = await captureBlockengine(previous?.blockengineCapture);
   await fs.mkdir(path.dirname(REPORT_PATH), { recursive: true });
   const temp = REPORT_PATH + ".tmp";
   await fs.writeFile(temp, JSON.stringify(report, null, 2) + "\n");
