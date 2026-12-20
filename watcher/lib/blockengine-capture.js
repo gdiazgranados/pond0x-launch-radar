@@ -7,7 +7,7 @@ const MAX_AGE=15*60*1000;
 const statuses=new Set(["matched","noIndex","ambiguous","mismatch","unavailable"]);
 const states=new Set(["fulfilled","sentUnlock","claimedUnlock","other"]);
 const chains=new Set(["1","7565164"]);
-const tokens=new Set(["PNDC","PORK","other"]);
+const tokens=new Set(["PNDC","PORK","WARP_WPOND","WPOND","WORMHOLE_PNDC","other"]);
 const integer=(v,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
 const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 function normalizeObservation(raw,now=Date.now(),historical=false){
@@ -19,19 +19,27 @@ function normalizeObservation(raw,now=Date.now(),historical=false){
     !integer(s.maxPoolSize,4294967295)||(s.nonEmptyFrames===0&&s.maxPoolSize!==0)||(s.nonEmptyFrames>0&&s.maxPoolSize===0)||
     !integer(s.orderRows,16384)||!integer(s.invalidRows,16384)||s.invalidRows>s.orderRows||!integer(s.overflow,16384)||!integer(s.overflowFrames)||!integer(s.overflowRows)||!integer(s.candidateCount,2)||s.candidateCount>s.orderRows||
     !integer(raw.matched,2)||!Array.isArray(raw.matches)||raw.matches.length!==s.candidateCount)return null;
+  let rowShapes;
+  // Backward compatibility: old samples measured no native breakdown, not zero.
+  if(s.rowShapes!==undefined){
+    const r=s.rowShapes;
+    if(!object(r)||!["nativeWarped","nativeEth","nativeOther","unrecognized"].every(k=>integer(r[k],16384))||
+      r.nativeWarped+r.nativeEth+r.nativeOther+r.unrecognized+s.orderRows>s.frames*128)return null;
+    rowShapes={nativeWarped:r.nativeWarped,nativeEth:r.nativeEth,nativeOther:r.nativeOther,unrecognized:r.unrecognized};
+  }
   const matches=[];
   for(const m of raw.matches){
     if(!object(m)||!statuses.has(m.status)||!chains.has(m.source)||!chains.has(m.destination)||m.source===m.destination)return null;
     const row={status:m.status,source:m.source,destination:m.destination};
     if(m.status==="matched"){
-      if(!states.has(m.state)||typeof m.destinationReference!=="boolean"||!tokens.has(m.token))return null;
+      if(!states.has(m.state)||typeof m.destinationReference!=="boolean"||!tokens.has(m.token)||(m.token!=="other"&&(["WPOND","WORMHOLE_PNDC"].includes(m.token)?m.destination!=="7565164":m.destination!=="1")))return null;
       row.state=m.state;row.destinationReference=m.destinationReference;row.token=m.token;
     }
     matches.push(row);
   }
   if(matches.filter(m=>m.status==="matched").length!==raw.matched)return null;
   return {version:1,observedAt:new Date(ms).toISOString(),transport:"confirmed",sample:{
-    frames:s.frames,emptyFrames:s.emptyFrames,nonEmptyFrames:s.nonEmptyFrames,maxPoolSize:s.maxPoolSize,orderRows:s.orderRows,invalidRows:s.invalidRows,overflow:s.overflow,overflowFrames:s.overflowFrames,overflowRows:s.overflowRows,candidateCount:s.candidateCount
+    frames:s.frames,emptyFrames:s.emptyFrames,nonEmptyFrames:s.nonEmptyFrames,maxPoolSize:s.maxPoolSize,orderRows:s.orderRows,invalidRows:s.invalidRows,overflow:s.overflow,overflowFrames:s.overflowFrames,overflowRows:s.overflowRows,candidateCount:s.candidateCount,...(rowShapes?{rowShapes}:{})
   },matched:raw.matched,matches};
 }
 function buildCapture(previous,raw,now=Date.now()){
