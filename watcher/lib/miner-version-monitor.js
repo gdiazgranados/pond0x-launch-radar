@@ -191,4 +191,31 @@ function buildMinerVersionMonitor({route, capture, previous, checkedAt = new Dat
     scope:"Hourly logged-out mining page. Fingerprints and fixed textual markers in version-bearing and session-provider JS only. Changes are not proof of executed protocol, backend release, or payouts.",
   };
 }
-module.exports={assetPath,inspectAsset,createMinerObserver,buildMinerVersionMonitor,MAX_HISTORY};
+// Sanitize the comparable revision pair for the immutable evidence sweep.
+function publicRevisionMonitor(monitor) {
+  if (monitor?.schemaVersion!==1 || !["VERSION_CHANGED","BUNDLE_CHANGED"].includes(monitor.state)) return null;
+  const checkedAt=safeAt(monitor.checkedAt), history=normalizeHistory(monitor.history);
+  const before=history.at(-2),after=history.at(-1);
+  if(!checkedAt||!before||!after||after.firstObservedAt!==checkedAt||after.lastObservedAt!==checkedAt||
+    before.lastObservedAt>=checkedAt||before.revision===after.revision||safeVersion(monitor.observedVersion)!==after.version||
+    count(monitor.scriptsSeen)===0||monitor.scriptsSeen!==monitor.scriptsRead||monitor.skipped!==0||
+    monitor.state!==(before.version===after.version?"BUNDLE_CHANGED":"VERSION_CHANGED")) return null;
+  return {schemaVersion:1,state:monitor.state,checkedAt,observedVersion:after.version,scriptsSeen:count(monitor.scriptsSeen),scriptsRead:count(monitor.scriptsRead),skipped:0,history:[before,after]};
+}
+function minerRevisionTransition(monitor) {
+  const sample=publicRevisionMonitor(monitor);
+  if(!sample)return null;
+  const [before,after]=sample.history;
+  const delta=changes(before,after);
+  const rows=[{kind:"bundle_revision",target:"Public mining bundle fingerprint (SHA-256)",before:before.revision,after:after.revision}];
+  if(before.version!==after.version)rows.push({kind:"version_changed",target:"/mining",before:before.version,after:after.version});
+  rows.push({kind:"bundle_replacement",target:"Retired vs newly observed bundle fingerprints",before:delta.removedBundles,after:delta.addedBundles});
+  for(const marker of delta.addedMarkers)rows.push({kind:"marker_observed",target:marker,before:false,after:true});
+  for(const marker of delta.removedMarkers)rows.push({kind:"marker_not_observed",target:marker,before:true,after:false});
+  // Unknown or ambiguous static literals never imply a worker parameter change.
+  if(delta.previousWorkerProfile&&delta.currentWorkerProfile)for(const key of Object.keys(delta.previousWorkerProfile)){
+    if(delta.previousWorkerProfile[key]!==delta.currentWorkerProfile[key])rows.push({kind:"static_worker_parameter",target:key,before:delta.previousWorkerProfile[key],after:delta.currentWorkerProfile[key]});
+  }
+  return {before:before.version,after:after.version,interval:{startAt:before.lastObservedAt,endAt:after.firstObservedAt},changes:rows};
+}
+module.exports={publicRevisionMonitor,minerRevisionTransition,assetPath,inspectAsset,createMinerObserver,buildMinerVersionMonitor,MAX_HISTORY};

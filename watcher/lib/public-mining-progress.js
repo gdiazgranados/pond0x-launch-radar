@@ -25,4 +25,29 @@ function freshProgress(obs,checkedAt){
  if(!Number.isFinite(age)||Math.abs(age)>120000||obs?.subscriptionConfirmed!==true||!["LIVE","IDLE","CACHED"].includes(obs.status))return null;
  return normalizeValidProgress(obs.validProgress);
 }
-module.exports={normalizeValidProgress,freshProgress};
+// A bounded sweep log, not a continuous event stream or cumulative mining counter.
+const HISTORY_LIMIT=168, HISTORY_AGE=7*86400000;
+function progressHistory(previous,obs,checkedAt) {
+ const now=Date.parse(checkedAt),points=new Map();
+ const safeTime=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():null;
+ if(!Number.isFinite(now))return [];
+ const retained=Array.isArray(previous)?previous.slice(-HISTORY_LIMIT):[];
+ for(const row of retained){
+   const at=safeTime(row?.checkedAt),sampleAt=safeTime(row?.observedAt);
+   if(!at||Date.parse(at)>now||Date.parse(at)<now-HISTORY_AGE)continue;
+   if(row.state==="UNAVAILABLE"){points.set(at,{checkedAt:at,observedAt:null,state:"UNAVAILABLE",validFrames:null,runningWithReward:null,joiningWithReward:null,claiming:null,overflow:null});continue;}
+   if(!sampleAt||Math.abs(Date.parse(at)-Date.parse(sampleAt))>120000||!["OBSERVED","TRUNCATED"].includes(row.state)||
+      ![row.validFrames,row.runningWithReward,row.joiningWithReward,row.claiming].every(count)||
+      row.runningWithReward+row.claiming+row.joiningWithReward>row.validFrames||
+      !Number.isSafeInteger(row.overflow)||row.overflow<0||row.overflow>1e9||row.state!==(row.overflow?"TRUNCATED":"OBSERVED"))continue;
+   points.set(at,{checkedAt:at,observedAt:sampleAt,state:row.state,validFrames:row.validFrames,runningWithReward:row.runningWithReward,joiningWithReward:row.joiningWithReward,claiming:row.claiming,overflow:row.overflow});
+ }
+ const p=freshProgress(obs,checkedAt),at=new Date(now).toISOString(),sampleAt=p?safeTime(obs?.generatedAt):null;
+ // Manual re-runs may return the same cached Observatory sample; never count it twice.
+ if(!sampleAt||![...points.values()].some(v=>v.observedAt===sampleAt)){
+   points.set(at,{checkedAt:at,observedAt:sampleAt,state:p?(p.overflow?"TRUNCATED":"OBSERVED"):"UNAVAILABLE",
+      validFrames:p?.validFrames??null,runningWithReward:p?.runningWithReward??null,joiningWithReward:p?.joiningWithReward??null,claiming:p?.claiming??null,overflow:p?.overflow??null});
+ }
+ return [...points.values()].sort((a,b)=>a.checkedAt.localeCompare(b.checkedAt)).slice(-HISTORY_LIMIT);
+}
+module.exports={normalizeValidProgress,freshProgress,progressHistory};

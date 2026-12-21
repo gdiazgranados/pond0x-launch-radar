@@ -22,8 +22,8 @@ export function RecentAlerts({
   return (
     <section className="mt-5 rounded-2xl border border-white/10 bg-[#05070a] p-5">
       <SectionTitle
-        title="Legacy Telegram Delivery History"
-        subtitle="Recorded historical sends from the retired radar notifier; excludes the old chain notifier"
+        title="Archived legacy alerts (retired notifier)"
+        subtitle="Historical records only, including known test messages. For current verified Telegram sends, see Evidence & Telegram."
         right={
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
             {alerts.length} total
@@ -33,13 +33,14 @@ export function RecentAlerts({
 
       {alerts.length === 0 ? (
         <div className="rounded-xl border border-dashed border-white/10 bg-black/20 p-5 text-sm text-slate-500">
-          No alerts yet.
+          No legacy alert records.
         </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {alerts.slice(0, 6).map((alert, i) => {
             const alertPalette = getLevelPalette(alert.level)
             const alertSignalType = getSignalType(alert)
+            const knownTest = /^test(?:_|-)/i.test(alert.id || "")
             const alertProbability = getAlertProbability(alert.level)
             const alertTimestamp = getAlertTimestamp(alert)
 
@@ -69,7 +70,7 @@ export function RecentAlerts({
                     <div className="flex items-center gap-2">
                       <span className={`h-2.5 w-2.5 rounded-full ${alertPalette.dot}`} />
                       <span className="truncate text-sm font-medium text-white">
-                        {alert.summary || "Alert event"}
+                        {knownTest ? "TEST — " : ""}{alert.summary || "Alert event"}
                       </span>
                     </div>
                     <div className="mt-2 text-xs text-slate-500">
@@ -90,7 +91,7 @@ export function RecentAlerts({
                   </div>
 
                   <div>
-                    Launch:{" "}
+                    Historical heuristic:{" "}
                     <span
                       className={`rounded-full border px-2 py-0.5 ${probabilityClass(
                         alertProbability

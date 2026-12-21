@@ -1,5 +1,6 @@
 "use strict";
 const { createHash } = require("node:crypto");
+const { minerRevisionTransition } = require("./miner-version-monitor");
 const HOUR = 3600000;
 const hash = value => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 24);
 const iso = value => new Date(value).toISOString();
@@ -103,6 +104,10 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
       infraAt > (Date.parse(state.infrastructureProcessedThrough) || 0)) {
     const changes = [];
     const pending = [];
+    const revision=minerRevisionTransition(infrastructure.minerVersionMonitor);
+    const revisionCurrent=revision && revision.interval.endAt===infrastructure.checkedAt;
+    if(revisionCurrent)event("MINER_REVISION_CHANGED", {changes:revision.changes}, revision.interval,true,
+      "Comparable complete public xMiner captures changed; static source evidence only, not backend execution or payout");
     // A single capture can miss a lazily loaded endpoint. Confirm its observed
     // presence/absence in the next distinct complete route sample.
     for (const p of array(state.pendingInfrastructureEndpoints)) {
@@ -121,7 +126,7 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
         if (!routes.has(row.route)) continue;
         const current = array(infrastructure.routes).find(r => r.route === row.route);
         if (current?.complete !== true) continue;
-        if (row.previousVersion !== row.currentVersion && version(row.previousVersion) && version(row.currentVersion))
+        if (row.previousVersion !== row.currentVersion && version(row.previousVersion) && version(row.currentVersion) && !(row.route==="/mining"&&revisionCurrent&&revision.before===row.previousVersion&&revision.after===row.currentVersion))
           changes.push({kind:"version_changed",target:row.route,before:row.previousVersion,after:row.currentVersion});
         if (Number.isInteger(row.previousStatus) && Number.isInteger(row.currentStatus) && row.previousStatus !== row.currentStatus && row.previousStatus >= 100 && row.previousStatus <= 599 && row.currentStatus >= 100 && row.currentStatus <= 599)
           changes.push({kind:"http_status_changed",target:row.route,before:row.previousStatus,after:row.currentStatus});
@@ -171,7 +176,7 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
 }
 
 function formatEvidenceMessage(event) {
-  const titles = { FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed" };
+  const titles = { FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
   const rows = array(event.evidence.transfers);
   const lines = [titles[event.kind], `Interval: ${event.interval.startAt} — ${event.interval.endAt}`];
   if (rows.length) {
@@ -183,6 +188,10 @@ function formatEvidenceMessage(event) {
   }
   if (event.evidence.changes) lines.push(`Observed transitions: ${event.evidence.changes.length}`);
   if (event.kind === "INFRASTRUCTURE_CHANGE") lines.push("Public observations only; capture differences do not prove migration or endpoint shutdown.");
+  if (event.kind === "MINER_REVISION_CHANGED") {
+    for(const row of event.evidence.changes.filter(c=>["version_changed","static_worker_parameter","bundle_replacement"].includes(c.kind)))lines.push(`${row.target}: ${row.before} → ${row.after}`);
+    lines.push("Complete public JS fingerprint comparison only; runtime, backend changes and payouts are not confirmed.");
+  }
   if (event.kind === "MINER_SIGNAL_OBSERVED") lines.push("Recognized signals are not a verified miner count, wallet attribution or reward payment.");
   if (event.evidence.issues) lines.push(...event.evidence.issues);
   lines.push(`Web: ${event.context.webStatus}`, "Claims available: NOT CONFIRMED");

@@ -1,6 +1,7 @@
 "use strict";
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const { publicRevisionMonitor } = require("./lib/miner-version-monitor");
 const { evaluateEvidence } = require("./lib/evidence-events");
 const { buildDistributorBehavior } = require("./lib/distributor-behavior");
 const { buildMiningIntelligence } = require("./lib/mining-intelligence");
@@ -17,6 +18,7 @@ async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now
   const infrastructure = {
     schemaVersion: infraReport.schemaVersion || null, checkedAt: infraReport.checkedAt || null, baselineAt: infraReport.baselineAt || null,
     routes: (Array.isArray(infraReport.routes) ? infraReport.routes : []).map(r=>({route:r.route,complete:r.complete,apiEndpoints:Array.isArray(r.apiEndpoints)?r.apiEndpoints:null,socketOrigins:Array.isArray(r.socketOrigins)?r.socketOrigins:null})),
+    minerVersionMonitor: publicRevisionMonitor(infraReport.minerVersionMonitor),
     changes: Array.isArray(infraReport.changes) ? infraReport.changes : [],
     miningCoverage: {observatory: infraReport.miningCoverage?.observatory ? {
       generatedAt:infraReport.miningCoverage.observatory.generatedAt,subscriptionConfirmed:infraReport.miningCoverage.observatory.subscriptionConfirmed,

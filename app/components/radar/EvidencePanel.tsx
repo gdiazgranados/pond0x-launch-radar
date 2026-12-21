@@ -5,7 +5,7 @@ import type { EvidenceLedger, EvidenceDeliveryState, TelegramDeliveryTest } from
 
 export function EvidencePanel({ ledger, delivery, test, freshness }: { freshness?: RadarReadFreshness | null; ledger: EvidenceLedger | null; delivery?: EvidenceDeliveryState | null; test?: TelegramDeliveryTest | null }) {
   const records = Array.isArray(delivery?.records) ? delivery.records : []
-  const sentRecords = records.filter(r=>r.status==="SENT")
+  const sentRecords = records.filter(r=>r.status==="SENT" && r.sentAt && Number.isFinite(Date.parse(r.sentAt))).sort((a,b)=>Date.parse(a.sentAt!)-Date.parse(b.sentAt!))
   const latestSent = sentRecords[sentRecords.length - 1]
   const transport = test?.status==="SENT" ? (delivery?.mode || "Awaiting activation baseline") : "Awaiting confirmed test"
   const displayCurrent=freshness?.status==="COHERENT"
@@ -16,7 +16,7 @@ export function EvidencePanel({ ledger, delivery, test, freshness }: { freshness
     <div className="mt-3 grid gap-3 md:grid-cols-3">
       <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">Transport: <span className={test?.status==="SENT"?"text-emerald-300":"text-amber-300"}>{test?.status==="SENT"?"Test accepted":"Not confirmed"}</span><div className="mt-1 text-xs text-slate-500">{test?.sentAt || "—"}</div></div>
       <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">General alerts: {displayCurrent ? transport : "Unverified freshness"}<div className="mt-1 text-xs text-slate-500">INFO / WARNING · CRITICAL reserved</div><div className="mt-1 text-xs text-slate-500">Last checked: {delivery?.checkedAt || "—"}</div></div>
-      <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">Last real evidence alert: {latestSent?.sentAt || "None recorded"}</div>
+      <div className="rounded-xl border border-white/10 p-3 text-sm text-slate-300">Last confirmed evidence delivery: {latestSent?.sentAt || "None recorded"}</div>
     </div>
     {!displayCurrent && <div className="mt-3 rounded-xl border border-amber-400/30 bg-amber-400/5 p-3 text-sm text-amber-200">
       Dashboard data freshness: {freshness?.status || "UNKNOWN"}. The values below are last observed, not a verified current sweep.
