@@ -1,4 +1,5 @@
 import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
+import { MinerVersionPanel, type MinerVersionMonitor } from "./MinerVersionPanel"
 
 type PeerTrafficPoint = { at: string; flatMessages: number; withSignatureField: number; reportedPeersMin: number; reportedPeersMax: number }
 const peerRange = (p: PeerTrafficPoint) => p.reportedPeersMin === p.reportedPeersMax ? p.reportedPeersMin.toLocaleString() : `${p.reportedPeersMin.toLocaleString()}–${p.reportedPeersMax.toLocaleString()}`
@@ -8,6 +9,7 @@ const dlAssetLabel:Record<string,string>={PNDC:"PNDC",PORK:"PORK",WARP_WPOND:"Wa
 type BlockengineCapture = {state:string;checkedAt:string;latest:BlockengineObservation|null;firstNonEmpty:BlockengineObservation|null;lastNonEmpty:BlockengineObservation|null;firstDlnMatch:BlockengineObservation|null;lastDlnMatch:BlockengineObservation|null}
 export type InfrastructureReport = {
   blockengineCapture?: BlockengineCapture
+  minerVersionMonitor?: MinerVersionMonitor
   checkedAt: string
   status: string
   baselineAt: string | null
@@ -41,6 +43,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         <div className="rounded-xl border border-white/10 p-3"><p className="text-xs text-slate-400">MINING COVERAGE</p><p className="mt-1 text-sm font-semibold">{report.miningCoverage.state}</p></div>
         <div className="rounded-xl border border-white/10 p-3"><p className="text-xs text-slate-400">CONSECUTIVE SILENT SWEEPS</p><p className="mt-1 text-2xl">{report.miningCoverage.consecutiveSilentSweeps}</p></div>
       </div>
+      <MinerVersionPanel report={report.minerVersionMonitor} observedVersion={report.routes.find(r=>r.route==="/mining")?.version} now={now}/>
       <div className="mt-4 rounded-xl border border-white/10 p-3">
         <p className="text-xs text-slate-400">PONDSTREAM REPORTED PEERS (NOT MINERS)</p>
         <p className="mt-1 text-2xl text-cyan-300">{peer ? peerRange(peer) : "—"}</p>

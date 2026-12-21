@@ -65,3 +65,35 @@ A fresh acknowledged Observatory sample may report bounded `diagnostics.validPro
 The existing hourly infrastructure sweep makes one bounded read-only request to the Observatory's /api/blockengine-dln diagnostic. It stores only validated aggregate `blockengineCapture` in the existing infrastructure-drift report: latest sample, first/last observed nonempty queue, first/last DLN API match, and a distinct unavailable/no pool frame/empty/nonempty state. Historic positive observations survive empty or failed subsequent sweeps; no raw transaction, identity, amount, wallet or session fields are stored. Missing/stale data never becomes zero, and a nonempty queue does not itself establish a DLN order. A DLN match corroborates the order in the DLN index, not independent chain finality or a mining payout. No additional scheduled workflow, alert, Supabase usage, or credentials. The existing hourly sampling may miss activity between sweeps; the first captured event is not necessarily the first event that occurred.
 
 The capture now preserves optional native/unknown row-shape counters and the API-corroborated requested destination asset from the Observatory's exact contract/mint allowlist. Older stored observations without a row-shape breakdown remain unknown, not zero. Native upstream `warped` and `eth` are labels only, not independently attributed tokens or chains. No new lookup is made by the Radar.
+
+## xMiner version monitor (2026-12-21)
+
+The existing hourly logged-out mining route observation passively reads same-origin,
+content-addressed Next.js script responses in memory. A version-bearing bundle must
+agree with the rendered xMiner label. It also recognizes a strictly scoped static
+session-provider candidate (session route, SID, SIG). Only public asset paths in
+the allowlist, SHA-256 byte fingerprints, size, fixed textual marker names, and
+a uniquely observed bounded numeric worker initialization profile are retained.
+No full source text, arbitrary values, query strings, credentials, live wallet
+sessions, requests to authenticated APIs, or worker execution are introduced.
+The worker profile is static source evidence, not effective server parameters;
+comparison coverage does not include a worker script that is never ordinarily
+loaded on logged-out navigation. General site bundles without miner-specific
+evidence do not influence this monitor.
+
+A complete comparable capture establishes the starting baseline; identical
+revisions update the last-observed time rather than adding rows. A changed
+displayed version or bundle fingerprint adds a revision, even when the version
+label is unchanged or a previous revision returns. Changes report added/removed
+bundle fingerprints, fixed markers and the optional static worker profile.
+Different version-label bundles, failed or out-of-bounds eligible script reads,
+missing displayed label or missing matching implementation are incomplete and
+cannot overwrite the last complete baseline. A missing marker is not proof
+that a behavior has disappeared. The dashboard separates latest attempt and last
+complete revision; old positive observations survive failed/empty sweeps. Keep
+up to 64 consecutive distinct revisions in the existing infrastructure-drift
+JSON on radar-data. The timestamp is the first matching observed sweep, not the
+release time. No attempt to reconstruct unavailable historical 3.1 source;
+3.2 becomes the first automated baseline only after a successful capture.
+No new cron, database, billing plan, credentials, score changes or Telegram
+dispatch. Existing publication, cache, read freshness and alert logic are unchanged.

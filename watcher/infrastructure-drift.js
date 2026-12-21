@@ -6,16 +6,18 @@ const { PUBLIC_ROUTES, summarizeRoute, buildReport, normalizeFlatPeerTraffic } =
 
 const { normalizeValidProgress } = require("./lib/public-mining-progress");
 const { captureBlockengine } = require("./lib/blockengine-capture");
+const { createMinerObserver, buildMinerVersionMonitor } = require("./lib/miner-version-monitor");
 
 const TARGET_ORIGIN = "https://www.pond0x.com";
 const OBSERVATORY = "https://pond0x-blockchain-graph-three.vercel.app/api/miners";
 const CHAIN_PATH = path.join(__dirname, "..", "public", "data", "chain-intelligence.json");
 const REPORT_PATH = path.join(__dirname, "..", "public", "data", "infrastructure-drift.json");
 
-async function captureRoute(browser, route) {
+async function captureRoute(browser, route, onMinerCapture = () => {}) {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   const api = [], sockets = [];
+  const minerObserver = route === "/mining" ? createMinerObserver(page) : null;
   // Observe normal public client traffic only; never connect a wallet or invoke hidden endpoints.
   page.on("response", response => {
     if (["fetch", "xhr"].includes(response.request().resourceType()) && api.length < 250) api.push(response.url());
@@ -34,7 +36,12 @@ async function captureRoute(browser, route) {
     walletGate = /connect (?:your (?:solana )?wallet|wallet) to get started/i.test(text);
     complete = documentStatus !== null && documentStatus >= 200 && documentStatus < 300 && finalRoute !== "EXTERNAL_REDIRECT";
   } catch { /* report incomplete without recording exception strings or URLs */ }
-  finally { await ctx.close().catch(() => {}); }
+  finally {
+    if (minerObserver) {
+      try { onMinerCapture(await minerObserver.finish()); } catch { /* independent monitor; leave coverage incomplete */ }
+    }
+    await ctx.close().catch(() => {});
+  }
   return summarizeRoute({ route, documentStatus, finalRoute, version, walletGate, complete, api, sockets });
 }
 
@@ -60,10 +67,11 @@ async function main() {
   const { chromium } = require("playwright");
   let browser;
   const routes = [];
+  let minerCapture = null;
   try {
     browser = await chromium.launch({ headless: true });
     for (let i = 0; i < PUBLIC_ROUTES.length; i += 3) {
-      routes.push(...await Promise.all(PUBLIC_ROUTES.slice(i, i + 3).map(route => captureRoute(browser, route))));
+      routes.push(...await Promise.all(PUBLIC_ROUTES.slice(i, i + 3).map(route => captureRoute(browser, route, capture => { minerCapture = capture; }))));
     }
   } catch {
     for (const route of PUBLIC_ROUTES.filter(route => !routes.some(r => r.route === route))) {
@@ -75,6 +83,7 @@ async function main() {
   try { chain = JSON.parse(await fs.readFile(CHAIN_PATH, "utf8")); } catch {}
   const report = buildReport({ routes, previous, observatory, chain });
   report.blockengineCapture = await captureBlockengine(previous?.blockengineCapture);
+  report.minerVersionMonitor = buildMinerVersionMonitor({route:routes.find(r=>r.route==="/mining"), capture:minerCapture, previous:previous?.minerVersionMonitor, checkedAt:report.checkedAt});
   await fs.mkdir(path.dirname(REPORT_PATH), { recursive: true });
   const temp = REPORT_PATH + ".tmp";
   await fs.writeFile(temp, JSON.stringify(report, null, 2) + "\n");
