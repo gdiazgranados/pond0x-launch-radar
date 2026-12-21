@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T13:35:24.183Z",
-  "snapshotId": "2026-12-21_133426",
+  "checkedAt": "2026-12-21T14:37:18.587Z",
+  "snapshotId": "2026-12-21_143617",
   "state": "WATCH",
   "severity": "LOW",
-  "decisionStrength": 41,
+  "decisionStrength": 26,
   "scores": {
-    "semanticChange": 0,
-    "correlation": 29,
-    "evidenceConfidence": 71,
-    "activationTimeline": 20
+    "semanticChange": 22,
+    "correlation": 43,
+    "evidenceConfidence": 0,
+    "activationTimeline": 0
   },
   "gates": {
     "activationTransition": false,
     "runtimeEvidence": false,
     "distributionEvidence": false,
-    "domainCount": 2,
+    "domainCount": 0,
     "highConfidenceEvidence": 0
   },
   "thresholds": {
@@ -33,35 +33,7 @@
   "reasons": [
     "Fresh evidence exists, but it does not yet satisfy runtime-activation or multi-domain convergence gates."
   ],
-  "strongestEvidence": [
-    {
-      "type": "ROUTE_LIVE_TO_DORMANT",
-      "domain": "route",
-      "subject": "/predict",
-      "seenAt": "2026-12-21T12:36:40.758Z",
-      "confidence": 72,
-      "sourceClass": "HTTP_SURFACE_PROBE",
-      "detail": "ROUTE /predict became dormant"
-    },
-    {
-      "type": "ROUTE_LIVE_TO_DORMANT",
-      "domain": "route",
-      "subject": "/rewards",
-      "seenAt": "2026-12-21T12:36:40.758Z",
-      "confidence": 72,
-      "sourceClass": "HTTP_SURFACE_PROBE",
-      "detail": "ROUTE /rewards became dormant"
-    },
-    {
-      "type": "SEMANTIC_MATERIAL_CHANGE",
-      "domain": "semantic",
-      "subject": "first-party-bundles",
-      "seenAt": "2026-12-21T12:37:21.745Z",
-      "confidence": 58,
-      "sourceClass": "STATIC_BUNDLE_EVIDENCE",
-      "detail": "/api/geoff/plan, /api/geoff/upload, /api/media, /api/proxy-audio"
-    }
-  ],
+  "strongestEvidence": [],
   "interpretation": "There is fresh evidence worth watching, but promotion gates are not satisfied.",
   "caution": "Activation Decision is an explainable evidence state, not a probability of launch, causality, claim readiness, or reward eligibility."
 }
