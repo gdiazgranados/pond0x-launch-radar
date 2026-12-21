@@ -1,6 +1,7 @@
 import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
 import { MinerVersionPanel, type MinerVersionMonitor } from "./MinerVersionPanel"
 
+type MiningHistoryPoint = { checkedAt: string; observedAt: string | null; state: "OBSERVED" | "TRUNCATED" | "UNAVAILABLE"; validFrames: number | null; runningWithReward: number | null; joiningWithReward: number | null; claiming: number | null; overflow: number | null }
 type PeerTrafficPoint = { at: string; flatMessages: number; withSignatureField: number; reportedPeersMin: number; reportedPeersMax: number }
 const peerRange = (p: PeerTrafficPoint) => p.reportedPeersMin === p.reportedPeersMax ? p.reportedPeersMin.toLocaleString() : `${p.reportedPeersMin.toLocaleString()}–${p.reportedPeersMax.toLocaleString()}`
 
@@ -18,16 +19,19 @@ export type InfrastructureReport = {
   chainContext?: { status: string; checkedAt: string | null; activityState: string; rewardTransfersInAlertWindow: number | null; relationship: string }
   changes: { route: string; api: {added: string[]; removed: string[]}; sockets: {added: string[]; removed: string[]} }[]
   peerTrafficHistory?: PeerTrafficPoint[]
+  publicMiningProgressHistory?: MiningHistoryPoint[]
   networkIntelligence?: NetworkIntelligence
   miningCoverage: { state: string; consecutiveSilentSweeps: number; reasons: string[]; observatory?: { visibility?: string | null; flatPeerTraffic?: PeerTrafficPoint | null } | null }
   alertCandidates: {type: string; severity: string; route?: string}[]
 }
 
 export function InfrastructureDriftPanel({ report, now }: { report: InfrastructureReport | null; now: number | null }) {
-  const stale = report && now !== null && now - Date.parse(report.checkedAt) > 2 * 60 * 60 * 1000
+  const stale = report && now !== null && (now - Date.parse(report.checkedAt) > 90 * 60 * 1000 || Date.parse(report.checkedAt) - now > 120000)
   const verified = ["LIVE_CONFIRMED","PUBLIC_PROGRESS_OBSERVED"].includes(report?.miningCoverage.state??"") && !stale
   const peer = report?.miningCoverage.observatory?.flatPeerTraffic
   const peerHistory = report?.peerTrafficHistory ?? []
+  const progressHistory = report?.publicMiningProgressHistory ?? []
+  const recentProgress = progressHistory.filter(p=>now!==null&&Date.parse(p.checkedAt)>=now-24*60*60*1000&&Date.parse(p.checkedAt)<=now)
   const capture=report?.blockengineCapture
   const probeFresh=!!capture?.latest&&now!==null&&now-Date.parse(capture.latest.observedAt)>=-120000&&now-Date.parse(capture.latest.observedAt)<2*60*60*1000
   const hasPoolFrame=probeFresh&&(capture?.latest?.sample.frames??0)>0
@@ -51,6 +55,18 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         <p className="mt-2 text-xs text-slate-400">Upstream counter with unverified meaning; not a measure of active miners or hashrate.</p>
         {peerHistory.length > 0 && <details className="mt-3"><summary className="cursor-pointer text-sm text-cyan-300">{peerHistory.length} recent peer observations</summary>
           <div className="mt-2 space-y-1">{[...peerHistory].reverse().slice(0,12).map(p => <div key={p.at} className="flex justify-between gap-3 text-xs"><span>{new Date(p.at).toLocaleString()}</span><span>{peerRange(p)}</span></div>)}</div>
+        </details>}
+      </div>
+      <div className="mt-4 min-w-0 rounded-xl border border-white/10 p-3">
+        <h3 className="text-sm font-semibold text-white">Public mining sample history</h3>
+        <p className="mt-2 text-sm text-slate-300">{progressHistory.length ? `${recentProgress.filter(p=>p.state==="OBSERVED").length} observed · ${recentProgress.filter(p=>p.state==="TRUNCATED").length} truncated · ${recentProgress.filter(p=>p.state==="UNAVAILABLE").length} unavailable samples in the last 24h` : "Awaiting first archived sweep"}</p>
+        <p className="mt-1 text-xs text-slate-400">Up to 168 hourly sweep observations over seven days; gaps are not backfilled. Counts represent frames in a bounded sample, not unique miners, cumulative rewards, or payouts.</p>
+        {progressHistory.length > 0 && <details className="mt-3">
+          <summary className="cursor-pointer text-sm text-cyan-300">View recent sample history ({progressHistory.length})</summary>
+          <div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs">
+            <thead className="text-slate-400"><tr>{["Sweep time","Coverage","Valid frames","Running + reward","Joining + reward","Claiming"].map(h=><th key={h} className="whitespace-nowrap px-2 py-2">{h}</th>)}</tr></thead>
+            <tbody>{progressHistory.slice().reverse().map(p=><tr key={p.checkedAt} className="border-t border-white/10"><td className="whitespace-nowrap px-2 py-2">{new Date(p.checkedAt).toLocaleString()}</td><td className="px-2">{p.state}</td>{[p.validFrames,p.runningWithReward,p.joiningWithReward,p.claiming].map((v,i)=><td key={i} className="px-2">{v??"—"}</td>)}</tr>)}</tbody>
+          </table></div>
         </details>}
       </div>
       {capture && <div className="mt-4 min-w-0 rounded-xl border border-white/10 p-3">

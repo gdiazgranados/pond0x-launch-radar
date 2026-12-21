@@ -550,28 +550,13 @@ export default function Home() {
       label: "HIST",
     }))
 
-    const alertItems = alerts
-      .slice(0, 5)
-      .map((alert) => {
-        const alertTimestamp = alert.sentAt || alert.generatedAt || null
-
-        return {
-          id: `alert-${alert.id || alertTimestamp}`,
-          time: alertTimestamp ? formatDate(alertTimestamp) : "no-ts",
-          level: alert.level || "LOW",
-          signalType: getSignalType(alert),
-          probability: probabilityFromLevel(alert.level),
-          label: "ALERT",
-        }
-      })
-      .filter((item) => item.time !== "no-ts")
-
-    const merged = [...latestItem, ...alertItems, ...historyItems]
+    // Legacy sends (including tests) belong only in the historical archive.
+    const merged = [...latestItem, ...historyItems]
 
     const unique = Array.from(new Map(merged.map((item) => [item.id, item])).values())
 
     return unique.slice(0, 10)
-  }, [current, tapeHistory, alerts])
+  }, [current, tapeHistory])
 
   const breakdown = current?.breakdown
 
@@ -1021,6 +1006,7 @@ export default function Home() {
               />
               <Gauge label="Movement %" value={uiMovement} tone="emerald" />
             </div>
+            <p className="mt-2 text-xs text-slate-400">Radar Score is normalized activity intensity ({Number(current?.rawScore ?? current?.score ?? 0).toFixed(2)} raw points), not a probability of launch or claim activation.</p>
           </div>
 
           <InfrastructureDriftPanel report={infrastructureDrift} now={now} />

@@ -102,3 +102,30 @@ test("failed script observation is incomplete; mixed version assets are not comp
   mixed.candidates.push(inspectAsset(path1,js("xMiner v3.1")));
   assert.equal(check("xMiner v3.2",mixed).state,"INCOMPLETE");
 });
+
+
+test("dedicated revision event requires a fresh comparable pair, not first baseline, stable capture or missing worker profile",()=>{
+  const {evaluateEvidence}=require("../lib/evidence-events");
+  const at=Date.UTC(2026,11,21,12,0);
+  const init='params:{t:0,v:32,i:1,m:16,p:1,l:32},difficulty:13';
+  const before=check("xMiner v3.1",sample("xMiner v3.1",path1,init));
+  const after=check("xMiner v3.2",sample("xMiner v3.2",path2,init.replace("difficulty:13","difficulty:14")),before,1);
+  const run=(m,previous={},extra={})=>evaluateEvidence({now:Date.parse(m.checkedAt),previous,infrastructure:{schemaVersion:1,checkedAt:m.checkedAt,baselineAt:before.checkedAt,routes:[route(m.observedVersion)],minerVersionMonitor:m,changes:[{route:"/mining",previousVersion:"xMiner v3.1",currentVersion:"xMiner v3.2"}]},...extra});
+  const event=r=>r.events.find(e=>e.kind==="MINER_REVISION_CHANGED");
+  assert.equal(event(run(before)),undefined);
+  const changed=run(after);
+  const e=event(changed);assert.ok(e);assert.equal(e.decision.eligible,true);
+  assert.equal(changed.events.some(e=>e.kind==="INFRASTRUCTURE_CHANGE"),false);
+  assert.ok(e.evidence.changes.some(c=>c.kind==="static_worker_parameter"&&c.target==="difficulty"&&c.before===13&&c.after===14));
+  assert.match(e.message,/difficulty: 13 → 14/);
+  assert.doesNotMatch(JSON.stringify(e),/DO_NOT_RETAIN_TOKEN/);
+  assert.equal(event(run(after,changed.state)),undefined);
+  assert.equal(event(run(after,{}, {chainOnly:true})),undefined);
+  assert.equal(event(run(after,{}, {now:at+4*3600000})),undefined);
+  const stable=check("xMiner v3.2",sample("xMiner v3.2",path2,init.replace("difficulty:13","difficulty:14")),after,2);
+  assert.equal(event(run(stable)),undefined);
+  const unknown=check("xMiner v3.2",sample("xMiner v3.2",path2,"// worker not captured"),after,2);
+  assert.ok(event(run(unknown)));
+  assert.equal(event(run(unknown)).evidence.changes.some(c=>c.kind==="static_worker_parameter"),false);
+  assert.equal(event(run({...after,skipped:1})),undefined);
+});

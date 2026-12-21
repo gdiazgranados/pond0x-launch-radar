@@ -97,3 +97,6 @@ release time. No attempt to reconstruct unavailable historical 3.1 source;
 3.2 becomes the first automated baseline only after a successful capture.
 No new cron, database, billing plan, credentials, score changes or Telegram
 dispatch. Existing publication, cache, read freshness and alert logic are unchanged.
+
+### Public mining progress history
+`publicMiningProgressHistory` retains up to 168 bounded sweep samples, for at most seven days, in the existing infrastructure report. Complete and truncated samples retain only aggregate valid-frame/status counts; unavailable samples use null, not zero. Identical cached observations are deduplicated. No wallet/session IDs, raw frames, additional DB writes, extra polls, or inferred payouts are retained. Samples are not continuous coverage; manual and delayed sweeps may leave gaps.

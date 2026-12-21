@@ -9,3 +9,6 @@ The legacy heuristic notifiers are still disabled. A manual one-time test (workf
 - Test acceptance is Telegram API acknowledgement, not proof an individual read it. A quiet first general sweep is expected. Public archive/page checks or stale evidence may defer/suppress delivery; coverage is not exhaustive. Validate the first actual new event's end-to-end delivery and evidence page before relying on it.
 
 The full sweep uses checksum-based publication and verifies the committed evidence ledger and state byte-for-byte, not only the heartbeat. Equal-sized same-second files can otherwise be skipped by rsync's quick check.
+
+### xMiner revision notifications (INFO)
+A new comparable complete logged-out capture with a different SHA-256 revision emits `MINER_REVISION_CHANGED` once through the existing evidence delivery gate. First baselines, stable or incomplete captures and stale replays never qualify. A matching generic mining version transition is not duplicated. Known static worker-parameter changes are included only when both profiles are unambiguous; public bundle fingerprints and marker changes do not establish backend execution, network migration, claims or reward settlement. No additional destination, polling or score changes.

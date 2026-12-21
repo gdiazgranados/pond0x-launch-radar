@@ -22,7 +22,8 @@ test("fresh eligible evidence only, no heuristic critical",async()=>{
  const unknown=event("LAUNCH_IMMINENT","d".repeat(24));
  const actual=await reserve({...opts,ledger:ledger(event(),stale,ineligible,unknown)});
  assert.equal(actual.records.length,1);assert.equal(actual.records[0].level,"INFO");assert.equal(actual.records[0].status,"RESERVED");
- assert.equal(level(event("FUNDS_MOVEMENT")),"WARNING");assert.equal(level(event("MINER_SIGNAL_OBSERVED")),"WARNING");assert.equal(level(event("INFRASTRUCTURE_CHANGE")),"INFO");
+ assert.equal(level(event("FUNDS_MOVEMENT")),"WARNING");assert.equal(level(event("MINER_SIGNAL_OBSERVED")),"WARNING");assert.equal(level(event("INFRASTRUCTURE_CHANGE")),"INFO");assert.equal(level(event("MINER_REVISION_CHANGED")),"INFO");
+ assert.equal(level({...event("MINER_REVISION_CHANGED"),evidence:{changes:[]}}),null);
  assert.equal(level(unknown),null);
 });
 test("verify public detail before reserving and do not duplicate pending/uncertain",async()=>{
