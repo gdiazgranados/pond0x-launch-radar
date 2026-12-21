@@ -23,10 +23,11 @@ const unknown = () => ({ status: "UNKNOWN", count: null });
 
 // Finalized ETH logs only, in two exact topic directions. Never infer a claim from transfer.
 // Pass an existing cursor; undefined gives a baseline with no historical alert.
-async function scanEthereumReceiver(rpc, { afterBlock, throughBlock, now = Date.now() } = {}) {
+async function scanEthereumReceiver(rpc, { afterBlock, throughBlock, chunkBlocks = 300, maxBlocks = MAX_SCAN_BLOCKS, requireCanonicalLogMetadata = false, now = Date.now() } = {}) {
   const observedAt = new Date(now).toISOString();
   const base = { observedAt, chain: "ethereum", token: PNDC, receiver: RECEIVER, scope: "HISTORICAL_DLN_RECEIVER_NOT_MINER_ATTRIBUTION" };
   try {
+    if (!count(chunkBlocks) || chunkBlocks<1 || chunkBlocks>300 || !count(maxBlocks) || maxBlocks<1 || maxBlocks>MAX_SCAN_BLOCKS) throw Error("invalid scan limits");
     if (afterBlock !== undefined && !count(afterBlock)) throw Error("invalid cursor");
     if (throughBlock !== undefined && (!count(throughBlock) || afterBlock === undefined || throughBlock < afterBlock)) throw Error("invalid explicit end");
     const [chain, head] = await Promise.all([rpc("eth_chainId", []), rpc("eth_getBlockByNumber", ["finalized", false])]);
@@ -36,11 +37,11 @@ async function scanEthereumReceiver(rpc, { afterBlock, throughBlock, now = Date.
     if (finalized < afterBlock) throw Error("head behind cursor");
     if (throughBlock !== undefined && throughBlock > finalized) throw Error("explicit end not finalized");
     const target = throughBlock ?? finalized;
-    const end = Math.min(target, afterBlock + MAX_SCAN_BLOCKS);
+    const end = Math.min(target, afterBlock + maxBlocks);
     const events = new Map();
     let totalRows = 0;
-    for (let start = afterBlock + 1; start <= end; start += 300) {
-      const last = Math.min(end, start + 299);
+    for (let start = afterBlock + 1; start <= end; start += chunkBlocks) {
+      const last = Math.min(end, start + chunkBlocks - 1);
       const filter = { address: PNDC, fromBlock: qty(start), toBlock: qty(last) };
       const topics = [[TRANSFER, HOLDER], [TRANSFER, null, HOLDER]];
       const result = await Promise.all(topics.map(t => rpc("eth_getLogs", [{ ...filter, topics: t }])));
@@ -56,16 +57,21 @@ async function scanEthereumReceiver(rpc, { afterBlock, throughBlock, now = Date.
           const from = "0x" + t[1].slice(-40).toLowerCase(), to = "0x" + t[2].slice(-40).toLowerCase();
           const tx = row.transactionHash.toLowerCase(), id = tx + ":" + idx;
           const event = { id, tx, block: b, logIndex: idx, direction: from === to ? "self" : from === RECEIVER ? "out" : "in", from, to, rawAmount: BigInt(row.data).toString(), decimals: 18 };
+          if (requireCanonicalLogMetadata) {
+            if (!hash(row.blockHash)) throw Error("unexpected log");
+            event.blockHash=row.blockHash.toLowerCase();
+            event.transactionIndex=block(row.transactionIndex);
+          }
           if (events.has(id) && JSON.stringify(events.get(id)) !== JSON.stringify(event)) throw Error("conflicting log");
           events.set(id, event);
         }
       }
     }
     const values = [...events.values()].sort((a,b) => a.block-b.block || a.logIndex-b.logIndex);
-    return { ...base, status: end === target ? "COVERED" : "BACKLOG", cursor: end, finalized, target, count: values.length, events: values };
+    return { ...base, status: end === target ? "COVERED" : "BACKLOG", fromExclusive: afterBlock, cursor: end, finalized, target, count: values.length, events: values };
   } catch (error) {
     // Safe, fixed diagnostic vocabulary only; never expose upstream error messages or credentials.
-    const known = new Set(["invalid cursor","invalid explicit end","wrong chain","head behind cursor","explicit end not finalized","invalid quantity","unsafe quantity","log coverage limit","unexpected log","conflicting log"]);
+    const known = new Set(["invalid scan limits","invalid cursor","invalid explicit end","wrong chain","head behind cursor","explicit end not finalized","invalid quantity","unsafe quantity","log coverage limit","unexpected log","conflicting log"]);
     const reason = known.has(error?.message) ? error.message : "rpc or malformed response";
     // Never advance a cursor after an unavailable or incomplete request.
     return { ...base, status: "UNAVAILABLE_OR_INCOMPLETE", reason, cursor: count(afterBlock) ? afterBlock : null, count: null, events: [] };
@@ -88,7 +94,7 @@ function projectSettlement({ drift, chain, crossChain, ethereum, now = Date.now(
     const c = crossChain?.coverage?.[r];
     return [r, crossChain?.version === 1 && fresh(c?.checkedAt, now) && c?.status === "COVERED" && count(c.events) ? observed(c.events) : unknown()];
   }));
-  const receiver = fresh(ethereum?.observedAt, now) && ethereum?.chain === "ethereum" && ethereum.token === PNDC && ethereum.receiver === RECEIVER && ethereum.status === "COVERED" && count(ethereum.finalized) && ethereum.target === ethereum.finalized && ethereum.cursor === ethereum.finalized && count(ethereum.count) && Array.isArray(ethereum.events) && ethereum.events.length === ethereum.count ? observed(ethereum.count) : unknown();
+  const receiver = fresh(ethereum?.observedAt, now) && ethereum?.chain === "ethereum" && ethereum.token === PNDC && ethereum.receiver === RECEIVER && ethereum.status === "COVERED" && count(ethereum.finalized) && ethereum.target === ethereum.finalized && ethereum.cursor === ethereum.finalized && count(ethereum.fromExclusive) && ethereum.fromExclusive < ethereum.cursor && count(ethereum.count) && Array.isArray(ethereum.events) && ethereum.events.length === ethereum.count ? observed(ethereum.count) : unknown();
   const sources = {
     publicProgress: progressValid ? { runningFrames: p.runningWithReward, claimingFrames: p.claiming, validFrames: p.validFrames, status: "SAMPLED" } : { runningFrames: null, claimingFrames: null, validFrames: null, status: "UNKNOWN" },
     blockengineNonEmptyFrames: queueValid ? observed(s.nonEmptyFrames) : unknown(),
