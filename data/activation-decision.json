@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T20:35:58.308Z",
-  "snapshotId": "2026-12-21_203502",
-  "state": "STRUCTURAL_CHANGE",
-  "severity": "MEDIUM",
-  "decisionStrength": 50,
+  "checkedAt": "2026-12-21T21:36:14.168Z",
+  "snapshotId": "2026-12-21_213513",
+  "state": "WATCH",
+  "severity": "LOW",
+  "decisionStrength": 24,
   "scores": {
-    "semanticChange": 74,
-    "correlation": 43,
-    "evidenceConfidence": 58,
-    "activationTimeline": 14
+    "semanticChange": 14,
+    "correlation": 41,
+    "evidenceConfidence": 0,
+    "activationTimeline": 0
   },
   "gates": {
     "activationTransition": false,
     "runtimeEvidence": false,
     "distributionEvidence": false,
-    "domainCount": 1,
+    "domainCount": 0,
     "highConfidenceEvidence": 0
   },
   "thresholds": {
@@ -31,21 +31,9 @@
     "strongSemantic": 60
   },
   "reasons": [
-    "Material semantic or structural change exists, but runtime and cross-domain confirmation are not yet strong enough.",
-    "Evidence quality remains limited; weak sources are intentionally prevented from driving a stronger decision state.",
-    "Semantic change is strong, but no fresh runtime/state activation transition is confirmed."
+    "Fresh evidence exists, but it does not yet satisfy runtime-activation or multi-domain convergence gates."
   ],
-  "strongestEvidence": [
-    {
-      "type": "SEMANTIC_MATERIAL_CHANGE",
-      "domain": "semantic",
-      "subject": "first-party-bundles",
-      "seenAt": "2026-12-21T20:35:58.044Z",
-      "confidence": 58,
-      "sourceClass": "STATIC_BUNDLE_EVIDENCE",
-      "detail": "/api/geoff/tx, /api/geoff/tx/send"
-    }
-  ],
-  "interpretation": "Meaningful code/surface change is present without enough runtime confirmation to call it activation.",
+  "strongestEvidence": [],
+  "interpretation": "There is fresh evidence worth watching, but promotion gates are not satisfied.",
   "caution": "Activation Decision is an explainable evidence state, not a probability of launch, causality, claim readiness, or reward eligibility."
 }
