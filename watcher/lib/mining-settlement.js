@@ -63,9 +63,12 @@ async function scanEthereumReceiver(rpc, { afterBlock, throughBlock, now = Date.
     }
     const values = [...events.values()].sort((a,b) => a.block-b.block || a.logIndex-b.logIndex);
     return { ...base, status: end === target ? "COVERED" : "BACKLOG", cursor: end, finalized, target, count: values.length, events: values };
-  } catch {
+  } catch (error) {
+    // Safe, fixed diagnostic vocabulary only; never expose upstream error messages or credentials.
+    const known = new Set(["invalid cursor","invalid explicit end","wrong chain","head behind cursor","explicit end not finalized","invalid quantity","unsafe quantity","log coverage limit","unexpected log","conflicting log"]);
+    const reason = known.has(error?.message) ? error.message : "rpc or malformed response";
     // Never advance a cursor after an unavailable or incomplete request.
-    return { ...base, status: "UNAVAILABLE_OR_INCOMPLETE", cursor: count(afterBlock) ? afterBlock : null, count: null, events: [] };
+    return { ...base, status: "UNAVAILABLE_OR_INCOMPLETE", reason, cursor: count(afterBlock) ? afterBlock : null, count: null, events: [] };
   }
 }
 
