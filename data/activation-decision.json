@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T12:37:22.248Z",
-  "snapshotId": "2026-12-21_123620",
-  "state": "STRUCTURAL_CHANGE",
-  "severity": "MEDIUM",
-  "decisionStrength": 52,
+  "checkedAt": "2026-12-21T13:35:24.183Z",
+  "snapshotId": "2026-12-21_133426",
+  "state": "WATCH",
+  "severity": "LOW",
+  "decisionStrength": 41,
   "scores": {
-    "semanticChange": 100,
-    "correlation": 39,
+    "semanticChange": 0,
+    "correlation": 29,
     "evidenceConfidence": 71,
     "activationTimeline": 20
   },
@@ -31,8 +31,7 @@
     "strongSemantic": 60
   },
   "reasons": [
-    "Material semantic or structural change exists, but runtime and cross-domain confirmation are not yet strong enough.",
-    "Semantic change is strong, but no fresh runtime/state activation transition is confirmed."
+    "Fresh evidence exists, but it does not yet satisfy runtime-activation or multi-domain convergence gates."
   ],
   "strongestEvidence": [
     {
@@ -63,6 +62,6 @@
       "detail": "/api/geoff/plan, /api/geoff/upload, /api/media, /api/proxy-audio"
     }
   ],
-  "interpretation": "Meaningful code/surface change is present without enough runtime confirmation to call it activation.",
+  "interpretation": "There is fresh evidence worth watching, but promotion gates are not satisfied.",
   "caution": "Activation Decision is an explainable evidence state, not a probability of launch, causality, claim readiness, or reward eligibility."
 }
