@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T10:36:18.322Z",
+  "generatedAt": "2026-12-21T11:36:09.963Z",
   "regime": "ELEVATED",
   "confidence": 80,
   "candidateRegime": "ELEVATED",
@@ -11,45 +11,57 @@
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-21_103522",
-    "generatedAt": "2026-12-21T10:36:17.942Z",
+    "snapshotId": "2026-12-21_113509",
+    "generatedAt": "2026-12-21T11:36:09.648Z",
     "decisionState": "WATCH",
-    "activityScore": 89.75
+    "activityScore": 195
   },
   "baseline": {
     "recentWindowSweeps": 6,
     "previousWindowSweeps": 6,
-    "recentSixSweepAverageActivity": 119.46,
-    "previousSixSweepAverageActivity": 97.25
+    "recentSixSweepAverageActivity": 112.79,
+    "previousSixSweepAverageActivity": 103.08
   },
   "trendContext": {
     "status": "EXTREME",
-    "anomalyScore": 94,
-    "driverCount": 3,
+    "anomalyScore": 97.5,
+    "driverCount": 5,
     "drivers": [
       {
+        "metric": "radar",
+        "value": 119,
+        "percentile": 99.2,
+        "trend": "RISING"
+      },
+      {
+        "metric": "semantic",
+        "value": 9,
+        "percentile": 99,
+        "trend": "RISING"
+      },
+      {
         "metric": "correlation",
-        "value": 32,
-        "percentile": 95.4,
+        "value": 36,
+        "percentile": 99,
         "trend": "FLAT"
       },
       {
         "metric": "decisionStrength",
-        "value": 18,
-        "percentile": 95.3,
+        "value": 21,
+        "percentile": 98.9,
         "trend": "FLAT"
       },
       {
-        "metric": "radar",
-        "value": 39.75,
-        "percentile": 91.2,
-        "trend": "RISING"
+        "metric": "freshDiscoveries",
+        "value": 2,
+        "percentile": 91.5,
+        "trend": "FALLING"
       }
     ]
   },
   "reasons": [
-    "Historical anomaly score is 94.",
-    "3 high-percentile historical drivers are active."
+    "Historical anomaly score is 97.5.",
+    "5 high-percentile historical drivers are active."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
