@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   validate:
+    if: github.event_name != 'workflow_dispatch' || github.ref != 'refs/heads/research/mining-settlement-intelligence'
     name: Tests and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -43,3 +44,27 @@ jobs:
 
       - name: Validate repository
         run: npm run check
+
+  mining-settlement-archive-control:
+    name: Read-only Alchemy historical control (research only)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/mining-settlement-intelligence' && github.actor == 'gdiazgranados'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: mining-settlement-research
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout research snapshot
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Use Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Offline regression
+        run: node --test watcher/tests/mining-settlement.test.js watcher/tests/mining-settlement-archive-smoke.test.js
+      - name: One-block read-only archive control (maximum six requests)
+        env:
+          ALCHEMY_ETH_MAINNET_API_KEY: ${{ secrets.ALCHEMY_ETH_MAINNET_API_KEY }}
+        run: node watcher/scripts/mining-settlement-archive-smoke.js
