@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   validate:
+    if: github.event_name != 'workflow_dispatch' || github.ref != 'refs/heads/research/mining-settlement-intelligence'
     name: Tests and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -43,3 +44,18 @@ jobs:
 
       - name: Validate repository
         run: npm run check
+
+  mining-settlement-live-smoke:
+    name: Read-only Ethereum settlement smoke (research branch only)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/mining-settlement-intelligence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Local regression
+        run: node --test watcher/tests/mining-settlement.test.js
+      - name: Bounded public RPC smoke
+        run: node watcher/scripts/mining-settlement-live-smoke.js

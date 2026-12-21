@@ -23,17 +23,20 @@ const unknown = () => ({ status: "UNKNOWN", count: null });
 
 // Finalized ETH logs only, in two exact topic directions. Never infer a claim from transfer.
 // Pass an existing cursor; undefined gives a baseline with no historical alert.
-async function scanEthereumReceiver(rpc, { afterBlock, now = Date.now() } = {}) {
+async function scanEthereumReceiver(rpc, { afterBlock, throughBlock, now = Date.now() } = {}) {
   const observedAt = new Date(now).toISOString();
   const base = { observedAt, chain: "ethereum", token: PNDC, receiver: RECEIVER, scope: "HISTORICAL_DLN_RECEIVER_NOT_MINER_ATTRIBUTION" };
   try {
     if (afterBlock !== undefined && !count(afterBlock)) throw Error("invalid cursor");
+    if (throughBlock !== undefined && (!count(throughBlock) || afterBlock === undefined || throughBlock < afterBlock)) throw Error("invalid explicit end");
     const [chain, head] = await Promise.all([rpc("eth_chainId", []), rpc("eth_getBlockByNumber", ["finalized", false])]);
     if (block(chain) !== 1) throw Error("wrong chain");
     const finalized = block(head.number);
     if (afterBlock === undefined) return { ...base, status: "BASELINE", cursor: finalized, finalized, events: [], count: null };
     if (finalized < afterBlock) throw Error("head behind cursor");
-    const end = Math.min(finalized, afterBlock + MAX_SCAN_BLOCKS);
+    if (throughBlock !== undefined && throughBlock > finalized) throw Error("explicit end not finalized");
+    const target = throughBlock ?? finalized;
+    const end = Math.min(target, afterBlock + MAX_SCAN_BLOCKS);
     const events = new Map();
     let totalRows = 0;
     for (let start = afterBlock + 1; start <= end; start += 300) {
@@ -59,7 +62,7 @@ async function scanEthereumReceiver(rpc, { afterBlock, now = Date.now() } = {}) 
       }
     }
     const values = [...events.values()].sort((a,b) => a.block-b.block || a.logIndex-b.logIndex);
-    return { ...base, status: end === finalized ? "COVERED" : "BACKLOG", cursor: end, finalized, count: values.length, events: values };
+    return { ...base, status: end === target ? "COVERED" : "BACKLOG", cursor: end, finalized, target, count: values.length, events: values };
   } catch {
     // Never advance a cursor after an unavailable or incomplete request.
     return { ...base, status: "UNAVAILABLE_OR_INCOMPLETE", cursor: count(afterBlock) ? afterBlock : null, count: null, events: [] };
@@ -82,7 +85,7 @@ function projectSettlement({ drift, chain, crossChain, ethereum, now = Date.now(
     const c = crossChain?.coverage?.[r];
     return [r, crossChain?.version === 1 && fresh(c?.checkedAt, now) && c?.status === "COVERED" && count(c.events) ? observed(c.events) : unknown()];
   }));
-  const receiver = fresh(ethereum?.observedAt, now) && ethereum?.chain === "ethereum" && ethereum.token === PNDC && ethereum.receiver === RECEIVER && ethereum.status === "COVERED" && count(ethereum.count) && Array.isArray(ethereum.events) && ethereum.events.length === ethereum.count ? observed(ethereum.count) : unknown();
+  const receiver = fresh(ethereum?.observedAt, now) && ethereum?.chain === "ethereum" && ethereum.token === PNDC && ethereum.receiver === RECEIVER && ethereum.status === "COVERED" && count(ethereum.finalized) && ethereum.target === ethereum.finalized && ethereum.cursor === ethereum.finalized && count(ethereum.count) && Array.isArray(ethereum.events) && ethereum.events.length === ethereum.count ? observed(ethereum.count) : unknown();
   const sources = {
     publicProgress: progressValid ? { runningFrames: p.runningWithReward, claimingFrames: p.claiming, validFrames: p.validFrames, status: "SAMPLED" } : { runningFrames: null, claimingFrames: null, validFrames: null, status: "UNKNOWN" },
     blockengineNonEmptyFrames: queueValid ? observed(s.nonEmptyFrames) : unknown(),
