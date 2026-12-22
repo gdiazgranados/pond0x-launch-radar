@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T13:36:05.278Z",
+  "generatedAt": "2026-12-22T14:37:00.596Z",
   "regime": "ELEVATED",
   "confidence": 80,
   "candidateRegime": "ELEVATED",
@@ -11,45 +11,51 @@
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-22_133506",
-    "generatedAt": "2026-12-22T13:36:04.969Z",
+    "snapshotId": "2026-12-22_143604",
+    "generatedAt": "2026-12-22T14:37:00.145Z",
     "decisionState": "WATCH",
-    "activityScore": 89.75
+    "activityScore": 230
   },
   "baseline": {
     "recentWindowSweeps": 6,
     "previousWindowSweeps": 6,
-    "recentSixSweepAverageActivity": 111.79,
-    "previousSixSweepAverageActivity": 200.79
+    "recentSixSweepAverageActivity": 89.58,
+    "previousSixSweepAverageActivity": 224.67
   },
   "trendContext": {
     "status": "EXTREME",
-    "anomalyScore": 91.4,
-    "driverCount": 3,
+    "anomalyScore": 98.5,
+    "driverCount": 4,
     "drivers": [
       {
+        "metric": "radar",
+        "value": 150,
+        "percentile": 99.7,
+        "trend": "FALLING"
+      },
+      {
+        "metric": "semantic",
+        "value": 15,
+        "percentile": 99.2,
+        "trend": "FALLING"
+      },
+      {
         "metric": "correlation",
-        "value": 32,
-        "percentile": 93.2,
+        "value": 41,
+        "percentile": 97.6,
         "trend": "FLAT"
       },
       {
         "metric": "decisionStrength",
-        "value": 18,
-        "percentile": 92.9,
-        "trend": "FALLING"
-      },
-      {
-        "metric": "radar",
-        "value": 39.75,
-        "percentile": 88.1,
+        "value": 24,
+        "percentile": 97.4,
         "trend": "FALLING"
       }
     ]
   },
   "reasons": [
-    "Historical anomaly score is 91.4.",
-    "3 high-percentile historical drivers are active."
+    "Historical anomaly score is 98.5.",
+    "4 high-percentile historical drivers are active."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
