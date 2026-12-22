@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-22_093423__2026-12-22T09:35:19.477Z",
-  "snapshotId": "2026-12-22_093423",
+  "id": "2026-12-22_103441__2026-12-22T10:35:36.777Z",
+  "snapshotId": "2026-12-22_103441",
   "totalFiles": 86,
   "added": 0,
   "changed": 0,
@@ -46,8 +46,8 @@
   "summary": "No changes detected across 86 analyzed files.",
   "note": "No strong signals at this time.",
   "changedFiles": [],
-  "generatedAt": "2026-12-22T09:35:19.477Z",
-  "trend": -61,
+  "generatedAt": "2026-12-22T10:35:36.777Z",
+  "trend": -43.15,
   "trendDirection": "DOWN",
   "breakdown": {
     "frontend": {
@@ -84,7 +84,7 @@
     },
     "patternBoost": 0,
     "weightedBoost": 10,
-    "discoveryApiCount": 3,
+    "discoveryApiCount": 5,
     "discoveryKeywordCount": 0,
     "backendSignalCount": 0
   },
@@ -206,20 +206,20 @@
     "hasVisibleCTAChange": false
   },
   "evidenceCorrelation": {
-    "apiResponseDrift": false,
+    "apiResponseDrift": true,
     "newApiRoute": true,
     "newLiveApiRoute": false,
     "backendSignal": false,
     "criticalKeyword": false,
     "semanticMaterial": true,
-    "activationRelevantSemantic": false,
+    "activationRelevantSemantic": true,
     "surfaceMovement": false,
     "onchainMovement": false,
     "fundingActive": false,
     "rewardActivity": false,
     "externalClaimTransfer": false,
     "newRecipient": false,
-    "evidenceCount": 2,
+    "evidenceCount": 4,
     "domainCount": 2,
     "domains": {
       "api": true,
@@ -230,59 +230,52 @@
       "distributor": false,
       "recipients": false
     },
-    "score": 24,
+    "score": 27,
     "level": "LOW",
     "componentScores": {
       "api": 12,
       "backend": 0,
-      "semantic": 12,
+      "semantic": 15,
       "webSurface": 0,
       "onchain": 0,
       "distributor": 0,
       "recipients": 0
     },
     "convergenceBonus": 0,
-    "semanticScore": 36,
+    "semanticScore": 60,
     "semanticScoreSource": "DISCOVERY_PROXY",
-    "semanticClassification": "SEMANTICALLY_MEANINGFUL_PROXY",
+    "semanticClassification": "ACTIVATION_RELEVANT_PROXY",
     "newExternalTransfers": 0,
     "newExternalRecipients": 0,
     "classification": "MULTI_SURFACE"
   },
   "temporalCorrelation": {
     "windowMinutes": 60,
-    "domainCount": 3,
+    "domainCount": 2,
     "sequence": [
       "api",
-      "semantic",
-      "webSurface"
+      "semantic"
     ],
     "events": [
       {
         "domain": "api",
-        "seenAt": "2026-12-22T08:35:37.359Z",
-        "source": "history",
+        "seenAt": "2026-12-22T10:35:36.777Z",
+        "source": "current",
         "detail": null
       },
       {
         "domain": "semantic",
-        "seenAt": "2026-12-22T08:35:37.359Z",
-        "source": "history",
-        "detail": null
-      },
-      {
-        "domain": "webSurface",
-        "seenAt": "2026-12-22T08:35:37.359Z",
-        "source": "history",
-        "detail": null
+        "seenAt": "2026-12-22T10:35:36.777Z",
+        "source": "current",
+        "detail": "ACTIVATION_RELEVANT_PROXY"
       }
     ],
-    "firstSeenAt": "2026-12-22T08:35:37.359Z",
-    "lastSeenAt": "2026-12-22T08:35:37.359Z",
+    "firstSeenAt": "2026-12-22T10:35:36.777Z",
+    "lastSeenAt": "2026-12-22T10:35:36.777Z",
     "spanMinutes": 0,
-    "observedSequencePattern": "MULTI_DOMAIN_CONVERGENCE",
-    "classification": "TIGHT_CLUSTER",
-    "interpretation": "Multiple independent monitoring domains converged inside the rolling correlation window."
+    "observedSequencePattern": null,
+    "classification": "LOOSE",
+    "interpretation": "No strong cross-domain temporal sequence is established yet."
   },
   "surfaceDiscovery": {
     "hostRoles": [
@@ -389,12 +382,12 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 6,
+        "requestCount": 7,
         "sourceClasses": [
           "THIRD_PARTY"
         ],
         "resourceTypes": {
-          "image": 6
+          "image": 7
         },
         "present": true,
         "driftState": "STABLE"
@@ -510,12 +503,12 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 6,
+        "requestCount": 7,
         "sourceClasses": [
           "THIRD_PARTY"
         ],
         "resourceTypes": {
-          "image": 6
+          "image": 7
         },
         "present": true,
         "driftState": "STABLE"
@@ -551,9 +544,9 @@
       }
     ],
     "inventory": {
-      "requestCount": 134,
+      "requestCount": 135,
       "firstPartyRequestCount": 102,
-      "thirdPartyRequestCount": 32,
+      "thirdPartyRequestCount": 33,
       "unknownRequestCount": 0,
       "hosts": [
         "api.web3modal.org",
@@ -586,7 +579,7 @@
       "resourceTypes": {
         "document": 1,
         "font": 4,
-        "image": 9,
+        "image": 10,
         "stylesheet": 10,
         "script": 73,
         "fetch": 37
@@ -594,17 +587,49 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-22_092957",
+      "baselineSnapshotId": "2026-12-22_093423",
       "status": "DRIFT",
-      "newSurfaceCount": 1,
-      "missingSurfaceCount": 0,
+      "newSurfaceCount": 5,
+      "missingSurfaceCount": 4,
       "newHostCount": 0,
       "missingHostCount": 0,
       "newHosts": [],
       "missingHosts": [],
       "newSurfaces": [
         {
-          "url": "https://pbs.twimg.com/profile_images/1789597661005479936/JKECVThM_normal.jpg",
+          "url": "https://pbs.twimg.com/profile_images/1762245330446475264/QHWkh-Zu_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1753285300196171776/7lpjSIst_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1827792357862821888/Vipmw_d1_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1659712989094608896/QNRdw1Lx_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1806029865302302720/C3BGfPlO_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -612,7 +637,40 @@
           "resourceType": "image"
         }
       ],
-      "missingSurfaces": []
+      "missingSurfaces": [
+        {
+          "url": "https://pbs.twimg.com/profile_images/1789597661005479936/JKECVThM_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1768975249922469888/4yrZcezk_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1752644167920943104/2MSoX59-_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1763241895583481856/3R6il6ff_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        }
+      ]
     }
   },
   "observability": {
@@ -628,46 +686,73 @@
     "firstPartyApiCount": 6
   },
   "discovery": {
-    "checkedAt": "2026-12-22T09:34:42.772Z",
-    "sourceSnapshotId": "2026-12-22_093423",
-    "snapshotDir": "2026-12-22_093423",
+    "checkedAt": "2026-12-22T10:35:00.782Z",
+    "sourceSnapshotId": "2026-12-22_103441",
+    "snapshotDir": "2026-12-22_103441",
     "newUnknownChange": true,
-    "keyFunctionCandidate": "api:/account/5bli4ztunjsya6y75ntwmkzrk9pteqr7md6mtfxangg2",
+    "keyFunctionCandidate": "api:/account/3yx9xtxoa44uelcjgeyzzrwudd9kwaz2bwrquqxtvgwi",
     "newLabels": [
-      "10m",
-      "12m",
-      "1m",
-      "8m",
-      "@allliquidfrog",
-      "@riiddim",
-      "@wpondworld",
-      "al",
-      "ri",
-      "wp",
-      "×49",
-      "×62"
+      "2m",
+      "3y",
+      "3yx9…vgwi",
+      "7m",
+      "89u1…h1ln",
+      "8i",
+      "8i4o…hoyo",
+      "an",
+      "anca…ydvg",
+      "gd3c…nov7",
+      "×3",
+      "×52",
+      "×57",
+      "×6",
+      "×91"
     ],
     "newRoutes": [
-      "/account/5bli4ztunjsya6y75ntwmkzrk9pteqr7md6mtfxangg2",
-      "/account/9tkvcb1qqjv5xewiuftk6fyzxtdd3ikvy54f8a7eicyu",
-      "/account/ajeu5pvzhk9f9mfhb4eg5a1e1vfnfxjbymosbjg4p7nj"
+      "/account/3yx9xtxoa44uelcjgeyzzrwudd9kwaz2bwrquqxtvgwi",
+      "/account/89u1cj4nbeaepjgnaut5ee6hclpvi8itxubjdeeih1ln",
+      "/account/8i4op8eicowvhk8eku4n3p6law57tvqehrmcuzdnhoyo",
+      "/account/ancaktgac4hlghmn99vrsm3xavwwy9yrgkvqjtqiydvg",
+      "/account/gd3cwt2byawwextzbfxymgfjwuxnabvnffsddd89nov7"
     ],
     "newApiRoutes": [
-      "/account/5bli4ztunjsya6y75ntwmkzrk9pteqr7md6mtfxangg2",
-      "/account/9tkvcb1qqjv5xewiuftk6fyzxtdd3ikvy54f8a7eicyu",
-      "/account/ajeu5pvzhk9f9mfhb4eg5a1e1vfnfxjbymosbjg4p7nj"
+      "/account/3yx9xtxoa44uelcjgeyzzrwudd9kwaz2bwrquqxtvgwi",
+      "/account/89u1cj4nbeaepjgnaut5ee6hclpvi8itxubjdeeih1ln",
+      "/account/8i4op8eicowvhk8eku4n3p6law57tvqehrmcuzdnhoyo",
+      "/account/ancaktgac4hlghmn99vrsm3xavwwy9yrgkvqjtqiydvg",
+      "/account/gd3cwt2byawwextzbfxymgfjwuxnabvnffsddd89nov7"
     ],
     "newLiveApiRoutes": [],
     "newKeywords": [
-      "allliquidfrog",
-      "riiddim",
-      "wpondworld"
+      "3yx9",
+      "89u1",
+      "8i4o",
+      "anca",
+      "gd3c",
+      "h1ln",
+      "hoyo",
+      "nov7",
+      "vgwi",
+      "ydvg"
     ],
     "criticalKeywords": [],
     "apiResponseDrift": {
-      "detected": false,
-      "changedRouteCount": 0,
-      "changedRoutes": []
+      "detected": true,
+      "changedRouteCount": 1,
+      "changedRoutes": [
+        {
+          "route": "/api/activity",
+          "previousFingerprint": "bef643ff52db8def2cc5bad5406f425e64f73f08fe883036c0e4cd275dd4e153",
+          "currentFingerprint": "ed8765b5eb93ca30d8382144f3f670adb4383f5d3af4a7a7707d53cc6732cc6e",
+          "previousSize": 16428,
+          "currentSize": 17216,
+          "sizeDelta": 788,
+          "addedPaths": [
+            "items[].feature"
+          ],
+          "removedPaths": []
+        }
+      ]
     }
   },
   "whyItMatters": "Low activity but high-sensitivity changes suggest stealth deployment.",
@@ -683,5 +768,5 @@
   "priority": "MEDIUM",
   "eta": "unknown",
   "signature": "MEDIUM::35::AUTH::",
-  "alertSignature": "d68dc0323a7d05f0afc11b3569eaffcbcde2cb7d5ee278220db84c2ca4eca3c7"
+  "alertSignature": "ab2e7e9db55236a52aaca8dd5ebdcc9cf53b5458447ae701e0776368f52e46a9"
 }
