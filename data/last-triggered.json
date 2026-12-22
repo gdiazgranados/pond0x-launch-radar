@@ -1,86 +1,199 @@
 {
-  "id": "2026-12-21_233518__2026-12-21T23:36:14.282Z",
-  "snapshotId": "2026-12-21_233518",
+  "id": "2026-12-22_013426__2026-12-22T01:35:24.440Z",
+  "snapshotId": "2026-12-22_013426",
   "totalFiles": 86,
-  "added": 0,
+  "added": 9,
   "changed": 1,
-  "movementCount": 1,
-  "movementPct": 1.16,
-  "addedPct": 0,
+  "movementCount": 10,
+  "movementPct": 11.63,
+  "addedPct": 10.47,
   "changedPct": 1.16,
-  "rawScore": 49.75,
-  "rawActivationProbability": 5,
-  "movementPercent": 1.16,
-  "addedPercent": 0,
+  "rawScore": 150,
+  "rawActivationProbability": 50,
+  "movementPercent": 11.63,
+  "addedPercent": 10.47,
   "changedPercent": 1.16,
-  "scorePercent": 85.27,
-  "activationProbability": 5,
-  "score": 49.75,
-  "intensityClass": "HIGH",
-  "overdrive": false,
+  "scorePercent": 100,
+  "activationProbability": 50,
+  "score": 150,
+  "intensityClass": "EXTREME",
+  "overdrive": true,
   "portalArmed": false,
   "launchImminent": false,
   "signals": [
-    "account"
+    "account",
+    "active",
+    "airdrop",
+    "claim",
+    "connect",
+    "disabled",
+    "enabled",
+    "ethereum",
+    "nonce",
+    "reward",
+    "rewards",
+    "signin",
+    "signmessage",
+    "solana",
+    "verify",
+    "wallet"
   ],
   "backendSignals": [],
-  "patternScore": 35,
-  "patterns": [],
-  "level": "HIGH",
-  "significance": "WATCH",
+  "patternScore": 55,
+  "patterns": [
+    {
+      "tag": "PRE-ACTIVATION",
+      "boost": 15,
+      "confidence": "HIGH",
+      "reasons": [
+        "Wallet-related strings detected",
+        "Connect UI detected",
+        "UI still appears disabled"
+      ]
+    },
+    {
+      "tag": "REWARD_PREP",
+      "boost": 20,
+      "confidence": "HIGH",
+      "reasons": [
+        "Reward logic detected in code or strings",
+        "No confirming on-chain movement yet"
+      ]
+    },
+    {
+      "tag": "UI_ARMING",
+      "boost": 12,
+      "confidence": "HIGH",
+      "reasons": [
+        "Connect UI visible",
+        "CTA or interactive surface changed"
+      ]
+    },
+    {
+      "tag": "BEHAVIOR_SPIKE",
+      "boost": 10,
+      "confidence": "MEDIUM",
+      "reasons": [
+        "Behavioral signal convergence elevated (100/100)",
+        "10 fresh surface changes detected"
+      ]
+    },
+    {
+      "tag": "LAUNCH_IMMINENT",
+      "boost": 30,
+      "confidence": "CRITICAL",
+      "reasons": [
+        "Frontend strongly active",
+        "Reward preparation strong",
+        "Behavioral cadence accelerated",
+        "Multiple fresh surface changes detected"
+      ]
+    }
+  ],
+  "level": "CRITICAL",
+  "significance": "HIGH",
   "rarityScore": 0,
   "focusAreas": [
+    "REWARDS",
     "AUTH",
-    "ACCOUNT"
+    "WALLET",
+    "ACCOUNT",
+    "SYSTEM",
+    "CLAIM"
   ],
   "sensitiveHits": [
+    "reward",
+    "rewards",
+    "airdrop",
     "auth",
-    "account"
+    "verify",
+    "wallet",
+    "connect",
+    "ethereum",
+    "solana",
+    "account",
+    "enabled",
+    "disabled",
+    "claim"
   ],
   "changeTypes": [
+    "route",
+    "text",
+    "asset",
     "style"
   ],
   "insight": "New API surface or critical discovery candidate detected alongside activation signals",
   "confidence": 0.92,
   "tags": [
-    "AUTH"
+    "AUTH",
+    "REWARDS",
+    "CHAIN",
+    "SYSTEM",
+    "PRE-ACTIVATION",
+    "REWARD_PREP",
+    "UI_ARMING",
+    "BEHAVIOR_SPIKE",
+    "LAUNCH_IMMINENT"
   ],
-  "summary": "1 of 86 files show movement (1.16%). 0 new (0%) and 1 modified (1.16). Signals: account. New APIs detected: /account/2edhztsj9a2cdnlt3cwwnetl9pfhrkjrxq27yyl8zqrd, /account/3kc6sfkwp5jgnjpdxysbtbpbkykve8yqydypktxroicg, /account/5bli4ztunjsya6y75ntwmkzrk9pteqr7md6mtfxangg2, /account/ctpur1g9b1narwrpurgtg341yxvuznegrmeckqypnox1, /account/gd3cwt2byawwextzbfxymgfjwuxnabvnffsddd89nov7.",
-  "note": "No strong signals at this time.",
+  "summary": "10 of 86 files show movement (11.63%). 9 new (10.47%) and 1 modified (1.16). Signals: account, active, airdrop, claim, connect, disabled, enabled, ethereum, nonce, reward, rewards, signin, signmessage, solana, verify, wallet. New APIs detected: /account/2v89qrdadfo9j7ezsqfe88gud4a6behfxoj6nad5qvqh, /account/5edumqmlgggmjjgarvncrfzbnbmxbkjbpxc5auurgdjm, /account/8ojhxvczsrrm3tmbhbymrouktmgd97a921pr6b7nud4v, /account/9qpgrjpxa7e4qbemritfw4brdkd52xpu3faxnearz3wp, /account/9r4z3kdjqrcgdxcs7uivckgrwecebt5pgppx7cryedun.",
+  "note": "Very strong signals of real activation or an imminent launch.",
   "changedFiles": [
+    "_next_static_chunks_71e5d748-0a7574fe23a9cdbb.js",
+    "_next_static_chunks_75369-908920112cd08491.js",
+    "_next_static_chunks_76570-0f895ab862d1dfe4.js",
+    "_next_static_chunks_app_(pond)_layout-4873a3db09d1cd1a.js",
+    "_next_static_chunks_app_(pond)_page-fdc47660cd9e9fa2.js",
+    "_next_static_chunks_app_layout-e57f8b2b0590a26c.js",
+    "_next_static_chunks_webpack-4537ca36bbbdf790.js",
+    "_next_static_css_1bc8f215c4f22efe.css",
+    "_next_static_css_2fcc6607889e609b.css",
     "css2.css"
   ],
-  "generatedAt": "2026-12-21T23:36:14.282Z",
-  "trend": -38.3,
-  "trendDirection": "DOWN",
+  "generatedAt": "2026-12-22T01:35:24.440Z",
+  "trend": 27.9,
+  "trendDirection": "UP",
   "breakdown": {
     "frontend": {
-      "raw": 60,
-      "weighted": 21,
+      "raw": 100,
+      "weighted": 35,
       "hits": [
         "wallet_strings",
+        "connect_ui",
+        "disabled_state",
+        "enabled_state",
+        "cta_change",
         "auth_flow",
         "api_surface"
       ]
     },
     "infra": {
-      "raw": 60,
-      "weighted": 15,
+      "raw": 80,
+      "weighted": 20,
       "hits": [
         "new_chunks",
         "css_change",
+        "js_change",
         "account_api"
       ]
     },
     "rewards": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 100,
+      "weighted": 25,
+      "hits": [
+        "reward_logic",
+        "reward_activation",
+        "claim_signal",
+        "active_signal"
+      ]
     },
     "behavior": {
-      "raw": 25,
-      "weighted": 3.75,
+      "raw": 100,
+      "weighted": 15,
       "hits": [
+        "multi_file_burst",
+        "movement_spike",
+        "recent_change_cluster",
+        "wallet_auth_reward_convergence",
         "api_surface_candidate"
       ]
     },
@@ -88,29 +201,115 @@
       "raw": 0,
       "hits": []
     },
-    "patternBoost": 0,
-    "weightedBoost": 10,
-    "discoveryApiCount": 6,
-    "discoveryKeywordCount": 0,
+    "patternBoost": 87,
+    "weightedBoost": 50,
+    "discoveryApiCount": 12,
+    "discoveryKeywordCount": 1,
     "backendSignalCount": 0
   },
   "featureActivationEvidence": {
-    "classification": "DORMANT_FEATURE_SURFACE",
+    "classification": "BUNDLE_SURFACE_DRIFT",
     "comparable": true,
-    "buildChanged": false,
+    "buildChanged": true,
     "previousBuildId": "1797888123529",
-    "currentBuildId": "1797888123529",
+    "currentBuildId": "1797896909424",
     "buildIdSource": "FIRST_PARTY_JS_FINGERPRINT",
-    "bundleFingerprint": "48c9f7439f6ff7dfee85",
+    "bundleFingerprint": "e5b6c4a1d9aa12fece1e",
     "bundleCount": 72,
-    "bundleChanged": false,
+    "bundleChanged": true,
     "bundleDiff": {
       "comparable": true,
-      "status": "STABLE",
+      "status": "DRIFT",
       "previousBundleCount": 72,
       "currentBundleCount": 72,
-      "addedBundles": [],
-      "removedBundles": [],
+      "addedBundles": [
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/71e5d748-0a7574fe23a9cdbb.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/71e5d748-0a7574fe23a9cdbb.js",
+          "sha256": "25fff97f43432f10ef159277b8af9bea1b529e95d634f912fbc79326d0ea54d9",
+          "size": 76785
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/75369-908920112cd08491.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/75369-908920112cd08491.js",
+          "sha256": "4960801bc628f8f436579679af948722062adf99b412fb4676c40973e21cff08",
+          "size": 76557
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/76570-0f895ab862d1dfe4.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-0f895ab862d1dfe4.js",
+          "sha256": "88f8d9e81d9939920a5fe76fe8590b7159bb11b0b5301a9dabea2aeed85df701",
+          "size": 52249
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/(pond)/layout-4873a3db09d1cd1a.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/layout-4873a3db09d1cd1a.js",
+          "sha256": "dde67401dca88bd3e27bd3b622ca6b252a0aa0ea9a4b70b20efe4786f9e0d55d",
+          "size": 379
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/(pond)/page-fdc47660cd9e9fa2.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/page-fdc47660cd9e9fa2.js",
+          "sha256": "221df078dbcdb533ce1325b15bff78927f9fe737fad539e55d3942c49347caa9",
+          "size": 18870
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/layout-e57f8b2b0590a26c.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-e57f8b2b0590a26c.js",
+          "sha256": "c7d2f48ec4e89db6f4825b34dd94ef3b09f0aef439a45c6dafef9b8acb59fe47",
+          "size": 7399
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/webpack-4537ca36bbbdf790.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-4537ca36bbbdf790.js",
+          "sha256": "5ea8fc2c79c30b481b251c26e5f747aae8908779ea312c82477ca45a1ac5f2d8",
+          "size": 23867
+        }
+      ],
+      "removedBundles": [
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/71e5d748-4adfde75f094221d.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/71e5d748-4adfde75f094221d.js",
+          "sha256": "df375b144fb21b37d045dd328e9d4bc14531d52f1bc293149c28b419bbf59a06",
+          "size": 76775
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/75369-fb073a8ba1989f09.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/75369-fb073a8ba1989f09.js",
+          "sha256": "68ceb804c01231e7ba89566f5810a5075b91697a095ee2c63c99377ea0bf516a",
+          "size": 80182
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/76570-bc0d963f2e5e5260.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-bc0d963f2e5e5260.js",
+          "sha256": "1de71e9b1fe1f552cd66ffaef0c0bafc43ca72939558b9dfa0d54c6806c2beb2",
+          "size": 52249
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/(pond)/layout-327be2d5d5e40a96.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/layout-327be2d5d5e40a96.js",
+          "sha256": "d526229969944e5fd35007b89504c01663926c3e7d53c1080f02cc93f06be2f2",
+          "size": 378
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/(pond)/page-e4656a6f328c879a.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/page-e4656a6f328c879a.js",
+          "sha256": "9d44e7bd33f34a5bc1e1622196b0b3f9275e33cf1b39a15ba6adf56032cafa7b",
+          "size": 18868
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/layout-eac47b5cb3afb23b.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-eac47b5cb3afb23b.js",
+          "sha256": "4ff259e8bff6378dc8188630a28c719eeb60bc7eb5a637eace4b44aacacc2c24",
+          "size": 7398
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/webpack-18c882c55ce400e4.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-18c882c55ce400e4.js",
+          "sha256": "f6007af6071f969e5cf9be700a7e4405bc5049566f2f88f8801cd1cde2552545",
+          "size": 23437
+        }
+      ],
       "changedBundles": [],
       "addedRoutes": [],
       "removedRoutes": [],
@@ -123,24 +322,24 @@
     },
     "semanticChange": {
       "comparable": true,
-      "score": 0,
+      "score": 14,
       "level": "TRIVIAL",
-      "classification": "SEMANTICALLY_STABLE",
+      "classification": "STRUCTURAL_BUNDLE_CHANGE",
       "material": false,
       "highValueEvidence": [],
       "reasons": [
-        "No material semantic delta detected."
+        "0 changed, 7 added, 7 removed bundles."
       ],
       "components": {
-        "structural": 0,
+        "structural": 14,
         "semantic": 0,
         "activation": 0,
         "convergenceBonus": 0
       },
       "counts": {
         "changedBundles": 0,
-        "addedBundles": 0,
-        "removedBundles": 0,
+        "addedBundles": 7,
+        "removedBundles": 7,
         "addedRoutes": 0,
         "addedApiRoutes": 0,
         "addedKeywords": 0,
@@ -166,24 +365,38 @@
   "advancedSignals": {
     "frontend": [
       "wallet_strings",
+      "connect_ui",
+      "disabled_state",
+      "enabled_state",
+      "cta_change",
       "auth_flow",
       "api_surface"
     ],
     "infra": [
       "new_chunks",
       "css_change",
+      "js_change",
       "account_api"
     ],
-    "rewards": [],
+    "rewards": [
+      "reward_logic",
+      "reward_activation",
+      "claim_signal",
+      "active_signal"
+    ],
     "behavior": [
+      "multi_file_burst",
+      "movement_spike",
+      "recent_change_cluster",
+      "wallet_auth_reward_convergence",
       "api_surface_candidate"
     ],
-    "frontendScore": 60,
-    "infraScore": 60,
-    "rewardsScore": 0,
-    "behaviorScore": 25,
-    "movementPct": 1.16,
-    "recentChangesCount": 1,
+    "frontendScore": 100,
+    "infraScore": 80,
+    "rewardsScore": 100,
+    "behaviorScore": 100,
+    "movementPct": 11.63,
+    "recentChangesCount": 10,
     "onchainStatus": "QUIET",
     "onchainAvailable": true,
     "onchainFresh": true,
@@ -191,15 +404,15 @@
     "onchainScore": 0,
     "onchain": [],
     "hasWalletStrings": true,
-    "hasConnectUI": false,
-    "hasDisabledState": false,
-    "hasEnabledState": false,
-    "hasRewardLogic": false,
-    "hasRewardActivation": false,
+    "hasConnectUI": true,
+    "hasDisabledState": true,
+    "hasEnabledState": true,
+    "hasRewardLogic": true,
+    "hasRewardActivation": true,
     "hasAuthSignals": true,
-    "hasClaimSignal": false,
+    "hasClaimSignal": true,
     "hasEligibilitySignal": false,
-    "hasActiveSignal": false,
+    "hasActiveSignal": true,
     "hasApiSurface": true,
     "hasClaimApi": false,
     "hasRewardApi": false,
@@ -211,14 +424,14 @@
     "hasActiveTrue": false,
     "hasRewardsArray": false,
     "hasNewChunks": true,
-    "hasVisibleCTAChange": false
+    "hasVisibleCTAChange": true
   },
   "evidenceCorrelation": {
     "apiResponseDrift": false,
     "newApiRoute": true,
-    "newLiveApiRoute": false,
+    "newLiveApiRoute": true,
     "backendSignal": false,
-    "criticalKeyword": false,
+    "criticalKeyword": true,
     "semanticMaterial": true,
     "activationRelevantSemantic": true,
     "surfaceMovement": true,
@@ -227,7 +440,7 @@
     "rewardActivity": false,
     "externalClaimTransfer": false,
     "newRecipient": false,
-    "evidenceCount": 4,
+    "evidenceCount": 6,
     "domainCount": 3,
     "domains": {
       "api": true,
@@ -238,19 +451,19 @@
       "distributor": false,
       "recipients": false
     },
-    "score": 41,
+    "score": 43,
     "level": "MEDIUM",
     "componentScores": {
       "api": 12,
       "backend": 0,
-      "semantic": 18,
+      "semantic": 20,
       "webSurface": 8,
       "onchain": 0,
       "distributor": 0,
       "recipients": 0
     },
     "convergenceBonus": 3,
-    "semanticScore": 80,
+    "semanticScore": 100,
     "semanticScoreSource": "DISCOVERY_PROXY",
     "semanticClassification": "ACTIVATION_RELEVANT_PROXY",
     "newExternalTransfers": 0,
@@ -268,28 +481,28 @@
     "events": [
       {
         "domain": "api",
-        "seenAt": "2026-12-21T22:36:21.985Z",
-        "source": "history",
+        "seenAt": "2026-12-22T01:35:24.440Z",
+        "source": "current",
         "detail": null
       },
       {
         "domain": "semantic",
-        "seenAt": "2026-12-21T22:36:21.985Z",
-        "source": "history",
-        "detail": null
+        "seenAt": "2026-12-22T01:35:24.440Z",
+        "source": "current",
+        "detail": "ACTIVATION_RELEVANT_PROXY"
       },
       {
         "domain": "webSurface",
-        "seenAt": "2026-12-21T23:36:14.282Z",
+        "seenAt": "2026-12-22T01:35:24.440Z",
         "source": "current",
         "detail": null
       }
     ],
-    "firstSeenAt": "2026-12-21T22:36:21.985Z",
-    "lastSeenAt": "2026-12-21T23:36:14.282Z",
-    "spanMinutes": 60,
+    "firstSeenAt": "2026-12-22T01:35:24.440Z",
+    "lastSeenAt": "2026-12-22T01:35:24.440Z",
+    "spanMinutes": 0,
     "observedSequencePattern": "MULTI_DOMAIN_CONVERGENCE",
-    "classification": "CLUSTERED",
+    "classification": "TIGHT_CLUSTER",
     "interpretation": "Multiple independent monitoring domains converged inside the rolling correlation window."
   },
   "surfaceDiscovery": {
@@ -397,15 +610,15 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 4,
+        "requestCount": 7,
         "sourceClasses": [
           "THIRD_PARTY"
         ],
         "resourceTypes": {
-          "image": 4
+          "image": 7
         },
         "present": true,
-        "driftState": "STABLE"
+        "driftState": "NEW"
       },
       {
         "host": "plugin.jup.ag",
@@ -518,15 +731,15 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 4,
+        "requestCount": 7,
         "sourceClasses": [
           "THIRD_PARTY"
         ],
         "resourceTypes": {
-          "image": 4
+          "image": 7
         },
         "present": true,
-        "driftState": "STABLE"
+        "driftState": "NEW"
       },
       {
         "host": "plugin.jup.ag",
@@ -559,9 +772,9 @@
       }
     ],
     "inventory": {
-      "requestCount": 132,
+      "requestCount": 135,
       "firstPartyRequestCount": 102,
-      "thirdPartyRequestCount": 30,
+      "thirdPartyRequestCount": 33,
       "unknownRequestCount": 0,
       "hosts": [
         "api.web3modal.org",
@@ -594,7 +807,7 @@
       "resourceTypes": {
         "document": 1,
         "font": 4,
-        "image": 7,
+        "image": 10,
         "stylesheet": 10,
         "script": 73,
         "fetch": 37
@@ -602,17 +815,91 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-21_223522",
+      "baselineSnapshotId": "2026-12-22_003600",
       "status": "DRIFT",
-      "newSurfaceCount": 2,
-      "missingSurfaceCount": 4,
-      "newHostCount": 0,
+      "newSurfaceCount": 16,
+      "missingSurfaceCount": 9,
+      "newHostCount": 1,
       "missingHostCount": 0,
-      "newHosts": [],
+      "newHosts": [
+        "pbs.twimg.com"
+      ],
       "missingHosts": [],
       "newSurfaces": [
         {
-          "url": "https://pbs.twimg.com/profile_images/1762245330446475264/QHWkh-Zu_normal.jpg",
+          "url": "https://www.pond0x.com/_next/static/css/1bc8f215c4f22efe.css",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/css/2fcc6607889e609b.css",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-4537ca36bbbdf790.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-e57f8b2b0590a26c.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/71e5d748-0a7574fe23a9cdbb.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/75369-908920112cd08491.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-0f895ab862d1dfe4.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/layout-4873a3db09d1cd1a.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/page-fdc47660cd9e9fa2.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1722035393565196288/H940Jjln_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -620,7 +907,47 @@
           "resourceType": "image"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1789597661005479936/JKECVThM_normal.jpg",
+          "url": "https://pbs.twimg.com/profile_images/1807059612392177664/zKwZ3ycc_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1826022447713337344/Bsxra23O_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1841147822638329859/2Mcc07Hs_normal.png",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1796455273277837312/R4m_TrRc_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1819074213958889472/7P4vBX-Y_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1761825676855033856/eQHH1KdB_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -630,36 +957,76 @@
       ],
       "missingSurfaces": [
         {
-          "url": "https://pbs.twimg.com/profile_images/1828838049599410176/MorHTgah_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
+          "url": "https://www.pond0x.com/_next/static/css/1ccbecc3ddcc5bcd.css",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
           "method": "GET",
-          "resourceType": "image"
+          "resourceType": "stylesheet"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/2387981793/image_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
+          "url": "https://www.pond0x.com/_next/static/css/7aadac24bcd22499.css",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
           "method": "GET",
-          "resourceType": "image"
+          "resourceType": "stylesheet"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1268730930648150016/HoVlZ7Ra_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-18c882c55ce400e4.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
           "method": "GET",
-          "resourceType": "image"
+          "resourceType": "script"
         },
         {
-          "url": "https://pbs.twimg.com/profile_images/1820302701986537472/waUnahah_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-eac47b5cb3afb23b.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
           "method": "GET",
-          "resourceType": "image"
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/71e5d748-4adfde75f094221d.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/75369-fb073a8ba1989f09.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-bc0d963f2e5e5260.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/layout-327be2d5d5e40a96.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/(pond)/page-e4656a6f328c879a.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
         }
       ]
     }
@@ -677,77 +1044,101 @@
     "firstPartyApiCount": 6
   },
   "discovery": {
-    "checkedAt": "2026-12-21T23:35:37.501Z",
-    "sourceSnapshotId": "2026-12-21_233518",
-    "snapshotDir": "2026-12-21_233518",
+    "checkedAt": "2026-12-22T01:34:45.626Z",
+    "sourceSnapshotId": "2026-12-22_013426",
+    "snapshotDir": "2026-12-22_013426",
     "newUnknownChange": true,
-    "keyFunctionCandidate": "api:/account/2edhztsj9a2cdnlt3cwwnetl9pfhrkjrxq27yyl8zqrd",
+    "keyFunctionCandidate": "critical:claim",
     "newLabels": [
-      "0.01 sol",
-      "0.02 sol",
-      "@bigslaprock",
-      "@locean22",
-      "@tothemoon",
-      "bi",
+      "0.2 sol",
+      "1m",
+      "3m",
+      "9q",
+      "9qpg…z3wp",
+      "@sosa",
+      "@xcryptogoon",
+      "bj",
       "boosted mining",
       "boosts",
-      "gd3c…nov7",
-      "lo",
-      "to",
+      "mining",
+      "so",
+      "started a mining session",
       "view transaction",
-      "wi",
-      "×115",
-      "×85"
+      "xc"
     ],
     "newRoutes": [
-      "/account/2edhztsj9a2cdnlt3cwwnetl9pfhrkjrxq27yyl8zqrd",
-      "/account/3kc6sfkwp5jgnjpdxysbtbpbkykve8yqydypktxroicg",
-      "/account/5bli4ztunjsya6y75ntwmkzrk9pteqr7md6mtfxangg2",
-      "/account/ctpur1g9b1narwrpurgtg341yxvuznegrmeckqypnox1",
-      "/account/gd3cwt2byawwextzbfxymgfjwuxnabvnffsddd89nov7",
-      "/account/oq9pnat7kc5x3zbxbpgk2qq6hwfzuhk4vwxjwfh1our"
+      "/account/2v89qrdadfo9j7ezsqfe88gud4a6behfxoj6nad5qvqh",
+      "/account/5edumqmlgggmjjgarvncrfzbnbmxbkjbpxc5auurgdjm",
+      "/account/8ojhxvczsrrm3tmbhbymrouktmgd97a921pr6b7nud4v",
+      "/account/9qpgrjpxa7e4qbemritfw4brdkd52xpu3faxnearz3wp",
+      "/account/9r4z3kdjqrcgdxcs7uivckgrwecebt5pgppx7cryedun",
+      "/account/are1qrbxx7p9ij6w6kmqpqs7mdbkk7pxmpirgr685uoy",
+      "/account/bj4pclcsnatchpyzvpl19iqvlomzp5dr9dbdrwx4rxnc",
+      "/account/ftid7ofs8qkynsnsemqjxlfozxabbug4ypsmdrh1ntx5",
+      "/account/gm8qz8gmp9n3rm94q9itjehobgbxocymhwzyy8zji3la",
+      "/account/h1avt6zruuvfzov5cg371trsc16barj3qahf4esmfh79",
+      "/account/hqx8fcjzbd7wwwyj9qwn4mwxzatdrkj7oco1sqg4zre4"
     ],
     "newApiRoutes": [
-      "/account/2edhztsj9a2cdnlt3cwwnetl9pfhrkjrxq27yyl8zqrd",
-      "/account/3kc6sfkwp5jgnjpdxysbtbpbkykve8yqydypktxroicg",
-      "/account/5bli4ztunjsya6y75ntwmkzrk9pteqr7md6mtfxangg2",
-      "/account/ctpur1g9b1narwrpurgtg341yxvuznegrmeckqypnox1",
-      "/account/gd3cwt2byawwextzbfxymgfjwuxnabvnffsddd89nov7",
-      "/account/oq9pnat7kc5x3zbxbpgk2qq6hwfzuhk4vwxjwfh1our"
+      "/account/2v89qrdadfo9j7ezsqfe88gud4a6behfxoj6nad5qvqh",
+      "/account/5edumqmlgggmjjgarvncrfzbnbmxbkjbpxc5auurgdjm",
+      "/account/8ojhxvczsrrm3tmbhbymrouktmgd97a921pr6b7nud4v",
+      "/account/9qpgrjpxa7e4qbemritfw4brdkd52xpu3faxnearz3wp",
+      "/account/9r4z3kdjqrcgdxcs7uivckgrwecebt5pgppx7cryedun",
+      "/account/are1qrbxx7p9ij6w6kmqpqs7mdbkk7pxmpirgr685uoy",
+      "/account/bj4pclcsnatchpyzvpl19iqvlomzp5dr9dbdrwx4rxnc",
+      "/account/ftid7ofs8qkynsnsemqjxlfozxabbug4ypsmdrh1ntx5",
+      "/account/gm8qz8gmp9n3rm94q9itjehobgbxocymhwzyy8zji3la",
+      "/account/h1avt6zruuvfzov5cg371trsc16barj3qahf4esmfh79",
+      "/account/hqx8fcjzbd7wwwyj9qwn4mwxzatdrkj7oco1sqg4zre4",
+      "/api/activity"
     ],
-    "newLiveApiRoutes": [],
+    "newLiveApiRoutes": [
+      "/api/activity"
+    ],
     "newKeywords": [
-      "allliquidfrog",
-      "bigslaprock",
+      "9qpg",
+      "abstractstapes",
+      "bj4p",
       "boosted",
       "boosts",
-      "gd3c",
-      "locean22",
-      "nov7",
-      "tothemoon",
+      "ftid",
+      "hansel004",
+      "jowi",
+      "mining",
+      "ntx5",
+      "rxnc",
+      "session",
+      "sosa",
+      "started",
+      "swapped",
+      "tokens",
       "transaction",
       "view",
-      "willgriggie"
+      "xcryptogoon",
+      "z3wp"
     ],
-    "criticalKeywords": [],
+    "criticalKeywords": [
+      "claim"
+    ],
     "apiResponseDrift": {
       "detected": false,
       "changedRouteCount": 0,
       "changedRoutes": []
     }
   },
-  "whyItMatters": "Low activity but high-sensitivity changes suggest stealth deployment.",
-  "alphaScore": 33,
-  "alphaClass": "WATCH",
-  "triggerState": "WATCHING",
-  "suggestedAction": "Watch closely and wait for confirmation.",
+  "whyItMatters": "Reward claim infrastructure appears to be activating. Wallet and authentication layers are being tightly integrated. Reward systems are a primary focus of current changes.",
+  "alphaScore": 90,
+  "alphaClass": "CRITICAL",
+  "triggerState": "TRIGGERED",
+  "suggestedAction": "Critical signal. Treat as imminent event candidate and escalate immediately.",
   "activationState": "IDLE",
   "activationAction": "No fresh activation event confirmed.",
-  "eventType": "AUTH STACK CHANGE",
-  "signalRegime": "TRANSITIONAL SIGNAL",
-  "signalFusion": "ELEVATED MULTI-SIGNAL EVENT",
-  "priority": "HIGH",
-  "eta": "monitoring",
-  "signature": "HIGH::45::AUTH::",
-  "alertSignature": "4af477d914cb577acf6a3b367ffba6a238445b09807f392c4f56aa03df8874b7"
+  "eventType": "REWARD ACTIVATION",
+  "signalRegime": "PRE-LAUNCH REAL",
+  "signalFusion": "FULL ACTIVATION STACK",
+  "priority": "CRITICAL",
+  "eta": "< 2h",
+  "signature": "CRITICAL::150::AUTH|BEHAVIOR_SPIKE|CHAIN|LAUNCH_IMMINENT|PRE-ACTIVATION|REWARDS|REWARD_PREP|SYSTEM|UI_ARMING::BEHAVIOR_SPIKE|LAUNCH_IMMINENT|PRE-ACTIVATION|REWARD_PREP|UI_ARMING",
+  "alertSignature": "16e97d561cf134764c005936f4f8149688da453f5987e421545e1074ad2e4eca"
 }
