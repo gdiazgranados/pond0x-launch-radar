@@ -22,7 +22,7 @@ test("stale ledger or mismatched delivery not represented as current",()=>{
 });
 
 test("all sweep-bound files bypass independent caches; historical baseline files retain their prior policy",()=>{
- for(const f of ["latest.json","heartbeat.json","evidence-ledger.json","infrastructure-drift.json","evidence-delivery-state.json","telegram-health.json","chain-intelligence.json","system-health.json","distributor-intelligence.json","mining-intelligence.json","clear-intelligence.json","reward-recipients.json","sentinel-state.json"])assert.equal(requiresFreshRadarRead(f),true);
+ for(const f of ["latest.json","activation-decision.json","heartbeat.json","evidence-ledger.json","infrastructure-drift.json","evidence-delivery-state.json","telegram-health.json","chain-intelligence.json","system-health.json","distributor-intelligence.json","mining-intelligence.json","clear-intelligence.json","reward-recipients.json","sentinel-state.json"])assert.equal(requiresFreshRadarRead(f),true);
  for(const f of ["history.json","chain-baseline.json","alerts-history.json","sentinel-events.json"])assert.equal(requiresFreshRadarRead(f),false)
 });
 test("each newly covered sweep artifact must be present and aligned",()=>{

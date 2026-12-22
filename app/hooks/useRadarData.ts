@@ -14,6 +14,7 @@ import type {
   TelegramHealth,
 } from "../types/radar"
 
+import type { ActivationReadout } from "../lib/activation-readout"
 import type { RadarReadFreshness } from "../lib/radar-read-freshness"
 import type { EvidenceLedger, TelegramDeliveryTest, EvidenceDeliveryState } from "../types/evidence"
 import type { MiningIntelligence } from "../components/radar/MiningIntelligencePanel"
@@ -23,6 +24,7 @@ import type { InfrastructureReport } from "../components/radar/InfrastructureDri
 type SnapshotConsistency = { status: string; latestAt: string | null; historyAt: string | null }
 
 type RadarApiResponse = {
+  activationReadout?: ActivationReadout | null
   readFreshness?: RadarReadFreshness | null
   infrastructureDrift?: InfrastructureReport | null
   snapshotConsistency?: SnapshotConsistency | null
@@ -175,6 +177,7 @@ function sortAlerts(items: AlertItem[]) {
 }
 
 export function useRadarData() {
+  const [activationReadout, setActivationReadout] = useState<ActivationReadout | null>(null)
   const [readFreshness,setReadFreshness]=useState<RadarReadFreshness|null>(null)
   const [evidenceLedger, setEvidenceLedger] = useState<EvidenceLedger | null>(null)
   const [telegramDeliveryTest,setTelegramDeliveryTest]=useState<TelegramDeliveryTest|null>(null)
@@ -228,6 +231,7 @@ export function useRadarData() {
     const rawSentinelEvents = Array.isArray(json.sentinelEvents)
       ? json.sentinelEvents
       : []
+    setActivationReadout(json.activationReadout || null)
     setReadFreshness(json.readFreshness || null)
     setEvidenceLedger(json.evidenceLedger || null)
     setTelegramDeliveryTest(json.telegramDeliveryTest || null)
@@ -368,6 +372,7 @@ export function useRadarData() {
   }, [refresh])
 
   return {
+    activationReadout,
     readFreshness,
     evidenceLedger,
     telegramDeliveryTest,

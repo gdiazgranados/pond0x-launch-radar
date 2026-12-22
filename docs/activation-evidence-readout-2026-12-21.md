@@ -1,0 +1,27 @@
+# P0 — evidence-aligned activation readout (research only)
+
+**2026-12-21 CST** — prepared on the existing ecosystem-lifecycle research branch, not deployed. This discrete commit is independently reviewable/cherry-pickable after the autonomy audit; do not merge the entire lifecycle branch to release it.
+
+## Verified read-only discrepancy
+
+On the operational `radar-data` ref, the following stored artifacts were read (no provider RPC, wallet operation, workflow dispatch or writes):
+- `data/latest.json`, snapshot `2026-12-22_033449`, generated 2026-12-22T03:35:46.404Z (Dec 21 21:35:46 CST): legacy `level=CRITICAL`, `activationState=IDLE`, web HEALTHY, **no embedded activationDecision**.
+- `data/activation-decision.json`: same snapshot, checked 2026-12-22T03:35:46.533Z; producer **WATCH** (not a confirmed launch).
+- `data/heartbeat.json`: successful at 2026-12-22T03:35:47.600Z; `data/history.json` last generation timestamp matched the selected latest. `data/activation-timeline.json` also recorded the same snapshot.
+- A one-time local read-only replay of the sanitized fields from that exact stored data evaluated at completedAt + 1 second returned FRESH / WATCH. This tests the adapter for the historical observation, not the current situation or a continuously running live integration. The deterministic regression separately uses a synthetic fixture of this contradiction.
+
+The existing top banner already calls the legacy score a heuristic; however, unused priority titles, the visible browser-derived Readiness state and palette / narrative terminology could imply actual activation. The producer already outputs a gated decision in a separate artifact after the radar writer; the dashboard API did not load it.
+
+## Patch scope
+
+- Reuse `activation-decision.json` and existing producer `watcher/lib/activation-decision-engine.js`; no new collector, scoring computation, evidence engine, chain requests, schedule, DB schema or alert type. One additional read of the existing GitHub data artifact per API refresh **only after deployment** using the existing shared minute key and no-store path. Global read-coherence calculation stays separate; CDN cache allowed only when it and the decision read both pass.
+- `app/lib/activation-readout.ts` validates the known v1 shape, recognized states, bounded scores and semantic flag consistency without duplicating numeric promotion thresholds. For current display require exact selected snapshot ID, existing latest/history consistency status, chronological snapshot → decision → successful heartbeat (each adjacent difference <=5 minutes), all three within 90 minutes (2-minute future skew tolerance), HEALTHY web visibility. The 5-minute ordering guard is conservative; if a legitimate sweep takes longer, report UNKNOWN rather than infer a state. This is the decision's own read coverage; other source artifacts retain their independent freshness display. Does not prove chain activity, launch readiness, probability, causal relation, payout or eligibility.
+- The existing API supplies the sanitized result; client checks it again with the current snapshot and clock. Server rejections, failed API refresh, old cached reports, malformed schema and mismatches cannot show current decision. Existing embedded historic decision cannot silently override the validated artifact in FeatureActivationPanel.
+- Dashboard displays the explicit evidence decision separately from legacy heuristic level and producer-recorded legacy activation state. Remove unused misleading priority titles and redundant browser-derived Readiness computation; remove alert-style pulse for heuristic-only severity, retain score arithmetic/history, rename browser confidence composite to heuristic index and timestamped tape's LIVE label to LATEST. Label keywords as keywords, not evidence of chain or reward flows. Update Q&A terminology. Unverified launch timing remains unverified. Keep candidate wording even for CRITICAL_ACTIVATION_CANDIDATE.
+- No other data API, backend producer, private/auth code, existing historical outputs, production branch, alerts, state branch, or workflow modified. Docs and P0 change recorded as an isolated research commit on existing branch to avoid additional branches.
+
+## Verification and release gate
+
+`node --test watcher/tests/activation-readout.test.js watcher/tests/radar-read-freshness.test.js` **16/16 passed on Node 24**, including 11 new tests and 5 existing freshness regressions (existing test list updated for new existing-artifact read). Tests cover real producer outputs using fixtures, exact snapshot alignment, stale/future timestamp, unsuccessful/long sweep, blind/degraded/absent web coverage, malformed decision/flags, history mismatch, stale client/server and no-confirmation UI wiring. Sanitized recorded-snapshot replay passed separately.
+
+Limitations: full TypeScript/Next build, full repo quality gate, live API response, responsive rendering, browser regression and actual deployment have not been run; no installed app dependencies available in isolated draft, and production freeze is retained. Static wiring assertions are not visual or full build tests. After the autonomy audit, review this discrete commit against then-current main, run full offline CI and browser tests for WATCH vs CRITICAL / stale / missing / mismatched / runtime candidate; do not deploy or change scheduling/delivery until validated and approved. No actual additional GitHub API consumer request has been activated.

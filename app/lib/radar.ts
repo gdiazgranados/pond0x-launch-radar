@@ -82,7 +82,7 @@ export function getLevelPalette(level?: string) {
         text: "text-red-300",
         bar: "bg-red-500",
         dot: "bg-red-400",
-        label: "ACTIVATION",
+        label: "CRITICAL HEURISTIC",
       }
 
     case "VERY HIGH":
@@ -366,26 +366,26 @@ export function buildNarrative(data?: {
   const context: string[] = []
 
   if (tags.includes("LAUNCH_IMMINENT") || data.launchImminent) {
-    headline = "🚨 LAUNCH IMMINENT — ACTIVATION CONDITIONS MET"
+    headline = "LEGACY LAUNCH-IMMINENT HEURISTIC — ACTIVATION UNVERIFIED"
   } else if (tags.includes("PORTAL_ARMED") || data.portalArmed) {
-    headline = "🔥 PORTAL ARMED — HIGH-CONVICTION SETUP"
+    headline = "LEGACY PORTAL-ARMED HEURISTIC — RUNTIME UNVERIFIED"
   } else if (level === "CRITICAL") {
-    headline = "CRITICAL SIGNAL — PRE-LAUNCH CONDITIONS DETECTED"
+    headline = "CRITICAL LEGACY HEURISTIC — REVIEW EVIDENCE"
   } else if (level === "VERY HIGH") {
-    headline = "VERY HIGH SIGNAL — ACTIVATION CONDITIONS BUILDING"
+    headline = "VERY HIGH LEGACY HEURISTIC — REVIEW EVIDENCE"
   } else if (level === "HIGH") {
-    headline = "HIGH SIGNAL — SYSTEM HEATING UP"
+    headline = "HIGH LEGACY HEURISTIC — SURFACE ACTIVITY"
   } else if (level === "MEDIUM") {
-    headline = "SIGNAL BUILDING — CONDITIONS STACKING"
+    headline = "LEGACY HEURISTIC — SURFACE SIGNALS BUILDING"
   } else {
     headline = "WATCHING — SURFACE ACTIVITY DETECTED"
   }
 
-  if (tags.includes("PORTAL_ARMED")) context.push("PORTAL_ARMED")
-  if (tags.includes("REWARDS")) context.push("REWARD_FLOW")
-  if (signals.includes("connect")) context.push("UI_ARMING")
+  if (tags.includes("PORTAL_ARMED")) context.push("PORTAL_ARMED_HEURISTIC")
+  if (tags.includes("REWARDS")) context.push("REWARD_KEYWORDS")
+  if (signals.includes("connect")) context.push("CONNECT_KEYWORD")
   if (signals.includes("ethereum") || signals.includes("solana")) {
-    context.push("CHAIN_ACTIVITY")
+    context.push("CHAIN_KEYWORDS")
   }
   if (movement > 20) context.push("BEHAVIOR_SPIKE")
   if (Number(data.trend ?? 0) > 5) context.push("TREND_ACCELERATION")

@@ -5,6 +5,7 @@ import Link from "next/link"
 import { IndicatorHelp } from "./components/radar/IndicatorHelp"
 import { useEffect, useMemo, useState } from "react"
 import { useRadarData } from "./hooks/useRadarData"
+import { refreshActivationReadout } from "./lib/activation-readout"
 import { formatDate } from "./lib/date"
 import type { RadarData } from "./types/radar"
 import { SectionTitle } from "./components/radar/SectionTitle"
@@ -152,7 +153,6 @@ function getPriorityMode(data: RadarData | null) {
       mainBg: "bg-[#090203]",
       headerClass: "border-red-500/40 bg-red-950/20 shadow-[0_0_40px_rgba(255,0,0,0.12)]",
       bannerClass: "border-red-500/40 bg-red-900/25 text-red-200 shadow-[0_0_25px_rgba(255,0,0,0.12)]",
-      title: "🚨 CRITICAL SIGNAL — ACTIVATION CONDITIONS MET",
     }
   }
 
@@ -162,7 +162,6 @@ function getPriorityMode(data: RadarData | null) {
       mainBg: "bg-[#120b05]",
       headerClass: "border-orange-500/30 bg-orange-900/10 shadow-[0_0_35px_rgba(255,140,0,0.10)]",
       bannerClass: "border-orange-500/30 bg-orange-900/20 text-orange-200 shadow-[0_0_20px_rgba(255,140,0,0.10)]",
-      title: "🔥 PORTAL ARMED — HIGH-CONVICTION SETUP",
     }
   }
 
@@ -172,7 +171,6 @@ function getPriorityMode(data: RadarData | null) {
       mainBg: "bg-[#120b05]",
       headerClass: "border-orange-500/30 bg-orange-900/10 shadow-[0_0_35px_rgba(255,140,0,0.10)]",
       bannerClass: "border-orange-500/30 bg-orange-900/20 text-orange-200 shadow-[0_0_20px_rgba(255,140,0,0.10)]",
-      title: "⚠️ VERY HIGH SIGNAL — ACTIVATION CONDITIONS BUILDING",
     }
   }
 
@@ -182,7 +180,6 @@ function getPriorityMode(data: RadarData | null) {
       mainBg: "bg-[#111008]",
       headerClass: "border-yellow-500/20 bg-yellow-900/10 shadow-[0_0_30px_rgba(255,215,0,0.08)]",
       bannerClass: "border-yellow-500/25 bg-yellow-900/15 text-yellow-200 shadow-[0_0_16px_rgba(255,215,0,0.08)]",
-      title: "📡 HIGH SIGNAL — ELEVATED MOVEMENT DETECTED",
     }
   }
 
@@ -191,13 +188,14 @@ function getPriorityMode(data: RadarData | null) {
     mainBg: "bg-[#020406]",
     headerClass: "border-white/10 bg-gradient-to-b from-[#071019] to-[#04070b]",
     bannerClass: "border-white/10 bg-white/5 text-slate-200",
-    title: "",
   }
 }
 
 export default function Home() {
   const {
     data,
+    activationReadout: serverActivationReadout,
+    error: radarFetchError,
     infrastructureDrift,
     snapshotConsistency,
     history,
@@ -230,6 +228,7 @@ export default function Home() {
 
   // Preserve the producer assessment; the browser does not increase scores.
   const current = data
+  const activationReadout = refreshActivationReadout(serverActivationReadout, current, heartbeatData, snapshotConsistency, now, radarFetchError)
 
   const uiScore = useMemo(() => Number(current?.score ?? 0), [current])
 
@@ -442,7 +441,7 @@ export default function Home() {
     }).length
   }, [cleanHistory, now])
 
-  const confidenceScore = useMemo(() => {
+  const heuristicIndex = useMemo(() => {
     const score = uiScorePercent
     const movement = uiMovement
     const trend = Number(current?.trend ?? 0)
@@ -450,82 +449,6 @@ export default function Home() {
     const raw = score * 0.6 + movement * 0.2 + trend * 2
     return Math.max(0, Math.min(100, Math.round(raw)))
   }, [uiScorePercent, uiMovement, current])
-
-    const readinessState = useMemo(() => {
-    const score = uiScorePercent
-    const movement = uiMovement
-    const trend = Number(current?.trend ?? 0)
-    const tags = current?.tags || []
-    const signals = current?.signals || []
-    const portalArmed = Boolean(current?.portalArmed) || tags.includes("PORTAL_ARMED")
-    const launchImminent = Boolean(current?.launchImminent) || tags.includes("LAUNCH_IMMINENT")
-
-    const hasRewards =
-      tags.includes("REWARDS") || signals.includes("reward") || signals.includes("claim")
-
-    const hasWalletConnect =
-      signals.includes("connect") &&
-      (signals.includes("ethereum") || signals.includes("solana"))
-
-    const confidence = Math.max(
-      0,
-      Math.min(100, Math.round(score * 0.6 + movement * 0.2 + trend * 2))
-    )
-
-    if (launchImminent) {
-      return {
-        label: "IMMINENT",
-        tone: "text-red-300",
-        badge: "border-red-500/30 bg-red-500/10 text-red-200",
-        note: "activation conditions met",
-      }
-    }
-
-    if (portalArmed) {
-      return {
-        label: "PORTAL ARMED",
-        tone: "text-orange-300",
-        badge: "border-orange-500/30 bg-orange-500/10 text-orange-200",
-        note: "claim readiness + wallet/auth cluster detected",
-      }
-    }
-
-    if (
-      score >= 80 ||
-      confidence >= 75 ||
-      (hasRewards && hasWalletConnect && burstCount >= 2)
-    ) {
-      return {
-        label: "ARMED",
-        tone: "text-red-300",
-        badge: "border-red-500/30 bg-red-500/10 text-red-200",
-        note: "critical launch modules aligned",
-      }
-    }
-
-    if (
-      score >= 35 ||
-      confidence >= 45 ||
-      movement >= 10 ||
-      trend >= 3 ||
-      hasRewards ||
-      hasWalletConnect
-    ) {
-      return {
-        label: "BUILDING",
-        tone: "text-yellow-300",
-        badge: "border-yellow-500/30 bg-yellow-500/10 text-yellow-200",
-        note: "stacking pre-launch conditions",
-      }
-    }
-
-    return {
-      label: "STANDBY",
-      tone: "text-emerald-300",
-      badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
-      note: "monitoring baseline activity",
-    }
-  }, [uiScorePercent, uiMovement, current, burstCount])
 
   const tickerItems = useMemo(() => {
     const latestItem = current
@@ -536,7 +459,7 @@ export default function Home() {
             level: current.level || "LOW",
             signalType: getSignalType(current),
             probability: getLaunchProbability(current),
-            label: "LIVE",
+            label: "LATEST",
           },
         ]
       : []
@@ -582,9 +505,7 @@ export default function Home() {
       <div className="mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 lg:px-8 2xl:px-10">
         {isElevated && (
           <div
-            className={`mb-4 rounded-2xl border px-4 py-3 transition-all duration-500 ${
-              priorityMode.mode === "CRITICAL" ? "animate-pulse" : ""
-            } ${priorityMode.bannerClass}`}
+            className={`mb-4 rounded-2xl border px-4 py-3 transition-all duration-500 ${priorityMode.bannerClass}`}
           >
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
               <div className="flex items-center gap-3">
@@ -630,9 +551,9 @@ export default function Home() {
                 <span
                   className={`rounded-full border px-3 py-1 text-xs ${
                     palette.badge
-                  } ${priorityMode.mode === "CRITICAL" ? "animate-pulse" : ""}`}
+                  }`}
                 >
-                  {current?.level || "LOW"}
+                  Legacy {current?.level || "LOW"}
                 </span>
                 <TrendBadge trendDirection={current?.trendDirection} trend={current?.trend} />
                 <span
@@ -666,7 +587,7 @@ export default function Home() {
                   valueClassName={palette.text}
                 />
                 <MetricCard
-                  label="Signal Type"
+                  label="Heuristic signal type"
                   value={signalType}
                   valueClassName="text-cyan-300 text-[clamp(1.75rem,3vw,3rem)] leading-tight"
                 />
@@ -693,19 +614,14 @@ export default function Home() {
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
               <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
                 <div className="text-[11px] uppercase tracking-[0.26em] text-slate-500">
-                  Terminal State
+                  Activation evidence decision
                 </div>
-                <div className="mt-3 flex items-center gap-3">
-                  <span className={`h-3 w-3 rounded-full ${palette.dot}`} />
-                  <div className={`text-2xl font-semibold ${palette.text}`}>{palette.label}</div>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <div className={`break-words text-xl font-semibold ${activationReadout.status === "FRESH" ? "text-cyan-200" : "text-amber-300"}`}>{activationReadout.label}</div>
+                  <span className="rounded-full border border-white/10 px-2 py-0.5 text-xs text-slate-300">{activationReadout.status}</span>
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-400">
-                  <span className={`rounded-full border px-2 py-0.5 text-xs ${palette.badge}`}>
-                    {current?.level || "LOW"}
-                  </span>
-                  <span>{Math.min(100, uiScorePercent)}/100 intensity</span>
-                  <span className="text-xs opacity-70">score: {uiScore}</span>
-                </div>
+                <p className="mt-2 text-xs leading-5 text-slate-400">{activationReadout.reason}</p>
+                {activationReadout.decision?.checkedAt && <p className="mt-2 text-xs text-slate-500">Decision: {formatDate(activationReadout.decision.checkedAt)}</p>}
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
@@ -917,7 +833,7 @@ export default function Home() {
           {isPriorityView && (
             <div className="grid gap-5 xl:grid-cols-12">
               <div className="rounded-3xl border border-orange-500/30 bg-orange-500/10 p-4 sm:p-5 xl:col-span-8">
-                <SectionTitle title="Priority Readout" subtitle="Immediate signal interpretation" />
+                <SectionTitle title="Priority Readout" subtitle="Legacy heuristic interpretation" />
 
                 <div className="grid gap-4 lg:grid-cols-2">
                   <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -943,7 +859,7 @@ export default function Home() {
               <div className="rounded-3xl border border-orange-500/20 bg-orange-500/[0.05] p-4 sm:p-5 xl:col-span-4">
                 <SectionTitle
                   title="Pattern Highlights"
-                  subtitle="Key signals driving activation"
+                  subtitle="Legacy heuristic patterns; not verified activation"
                 />
 
                 <div className="flex flex-wrap gap-3">
@@ -1011,7 +927,7 @@ export default function Home() {
 
           <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
           <FeatureActivationPanel
-            data={current}
+            data={current ? { ...current, activationDecision: activationReadout.decision ?? undefined } : null}
           />
 
           <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
@@ -1324,10 +1240,10 @@ export default function Home() {
               <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
                 <SectionTitle
                   title="Executive Readout"
-                  subtitle="Human-readable interpretation layer"
+                  subtitle="Legacy heuristic interpretation; not confirmation"
                   right={
                     <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
-                      Confidence {confidenceScore}%
+                      Heuristic composite {heuristicIndex}/100
                     </span>
                   }
                 />
@@ -1368,19 +1284,19 @@ export default function Home() {
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
-                  Terminal Status
+                  Legacy heuristic status
                 </div>
                 <div className="mt-2 text-lg font-semibold text-white">{palette.label}</div>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
-                  Legacy heuristic state
+                  Recorded legacy activation state
                 </div>
-                <div className={`mt-2 text-lg font-semibold ${readinessState.tone}`}>
-                  {readinessState.label}
+                <div className="mt-2 break-words text-lg font-semibold text-slate-200">
+                  {current?.activationState || "UNKNOWN"}
                 </div>
-                <div className="mt-1 text-xs text-slate-400">{readinessState.note}</div>
+                <div className="mt-1 text-xs text-slate-400">Reported legacy state; not the gated evidence decision.</div>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -1394,10 +1310,10 @@ export default function Home() {
 
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
-                  Confidence
+                  Heuristic composite
                 </div>
-                <div className="mt-2 text-2xl font-semibold text-emerald-300">{confidenceScore}%</div>
-                <div className="mt-1 text-xs text-slate-400">weighted launch confidence</div>
+                <div className="mt-2 text-2xl font-semibold text-emerald-300">{heuristicIndex}/100</div>
+                <div className="mt-1 text-xs text-slate-400">derived activity index; not a launch probability</div>
               </div>
 
               <div className="sm:col-span-2 xl:col-span-2">
@@ -1431,9 +1347,9 @@ export default function Home() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Confidence <IndicatorHelp label="Confidence" /></div>
-              <div className="mt-2 text-2xl font-semibold text-emerald-300">{confidenceScore}%</div>
-              <div className="mt-1 text-xs text-slate-400">weighted launch confidence</div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Heuristic composite</div>
+              <div className="mt-2 text-2xl font-semibold text-emerald-300">{heuristicIndex}/100</div>
+              <div className="mt-1 text-xs text-slate-400">derived activity index; not a launch probability</div>
             </div>
           </div>
 

@@ -200,6 +200,10 @@ export type ActivationTimeline = {
 }
 
 export type ActivationDecision = {
+  version?: number
+  snapshotId?: string
+  checkedAt?: string
+  gates?: { activationTransition: boolean; runtimeEvidence: boolean; distributionEvidence: boolean; domainCount: number; highConfidenceEvidence: number }
   state?: string
   decisionStrength?: number
   reasons?: string[]

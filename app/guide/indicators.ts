@@ -133,11 +133,14 @@ export const indicators = [
   {
     "id": "heuristics",
     "group": "Actividad web",
-    "title": "¿Son probabilidades Activation heuristic, Confidence y Readiness?",
+    "title": "¿Son probabilidades Activation heuristic y Heuristic composite?",
     "labels": [
       "Legacy heuristic signal",
       "Activation heuristic",
       "Operational Intelligence",
+      "Heuristic composite",
+      "Recorded legacy activation state",
+      "Legacy heuristic status",
       "Confidence",
       "Readiness State",
       "Terminal Status",
@@ -149,8 +152,8 @@ export const indicators = [
       "ETA"
     ],
     "meaning": "Clasificaciones heredadas, no predicciones validadas.",
-    "calculation": "Activation heuristic suma condiciones en computeActivationProbability y limita a 100. Confidence de pantalla = clamp(round(0.6 × intensidad + 0.2 × movimiento + 2 × trend),0,100). Readiness combina score, movimiento, tags y señales. Pattern Boost suma bonos de patrones. Alpha independiente fue retirado de la página principal.",
-    "example": "Un salto de score puede producir Confidence 100 sin desbloqueos.",
+    "calculation": "Activation heuristic suma condiciones en computeActivationProbability y limita a 100. Heuristic composite (antes Confidence) = clamp(round(0.6 × intensidad + 0.2 × movimiento + 2 × trend),0,100), sin interpretación probabilística. Se conserva el estado de activación reportado por el productor; el Readiness recomputado por el navegador se ha retirado. Pattern Boost suma bonos de patrones. Alpha independiente fue retirado de la página principal.",
+    "example": "Un salto de score puede producir un Heuristic composite 100 sin desbloqueos.",
     "limits": "No confundir con Evidence Confidence. IMMINENT, ACTIVATION o ETA heredados no prueban fecha ni claims; la guía no recalibra estos cálculos.",
     "sources": [
       "watcher/radar-intelligence.js",
@@ -231,15 +234,17 @@ export const indicators = [
     "group": "Activación y evidencia",
     "title": "¿Qué mide Activation Decision / Decision Strength?",
     "labels": [
+      "Activation evidence decision",
       "Activation Decision Engine v1",
       "Decision Strength"
     ],
     "meaning": "Estado condicionado por calidad y convergencia.",
     "calculation": "Strength = round(min(100,0.55×max(correlación,timeline)+0.35×confianza+0.1×min(semántica,60))); QUIET fuerza 0. STRUCTURAL_CHANGE: semántica ≥35. RUNTIME_ACTIVATION: transición y confianza ≥70. HIGH_CONFIDENCE_CONVERGENCE: correlación ≥55, confianza ≥80, ≥3 dominios y evidencia runtime. Candidato crítico: transición y distribución, timeline ≥70, correlación ≥65, confianza ≥85 y ≥4 dominios.",
     "example": "Semántica 14, correlación 18, confianza/timeline 0 → Strength 11, WATCH.",
-    "limits": "Un candidato no confirma lanzamiento; este motor contextual no es la regla de Telegram.",
+    "limits": "Un candidato no confirma lanzamiento; este motor contextual no es la regla de Telegram. El dashboard exige el mismo snapshot del productor, timestamps alineados, heartbeat exitoso, visibilidad web saludable y ventana de 90 minutos. Una lectura ausente, desactualizada o desalineada se presenta UNKNOWN; la coherencia de otros artefactos se reporta por separado.",
     "sources": [
-      "watcher/lib/activation-decision-engine.js"
+      "watcher/lib/activation-decision-engine.js",
+      "app/lib/activation-readout.ts"
     ],
     "role": "Contexto; no activa el nuevo emisor por sí solo."
   },
