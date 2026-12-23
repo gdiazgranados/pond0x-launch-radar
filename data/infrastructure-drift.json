@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-23T10:35:59.962Z",
-  "status": "STABLE",
-  "baselineAt": "2026-12-23T09:37:06.545Z",
+  "checkedAt": "2026-12-23T10:51:30.202Z",
+  "status": "SURFACE_DRIFT",
+  "baselineAt": "2026-12-23T10:35:59.962Z",
   "scope": "Unauthenticated public route observations; changes are not proof of infrastructure or contract migration.",
   "routes": [
     {
@@ -21,7 +21,6 @@
         "https://plugin.jup.ag",
         "https://pulse.walletconnect.org",
         "https://www.pond0x.com/",
-        "https://www.pond0x.com/api/activity",
         "https://www.pond0x.com/api/auth/session",
         "https://www.pond0x.com/api/max/search",
         "https://www.pond0x.com/api/promotions",
@@ -259,30 +258,30 @@
   ],
   "chainContext": {
     "status": "TRACKED_DISTRIBUTOR_HEALTHY",
-    "checkedAt": "2026-12-23T10:35:42.112Z",
+    "checkedAt": "2026-12-23T10:51:12.649Z",
     "activityState": "QUIET",
     "rewardTransfersInAlertWindow": 0,
     "relationship": "Independent wPOND distributor context only; identifies neither miners nor a migrated program."
   },
   "networkIntelligence": {
     "version": 1,
-    "checkedAt": "2026-12-23T10:35:59.962Z",
+    "checkedAt": "2026-12-23T10:51:30.202Z",
     "transport": "SUBSCRIPTION_CONFIRMED",
     "mining": "PUBLIC_PROGRESS_OBSERVED",
     "recognizedMinerSignals": 0,
     "publicProgress": {
       "version": 1,
-      "examined": 8,
-      "validFrames": 8,
+      "examined": 9,
+      "validFrames": 9,
       "malformedValidFrames": 0,
-      "runningWithReward": 8,
+      "runningWithReward": 9,
       "runningWithoutReward": 0,
       "joining": 0,
       "joiningWithReward": 0,
       "claiming": 0,
       "expired": 0,
       "otherStatus": 0,
-      "sidFrames": 8,
+      "sidFrames": 9,
       "sigFrames": 0,
       "bothIdFrames": 0,
       "noIdFrames": 0,
@@ -293,10 +292,10 @@
       "overflow": 0,
       "correlation": {
         "version": 1,
-        "comparableFrames": 8,
+        "comparableFrames": 9,
         "matchedTuples": 0,
         "ambiguousTuples": 0,
-        "sidOnlyTuples": 8,
+        "sidOnlyTuples": 9,
         "sigOnlyTuples": 0,
         "directPairs": 0,
         "candidatePairs": 0,
@@ -314,24 +313,24 @@
     },
     "counter": {
       "pattern": "BIDIRECTIONAL",
-      "comparisons": 7,
+      "comparisons": 8,
       "up": 1,
       "down": 4,
       "unchanged": 2,
-      "overlap": 0,
+      "overlap": 1,
       "lastComparison": {
-        "fromAt": "2026-12-23T09:37:06.497Z",
-        "toAt": "2026-12-23T10:35:59.940Z",
-        "elapsedMs": 3533443,
-        "lowerDelta": 0,
+        "fromAt": "2026-12-23T10:35:59.940Z",
+        "toAt": "2026-12-23T10:51:30.167Z",
+        "elapsedMs": 930227,
+        "lowerDelta": -1,
         "upperDelta": 0,
-        "direction": "UNCHANGED"
+        "direction": "OVERLAP"
       },
       "interpretation": "Direction describes reported counter ranges only; does not establish cumulative semantics, sessions, or miner count."
     },
     "distribution": {
       "state": "TRACKED_DISTRIBUTOR_QUIET_1H",
-      "checkedAt": "2026-12-23T10:35:42.112Z",
+      "checkedAt": "2026-12-23T10:51:12.649Z",
       "transfers5m": 0,
       "transfers1h": 0,
       "wpond5m": 0,
@@ -341,7 +340,7 @@
       "state": "PUBLIC_PROGRESS_NO_RECENT_TRACKED_TRANSFERS",
       "skewSeconds": 18,
       "windowSeconds": 120,
-      "alignedSamples": 8,
+      "alignedSamples": 9,
       "interpretation": "Temporal comparison of independent observations only; neither proves mining volume, identity, causation, or protocol migration."
     },
     "alignedHistory": [
@@ -440,6 +439,18 @@
         "wpond5m": 0,
         "wpond1h": 0,
         "skewSeconds": 18
+      },
+      {
+        "at": "2026-12-23T10:51:30.167Z",
+        "chainAt": "2026-12-23T10:51:12.649Z",
+        "reportedPeersMin": 1382,
+        "reportedPeersMax": 1383,
+        "recognizedMinerSignals": 0,
+        "transfers5m": 0,
+        "transfers1h": 0,
+        "wpond5m": 0,
+        "wpond1h": 0,
+        "skewSeconds": 18
       }
     ]
   },
@@ -498,6 +509,13 @@
       "flatMessages": 8,
       "withSignatureField": 0,
       "reportedPeersMin": 1383,
+      "reportedPeersMax": 1383
+    },
+    {
+      "at": "2026-12-23T10:51:30.167Z",
+      "flatMessages": 9,
+      "withSignatureField": 0,
+      "reportedPeersMin": 1382,
       "reportedPeersMax": 1383
     }
   ],
@@ -581,6 +599,16 @@
       "joiningWithReward": 0,
       "claiming": 0,
       "overflow": 0
+    },
+    {
+      "checkedAt": "2026-12-23T10:51:30.202Z",
+      "observedAt": "2026-12-23T10:51:30.167Z",
+      "state": "OBSERVED",
+      "validFrames": 9,
+      "runningWithReward": 9,
+      "joiningWithReward": 0,
+      "claiming": 0,
+      "overflow": 0
     }
   ],
   "legacyRoutes": {
@@ -588,7 +616,25 @@
     "/rank": "/solana/leaderboard",
     "/spare": "/solana/spare"
   },
-  "changes": [],
+  "changes": [
+    {
+      "route": "/",
+      "api": {
+        "added": [],
+        "removed": [
+          "https://www.pond0x.com/api/activity"
+        ]
+      },
+      "sockets": {
+        "added": [],
+        "removed": []
+      },
+      "previousVersion": null,
+      "currentVersion": null,
+      "previousStatus": 200,
+      "currentStatus": 200
+    }
+  ],
   "miningCoverage": {
     "state": "PUBLIC_PROGRESS_OBSERVED",
     "consecutiveSilentSweeps": 0,
@@ -601,28 +647,28 @@
       "status": "IDLE",
       "subscriptionConfirmed": true,
       "observedMinerSignals": 0,
-      "generatedAt": "2026-12-23T10:35:59.940Z",
+      "generatedAt": "2026-12-23T10:51:30.167Z",
       "visibility": "FLAT_PEER_TRAFFIC_ONLY",
       "flatPeerTraffic": {
-        "at": "2026-12-23T10:35:59.940Z",
-        "flatMessages": 8,
+        "at": "2026-12-23T10:51:30.167Z",
+        "flatMessages": 9,
         "withSignatureField": 0,
-        "reportedPeersMin": 1383,
+        "reportedPeersMin": 1382,
         "reportedPeersMax": 1383
       },
       "validProgress": {
         "version": 1,
-        "examined": 8,
-        "validFrames": 8,
+        "examined": 9,
+        "validFrames": 9,
         "malformedValidFrames": 0,
-        "runningWithReward": 8,
+        "runningWithReward": 9,
         "runningWithoutReward": 0,
         "joining": 0,
         "joiningWithReward": 0,
         "claiming": 0,
         "expired": 0,
         "otherStatus": 0,
-        "sidFrames": 8,
+        "sidFrames": 9,
         "sigFrames": 0,
         "bothIdFrames": 0,
         "noIdFrames": 0,
@@ -633,10 +679,10 @@
         "overflow": 0,
         "correlation": {
           "version": 1,
-          "comparableFrames": 8,
+          "comparableFrames": 9,
           "matchedTuples": 0,
           "ambiguousTuples": 0,
-          "sidOnlyTuples": 8,
+          "sidOnlyTuples": 9,
           "sigOnlyTuples": 0,
           "directPairs": 0,
           "candidatePairs": 0,
@@ -654,19 +700,25 @@
       }
     }
   },
-  "alertCandidates": [],
+  "alertCandidates": [
+    {
+      "type": "PUBLIC_SURFACE_CHANGED",
+      "severity": "INFO",
+      "route": "/"
+    }
+  ],
   "blockengineCapture": {
     "version": 1,
-    "checkedAt": "2026-12-23T10:36:12.664Z",
+    "checkedAt": "2026-12-23T10:51:42.919Z",
     "coverage": "HOURLY_SAMPLES_NOT_CONTINUOUS",
     "state": "EMPTY_OBSERVED",
     "latest": {
       "version": 1,
-      "observedAt": "2026-12-23T10:36:12.649Z",
+      "observedAt": "2026-12-23T10:51:42.893Z",
       "transport": "confirmed",
       "sample": {
-        "frames": 1,
-        "emptyFrames": 1,
+        "frames": 2,
+        "emptyFrames": 2,
         "nonEmptyFrames": 0,
         "maxPoolSize": 0,
         "orderRows": 0,
@@ -687,11 +739,11 @@
     },
     "lastObserved": {
       "version": 1,
-      "observedAt": "2026-12-23T10:36:12.649Z",
+      "observedAt": "2026-12-23T10:51:42.893Z",
       "transport": "confirmed",
       "sample": {
-        "frames": 1,
-        "emptyFrames": 1,
+        "frames": 2,
+        "emptyFrames": 2,
         "nonEmptyFrames": 0,
         "maxPoolSize": 0,
         "orderRows": 0,
@@ -765,7 +817,7 @@
   },
   "minerVersionMonitor": {
     "schemaVersion": 1,
-    "checkedAt": "2026-12-23T10:35:59.962Z",
+    "checkedAt": "2026-12-23T10:51:30.202Z",
     "state": "STABLE",
     "observedVersion": "xMiner v3.2",
     "scriptsSeen": 61,
@@ -776,7 +828,7 @@
         "version": "xMiner v3.2",
         "revision": "bd690915cd38d9ac1860a922f8cb5eb978356f3a4565028a60aea734ead36f77",
         "firstObservedAt": "2026-12-23T03:36:01.585Z",
-        "lastObservedAt": "2026-12-23T10:35:59.962Z",
+        "lastObservedAt": "2026-12-23T10:51:30.202Z",
         "bundles": [
           {
             "path": "/_next/static/chunks/4972-68261c6da672ca43.js",
