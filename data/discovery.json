@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-24T14:36:21.463Z",
-  "sourceSnapshotId": "2026-12-24_143601",
-  "snapshotDir": "2026-12-24_143601",
+  "checkedAt": "2026-12-24T15:36:46.870Z",
+  "sourceSnapshotId": "2026-12-24_153625",
+  "snapshotDir": "2026-12-24_153625",
   "newUnknownChange": true,
-  "keyFunctionCandidate": "critical:claim",
+  "keyFunctionCandidate": "api:/api/aqua/poolvault/v1/access",
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-24_143601",
+    "snapshotId": "2026-12-24_153625",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-24T14:36:02.821Z",
+    "asOf": "2026-12-24T15:36:07.775Z",
     "retentionHours": 24,
     "maxItems": 2400,
     "partial": true,
@@ -37,7 +37,7 @@
       {
         "kind": "mining",
         "label": "Mining",
-        "reportedCount": 135,
+        "reportedCount": 62,
         "available": true
       },
       {
@@ -67,14 +67,14 @@
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 70,
+        "reportedCount": 66,
         "available": true
       }
     ],
     "categoryDeltas": [],
     "telemetryHealth": {
       "state": "PARTIAL",
-      "consecutiveSweeps": 1,
+      "consecutiveSweeps": 2,
       "comparableCounts": false,
       "unavailableCategories": [
         "rewards"
@@ -84,14 +84,13 @@
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "swaps": 1,
       "mining": 9,
-      "boosts": 2
+      "swaps": 3
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 10,
+      "dynamicAccountLinksExcluded": 12,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
@@ -100,34 +99,11 @@
   "newLabels": [],
   "newRoutes": [],
   "newApiRoutes": [
-    "/api/aqua/attribution/prepare",
-    "/api/aqua/attribution/proof",
-    "/api/aqua/attribution/submit",
-    "/api/aqua/uniswap/tokens",
-    "/api/auth/signin",
-    "/api/broadcast",
-    "/api/chat",
-    "/api/chat/health",
-    "/api/geoff/operation",
-    "/api/geoff/pair",
-    "/api/geoff/plan",
-    "/api/geoff/thinking-title",
-    "/api/geoff/tx",
-    "/api/geoff/tx/send",
-    "/api/geoff/upload",
-    "/api/human",
-    "/api/max",
-    "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
-    "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
-    "/api/media"
+    "/api/aqua/poolvault/v1/access",
+    "/api/solana/rpc"
   ],
   "newKeywords": [],
-  "criticalKeywords": [
-    "claim",
-    "isenabled",
-    "airdrop",
-    "portal"
-  ],
+  "criticalKeywords": [],
   "observedLabels": [
     "search",
     "connect",
@@ -161,16 +137,20 @@
   ],
   "liveApiRoutes": [
     "/api/version",
-    "/api/max/search",
     "/api/auth/session",
-    "/api/promotions"
+    "/api/max/search",
+    "/api/promotions",
+    "/api/solana/rpc"
   ],
-  "newLiveApiRoutes": [],
+  "newLiveApiRoutes": [
+    "/api/solana/rpc"
+  ],
   "declaredApiRoutes": [
     "/api/aqua",
     "/api/aqua/attribution/prepare",
     "/api/aqua/attribution/proof",
     "/api/aqua/attribution/submit",
+    "/api/aqua/poolvault/v1/access",
     "/api/aqua/uniswap/tokens",
     "/api/auth/signin",
     "/api/broadcast",
@@ -193,6 +173,7 @@
     "/api/proxy-audio",
     "/api/solana/luck",
     "/api/solana/mining/session",
+    "/api/solana/rpc",
     "/api/user/checkin",
     "/api/user/self",
     "/api/version",
@@ -203,6 +184,7 @@
     "/api/aqua/attribution/prepare",
     "/api/aqua/attribution/proof",
     "/api/aqua/attribution/submit",
+    "/api/aqua/poolvault/v1/access",
     "/api/aqua/uniswap/tokens",
     "/api/auth/signin",
     "/api/broadcast",
@@ -232,6 +214,7 @@
     "/api/aqua/attribution/prepare",
     "/api/aqua/attribution/proof",
     "/api/aqua/attribution/submit",
+    "/api/aqua/poolvault/v1/access",
     "/api/aqua/uniswap/tokens",
     "/api/auth/signin",
     "/api/broadcast",
@@ -254,6 +237,7 @@
     "/api/proxy-audio",
     "/api/solana/luck",
     "/api/solana/mining/session",
+    "/api/solana/rpc",
     "/api/user/checkin",
     "/api/user/self",
     "/api/version",
@@ -267,6 +251,14 @@
         "buildId"
       ],
       "size": 27,
+      "status": 200
+    },
+    "/api/auth/session": {
+      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
+      "schemaPaths": [
+        "ROOT:EMPTY_OBJECT"
+      ],
+      "size": 2,
       "status": 200
     },
     "/api/max/search": {
@@ -315,15 +307,7 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3153,
-      "status": 200
-    },
-    "/api/auth/session": {
-      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
-      "schemaPaths": [
-        "ROOT:EMPTY_OBJECT"
-      ],
-      "size": 2,
+      "size": 3068,
       "status": 200
     },
     "/api/promotions": {
@@ -335,6 +319,14 @@
       ],
       "size": 17,
       "status": 200
+    },
+    "/api/solana/rpc": {
+      "schemaFingerprint": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
+      "schemaPaths": [
+        "error"
+      ],
+      "size": 21,
+      "status": 404
     }
   },
   "apiResponseDrift": {
@@ -375,19 +367,19 @@
     "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-24_133541",
+    "previousSnapshotId": "2026-12-24_143601",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
-      "apiRoutes": 26,
-      "liveApiRoutes": 0,
+      "apiRoutes": 2,
+      "liveApiRoutes": 1,
       "keywords": 0,
-      "criticalKeywords": 4
+      "criticalKeywords": 0
     },
     "observedCounts": {
       "labels": 18,
       "routes": 9,
-      "apiRoutes": 31,
+      "apiRoutes": 33,
       "keywords": 12,
       "criticalKeywords": 16
     }

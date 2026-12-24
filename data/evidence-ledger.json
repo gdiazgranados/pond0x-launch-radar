@@ -1,16 +1,105 @@
 {
   "version": 1,
   "mode": "OBSERVATION_ONLY",
-  "generatedAt": "2026-12-24T14:37:04.329Z",
+  "generatedAt": "2026-12-24T15:37:33.262Z",
   "context": {
     "chainStatus": "NO_NEW_TRANSFERS",
     "webStatus": "NO_NEW_CHANGE",
-    "chainObservedAt": "2026-12-24T14:36:28.786Z",
-    "webObservedAt": "2026-12-24T14:37:03.185Z",
+    "chainObservedAt": "2026-12-24T15:36:58.446Z",
+    "webObservedAt": "2026-12-24T15:37:32.215Z",
     "claimsAvailable": "NOT_CONFIRMED"
   },
   "issues": [],
   "events": [
+    {
+      "id": "abfb29182693c119c72b34ea",
+      "version": 1,
+      "kind": "MINER_REVISION_CHANGED",
+      "observedAt": "2026-12-24T15:37:33.262Z",
+      "interval": {
+        "startAt": "2026-12-24T14:36:47.454Z",
+        "endAt": "2026-12-24T15:37:17.015Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-24T15:36:58.446Z",
+        "webObservedAt": "2026-12-24T15:37:32.215Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "bundle_revision",
+            "target": "Public mining bundle fingerprint (SHA-256)",
+            "before": "bd690915cd38d9ac1860a922f8cb5eb978356f3a4565028a60aea734ead36f77",
+            "after": "72278e475f1e3073db2e295119402356adb7d1a3e136f9bbe31c1ab53b80948c"
+          },
+          {
+            "kind": "bundle_replacement",
+            "target": "Retired vs newly observed bundle fingerprints",
+            "before": 3,
+            "after": 2
+          }
+        ]
+      },
+      "decision": {
+        "eligible": true,
+        "reason": "Comparable complete public xMiner captures changed; static source evidence only, not backend execution or payout",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/abfb29182693c119c72b34ea",
+      "message": "xMiner public revision changed\nInterval: 2026-12-24T14:36:47.454Z — 2026-12-24T15:37:17.015Z\nObserved transitions: 2\nRetired vs newly observed bundle fingerprints: 3 → 2\nComplete public JS fingerprint comparison only; runtime, backend changes and payouts are not confirmed.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/abfb29182693c119c72b34ea"
+    },
+    {
+      "id": "f9747d4a6ba53e6e78fbe8f7",
+      "version": 1,
+      "kind": "INFRASTRUCTURE_CHANGE",
+      "observedAt": "2026-12-24T15:37:33.262Z",
+      "interval": {
+        "startAt": "2026-12-24T14:36:47.454Z",
+        "endAt": "2026-12-24T15:37:17.015Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-24T15:36:58.446Z",
+        "webObservedAt": "2026-12-24T15:37:32.215Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "api_not_observed",
+            "target": "/ · https://mainnet.helius-rpc.com",
+            "before": "observed",
+            "after": "not observed"
+          },
+          {
+            "kind": "api_not_observed",
+            "target": "/swap · https://mainnet.helius-rpc.com",
+            "before": "observed",
+            "after": "not observed"
+          }
+        ],
+        "additionalChanges": 0
+      },
+      "decision": {
+        "eligible": true,
+        "reason": "Comparable public capture changed; not proof of migration, shutdown, claims, or launch",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/f9747d4a6ba53e6e78fbe8f7",
+      "message": "Observed infrastructure change\nInterval: 2026-12-24T14:36:47.454Z — 2026-12-24T15:37:17.015Z\nObserved transitions: 2\nPublic observations only; capture differences do not prove migration or endpoint shutdown.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/f9747d4a6ba53e6e78fbe8f7"
+    },
     {
       "id": "da8eea0f3f42fc520ab1d779",
       "version": 1,

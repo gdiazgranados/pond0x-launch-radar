@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-24T14:37:03.741Z",
-  "sampleCount": 93,
-  "historySampleCount": 93,
-  "exactArchiveEntryCount": 41,
+  "generatedAt": "2026-12-24T15:37:32.760Z",
+  "sampleCount": 94,
+  "historySampleCount": 94,
+  "exactArchiveEntryCount": 42,
   "firstObservedAt": "2026-03-26T21:10:37.618Z",
-  "lastObservedAt": "2026-12-24T14:37:03.284Z",
+  "lastObservedAt": "2026-12-24T15:37:32.322Z",
   "defaultProfile": "DEFAULT",
   "rows": [
     {
@@ -2053,19 +2053,42 @@
       },
       "replayQuality": "EXACT_SWEEP_ARCHIVE",
       "profile": "DEFAULT"
+    },
+    {
+      "generatedAt": "2026-12-24T15:37:32.322Z",
+      "snapshotId": "2026-12-24_153625",
+      "state": "STRUCTURAL_CHANGE",
+      "severity": "LOW",
+      "decisionStrength": 44,
+      "scores": {
+        "semanticChange": 43,
+        "correlation": 36,
+        "evidenceConfidence": 58,
+        "activationTimeline": 14
+      },
+      "gates": {
+        "activationTransition": false,
+        "runtimeEvidence": false,
+        "distributionEvidence": false,
+        "domainCount": 1,
+        "highConfidenceEvidence": 0
+      },
+      "replayQuality": "EXACT_SWEEP_ARCHIVE",
+      "profile": "DEFAULT"
     }
   ],
   "summary": {
     "distribution": {
       "QUIET": 63,
-      "WATCH": 30
+      "WATCH": 30,
+      "STRUCTURAL_CHANGE": 1
     },
-    "nonQuietCount": 30,
+    "nonQuietCount": 31,
     "runtimeOrHigherCount": 0,
-    "exactSweepCount": 41,
+    "exactSweepCount": 42,
     "reconstructedEvidenceCount": 0,
-    "usableEvidenceCount": 41,
-    "maxDecisionStrength": 34
+    "usableEvidenceCount": 42,
+    "maxDecisionStrength": 44
   },
   "groundTruth": {
     "registryVersion": 1,
@@ -2075,15 +2098,15 @@
     ],
     "defaultMetrics": {
       "eventCount": 4,
-      "signalCount": 30,
+      "signalCount": 31,
       "detectedEvents": 0,
       "missedEvents": 4,
       "truePositiveSignals": 0,
-      "falsePositiveSignals": 30,
+      "falsePositiveSignals": 31,
       "precision": 0,
       "recall": 0,
       "missRate": 100,
-      "falsePositiveRate": 32.26,
+      "falsePositiveRate": 32.98,
       "medianLeadMinutes": null,
       "lookbackMinutes": 1440,
       "postEventGraceMinutes": 60,
@@ -2134,7 +2157,7 @@
   "coverage": {
     "mode": "HYBRID_EXACT_AND_COMPATIBILITY_REPLAY",
     "exactHistoricalTimelineAvailable": true,
-    "exactSweepCount": 41,
+    "exactSweepCount": 42,
     "note": "New sweeps use exact archived decision evidence. Older periods fall back to compatibility reconstruction from history.json. Ground-truth metrics remain coverage-sensitive for events that predate the exact archive."
   }
 }
