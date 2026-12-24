@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-24_133541__2026-12-24T13:36:43.491Z",
-  "snapshotId": "2026-12-24_133541",
+  "id": "2026-12-24_143601__2026-12-24T14:37:03.185Z",
+  "snapshotId": "2026-12-24_143601",
   "totalFiles": 84,
   "added": 0,
   "changed": 0,
@@ -8,15 +8,15 @@
   "movementPct": 0,
   "addedPct": 0,
   "changedPct": 0,
-  "rawScore": 0,
+  "rawScore": 25,
   "rawActivationProbability": 0,
   "movementPercent": 0,
   "addedPercent": 0,
   "changedPercent": 0,
-  "scorePercent": 0,
+  "scorePercent": 70.75,
   "activationProbability": 0,
-  "score": 0,
-  "intensityClass": "LOW",
+  "score": 25,
+  "intensityClass": "MEDIUM",
   "overdrive": false,
   "portalArmed": false,
   "launchImminent": false,
@@ -24,7 +24,7 @@
   "backendSignals": [],
   "patternScore": 0,
   "patterns": [],
-  "level": "LOW",
+  "level": "MEDIUM",
   "significance": "NONE",
   "rarityScore": 0,
   "focusAreas": [],
@@ -36,19 +36,24 @@
   "summary": "No changes detected across 84 analyzed files.",
   "note": "No strong signals at this time.",
   "changedFiles": [],
-  "generatedAt": "2026-12-24T13:36:43.491Z",
-  "trend": 0,
-  "trendDirection": "FLAT",
+  "generatedAt": "2026-12-24T14:37:03.185Z",
+  "trend": -51.2,
+  "trendDirection": "DOWN",
   "breakdown": {
     "frontend": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 40,
+      "weighted": 14,
+      "hits": [
+        "auth_flow",
+        "api_surface"
+      ]
     },
     "infra": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 20,
+      "weighted": 5,
+      "hits": [
+        "auth_api"
+      ]
     },
     "rewards": {
       "raw": 0,
@@ -65,8 +70,8 @@
       "hits": []
     },
     "patternBoost": 0,
-    "weightedBoost": 0,
-    "discoveryApiCount": 0,
+    "weightedBoost": 6,
+    "discoveryApiCount": 20,
     "discoveryKeywordCount": 0,
     "backendSignalCount": 0
   },
@@ -140,12 +145,17 @@
     "activationCluster": false
   },
   "advancedSignals": {
-    "frontend": [],
-    "infra": [],
+    "frontend": [
+      "auth_flow",
+      "api_surface"
+    ],
+    "infra": [
+      "auth_api"
+    ],
     "rewards": [],
     "behavior": [],
-    "frontendScore": 0,
-    "infraScore": 0,
+    "frontendScore": 40,
+    "infraScore": 20,
     "rewardsScore": 0,
     "behaviorScore": 0,
     "movementPct": 0,
@@ -162,14 +172,14 @@
     "hasEnabledState": false,
     "hasRewardLogic": false,
     "hasRewardActivation": false,
-    "hasAuthSignals": false,
+    "hasAuthSignals": true,
     "hasClaimSignal": false,
     "hasEligibilitySignal": false,
     "hasActiveSignal": false,
-    "hasApiSurface": false,
+    "hasApiSurface": true,
     "hasClaimApi": false,
     "hasRewardApi": false,
-    "hasAuthApi": false,
+    "hasAuthApi": true,
     "hasAccountApi": false,
     "hasEligibleTrue": false,
     "hasCanClaimTrue": false,
@@ -181,7 +191,7 @@
   },
   "evidenceCorrelation": {
     "apiResponseDrift": false,
-    "newApiRoute": false,
+    "newApiRoute": true,
     "newLiveApiRoute": false,
     "backendSignal": false,
     "criticalKeyword": false,
@@ -193,10 +203,10 @@
     "rewardActivity": false,
     "externalClaimTransfer": false,
     "newRecipient": false,
-    "evidenceCount": 0,
-    "domainCount": 0,
+    "evidenceCount": 1,
+    "domainCount": 1,
     "domains": {
-      "api": false,
+      "api": true,
       "backend": false,
       "semantic": false,
       "webSurface": false,
@@ -204,10 +214,10 @@
       "distributor": false,
       "recipients": false
     },
-    "score": 0,
-    "level": "NONE",
+    "score": 12,
+    "level": "LOW",
     "componentScores": {
-      "api": 0,
+      "api": 12,
       "backend": 0,
       "semantic": 0,
       "webSurface": 0,
@@ -221,24 +231,24 @@
     "semanticClassification": "SEMANTICALLY_STABLE",
     "newExternalTransfers": 0,
     "newExternalRecipients": 0,
-    "classification": "NONE"
+    "classification": "ISOLATED"
   },
   "temporalCorrelation": {
     "windowMinutes": 60,
     "domainCount": 1,
     "sequence": [
-      "webSurface"
+      "api"
     ],
     "events": [
       {
-        "domain": "webSurface",
-        "seenAt": "2026-12-24T12:37:12.201Z",
-        "source": "history",
+        "domain": "api",
+        "seenAt": "2026-12-24T14:37:03.185Z",
+        "source": "current",
         "detail": null
       }
     ],
-    "firstSeenAt": "2026-12-24T12:37:12.201Z",
-    "lastSeenAt": "2026-12-24T12:37:12.201Z",
+    "firstSeenAt": "2026-12-24T14:37:03.185Z",
+    "lastSeenAt": "2026-12-24T14:37:03.185Z",
     "spanMinutes": 0,
     "observedSequencePattern": null,
     "classification": "NONE",
@@ -554,15 +564,65 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-24_123605",
+      "baselineSnapshotId": "2026-12-24_133541",
       "status": "DRIFT",
-      "newSurfaceCount": 7,
-      "missingSurfaceCount": 7,
+      "newSurfaceCount": 6,
+      "missingSurfaceCount": 6,
       "newHostCount": 0,
       "missingHostCount": 0,
       "newHosts": [],
       "missingHosts": [],
       "newSurfaces": [
+        {
+          "url": "https://pbs.twimg.com/profile_images/1819817597782618112/Gmlt25JA_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1755364384694476800/4H0veExI_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1663171632272121857/kSZN7lXW_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1768975249922469888/4yrZcezk_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1841147822638329859/2Mcc07Hs_normal.png",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1795262959314219008/ZAYeaLPV_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        }
+      ],
+      "missingSurfaces": [
         {
           "url": "https://pbs.twimg.com/profile_images/1818375222644391936/3NwGyZOd_normal.jpg",
           "origin": "https://pbs.twimg.com",
@@ -573,14 +633,6 @@
         },
         {
           "url": "https://pbs.twimg.com/profile_images/1753969336115666944/gTy0UJdb_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1792657233911631872/TR1vKYPp_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -619,64 +671,6 @@
           "method": "GET",
           "resourceType": "image"
         }
-      ],
-      "missingSurfaces": [
-        {
-          "url": "https://pbs.twimg.com/profile_images/1820302701986537472/waUnahah_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1753285300196171776/7lpjSIst_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1791821166631424000/0iVg-ZiO_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1814199471942639617/VP5NuFF9_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1759670067011223552/Kz-_ErvY_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1827792357862821888/Vipmw_d1_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1812890159114797057/NwkWVdPQ_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        }
       ]
     }
   },
@@ -692,15 +686,28 @@
     "apiResponseCount": 22,
     "firstPartyApiCount": 6
   },
+  "buildCalibration": {
+    "version": 1,
+    "mode": "NO_SEMANTIC_DELTA",
+    "rawChangedFileCount": 0,
+    "firstPartyScriptChanges": 0,
+    "scoringFiles": [],
+    "scoringMovementPct": 0,
+    "novelKeywords": [],
+    "excludedKeywordCount": 30,
+    "interpretation": "Raw deployment movement is retained; only comparable first-party script vocabulary deltas may contribute activation strings. Semantic flag and route evidence is independent.",
+    "snapshotId": "2026-12-24_143601",
+    "rawMovementPct": 0
+  },
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-24_133541",
+    "snapshotId": "2026-12-24_143601",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-24T13:35:43.984Z",
+    "asOf": "2026-12-24T14:36:02.821Z",
     "retentionHours": 24,
     "maxItems": 2400,
     "partial": true,
@@ -725,7 +732,7 @@
       {
         "kind": "mining",
         "label": "Mining",
-        "reportedCount": 96,
+        "reportedCount": 135,
         "available": true
       },
       {
@@ -760,6 +767,15 @@
       }
     ],
     "categoryDeltas": [],
+    "telemetryHealth": {
+      "state": "PARTIAL",
+      "consecutiveSweeps": 1,
+      "comparableCounts": false,
+      "unavailableCategories": [
+        "rewards"
+      ],
+      "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
+    },
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
@@ -770,22 +786,43 @@
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 12,
+      "dynamicAccountLinksExcluded": 10,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
     "interpretation": "Reported rolling-window counters and visible feed rows, not unique users, confirmed payments, executable functions or launch evidence.",
-    "activityOnly": true
+    "activityOnly": false
   },
   "discovery": {
-    "checkedAt": "2026-12-24T13:36:01.941Z",
-    "sourceSnapshotId": "2026-12-24_133541",
-    "snapshotDir": "2026-12-24_133541",
-    "newUnknownChange": false,
+    "checkedAt": "2026-12-24T14:36:21.463Z",
+    "sourceSnapshotId": "2026-12-24_143601",
+    "snapshotDir": "2026-12-24_143601",
+    "newUnknownChange": true,
     "keyFunctionCandidate": null,
     "newLabels": [],
     "newRoutes": [],
-    "newApiRoutes": [],
+    "newApiRoutes": [
+      "/api/aqua/attribution/prepare",
+      "/api/aqua/attribution/proof",
+      "/api/aqua/attribution/submit",
+      "/api/aqua/uniswap/tokens",
+      "/api/auth/signin",
+      "/api/broadcast",
+      "/api/chat",
+      "/api/chat/health",
+      "/api/geoff/operation",
+      "/api/geoff/pair",
+      "/api/geoff/plan",
+      "/api/geoff/thinking-title",
+      "/api/geoff/tx",
+      "/api/geoff/tx/send",
+      "/api/geoff/upload",
+      "/api/human",
+      "/api/max",
+      "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
+      "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
+      "/api/media"
+    ],
     "newLiveApiRoutes": [],
     "newKeywords": [],
     "criticalKeywords": [],
@@ -796,7 +833,7 @@
     }
   },
   "whyItMatters": "",
-  "alphaScore": 0,
+  "alphaScore": 22,
   "alphaClass": "NOISE",
   "triggerState": "IDLE",
   "suggestedAction": "Ignore noise and continue baseline monitoring.",
@@ -805,8 +842,8 @@
   "eventType": "NOISE",
   "signalRegime": "NOISE DISGUISED AS SIGNAL",
   "signalFusion": "UNCLASSIFIED SIGNAL MIX",
-  "priority": "LOW",
+  "priority": "MEDIUM",
   "eta": "unknown",
-  "signature": "LOW::0::::",
-  "alertSignature": "f0c184b60154c177bdd0b20d65914ab31f8abe0ea067ccbc883f82d4adf64c92"
+  "signature": "MEDIUM::25::::",
+  "alertSignature": "f7e05fe062e58d7f8d6e845687ff1914a7e72596ebd8348a70eba4d6d6c093c7"
 }

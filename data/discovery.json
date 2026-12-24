@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-24T13:36:01.941Z",
-  "sourceSnapshotId": "2026-12-24_133541",
-  "snapshotDir": "2026-12-24_133541",
-  "newUnknownChange": false,
-  "keyFunctionCandidate": null,
+  "checkedAt": "2026-12-24T14:36:21.463Z",
+  "sourceSnapshotId": "2026-12-24_143601",
+  "snapshotDir": "2026-12-24_143601",
+  "newUnknownChange": true,
+  "keyFunctionCandidate": "critical:claim",
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-24_133541",
+    "snapshotId": "2026-12-24_143601",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-24T13:35:43.984Z",
+    "asOf": "2026-12-24T14:36:02.821Z",
     "retentionHours": 24,
     "maxItems": 2400,
     "partial": true,
@@ -37,7 +37,7 @@
       {
         "kind": "mining",
         "label": "Mining",
-        "reportedCount": 96,
+        "reportedCount": 135,
         "available": true
       },
       {
@@ -72,6 +72,15 @@
       }
     ],
     "categoryDeltas": [],
+    "telemetryHealth": {
+      "state": "PARTIAL",
+      "consecutiveSweeps": 1,
+      "comparableCounts": false,
+      "unavailableCategories": [
+        "rewards"
+      ],
+      "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
+    },
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
@@ -82,7 +91,7 @@
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 12,
+      "dynamicAccountLinksExcluded": 10,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
@@ -90,9 +99,35 @@
   },
   "newLabels": [],
   "newRoutes": [],
-  "newApiRoutes": [],
+  "newApiRoutes": [
+    "/api/aqua/attribution/prepare",
+    "/api/aqua/attribution/proof",
+    "/api/aqua/attribution/submit",
+    "/api/aqua/uniswap/tokens",
+    "/api/auth/signin",
+    "/api/broadcast",
+    "/api/chat",
+    "/api/chat/health",
+    "/api/geoff/operation",
+    "/api/geoff/pair",
+    "/api/geoff/plan",
+    "/api/geoff/thinking-title",
+    "/api/geoff/tx",
+    "/api/geoff/tx/send",
+    "/api/geoff/upload",
+    "/api/human",
+    "/api/max",
+    "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
+    "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
+    "/api/media"
+  ],
   "newKeywords": [],
-  "criticalKeywords": [],
+  "criticalKeywords": [
+    "claim",
+    "isenabled",
+    "airdrop",
+    "portal"
+  ],
   "observedLabels": [
     "search",
     "connect",
@@ -132,17 +167,98 @@
   ],
   "newLiveApiRoutes": [],
   "declaredApiRoutes": [
-    "/api/aqua"
+    "/api/aqua",
+    "/api/aqua/attribution/prepare",
+    "/api/aqua/attribution/proof",
+    "/api/aqua/attribution/submit",
+    "/api/aqua/uniswap/tokens",
+    "/api/auth/signin",
+    "/api/broadcast",
+    "/api/chat",
+    "/api/chat/health",
+    "/api/geoff/operation",
+    "/api/geoff/pair",
+    "/api/geoff/plan",
+    "/api/geoff/thinking-title",
+    "/api/geoff/tx",
+    "/api/geoff/tx/send",
+    "/api/geoff/upload",
+    "/api/human",
+    "/api/max",
+    "/api/max/search",
+    "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
+    "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
+    "/api/media",
+    "/api/promotions",
+    "/api/proxy-audio",
+    "/api/solana/luck",
+    "/api/solana/mining/session",
+    "/api/user/checkin",
+    "/api/user/self",
+    "/api/version",
+    "/api/wagmiprovider"
   ],
   "declaredOnlyApiRoutes": [
-    "/api/aqua"
+    "/api/aqua",
+    "/api/aqua/attribution/prepare",
+    "/api/aqua/attribution/proof",
+    "/api/aqua/attribution/submit",
+    "/api/aqua/uniswap/tokens",
+    "/api/auth/signin",
+    "/api/broadcast",
+    "/api/chat",
+    "/api/chat/health",
+    "/api/geoff/operation",
+    "/api/geoff/pair",
+    "/api/geoff/plan",
+    "/api/geoff/thinking-title",
+    "/api/geoff/tx",
+    "/api/geoff/tx/send",
+    "/api/geoff/upload",
+    "/api/human",
+    "/api/max",
+    "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
+    "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
+    "/api/media",
+    "/api/proxy-audio",
+    "/api/solana/luck",
+    "/api/solana/mining/session",
+    "/api/user/checkin",
+    "/api/user/self",
+    "/api/wagmiprovider"
   ],
   "observedApiRoutes": [
     "/api/aqua",
-    "/api/version",
+    "/api/aqua/attribution/prepare",
+    "/api/aqua/attribution/proof",
+    "/api/aqua/attribution/submit",
+    "/api/aqua/uniswap/tokens",
+    "/api/auth/signin",
+    "/api/broadcast",
+    "/api/chat",
+    "/api/chat/health",
+    "/api/geoff/operation",
+    "/api/geoff/pair",
+    "/api/geoff/plan",
+    "/api/geoff/thinking-title",
+    "/api/geoff/tx",
+    "/api/geoff/tx/send",
+    "/api/geoff/upload",
+    "/api/human",
+    "/api/max",
     "/api/max/search",
-    "/api/auth/session",
-    "/api/promotions"
+    "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
+    "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
+    "/api/media",
+    "/api/promotions",
+    "/api/proxy-audio",
+    "/api/solana/luck",
+    "/api/solana/mining/session",
+    "/api/user/checkin",
+    "/api/user/self",
+    "/api/version",
+    "/api/wagmiprovider",
+    "/api/auth/session"
   ],
   "observedApiSchemas": {
     "/api/version": {
@@ -199,7 +315,7 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3017,
+      "size": 3153,
       "status": 200
     },
     "/api/auth/session": {
@@ -241,7 +357,9 @@
     "receive"
   ],
   "observedCriticalKeywords": [
+    "claim",
     "active",
+    "isenabled",
     "enabled",
     "disabled",
     "wallet",
@@ -252,24 +370,26 @@
     "verifysignature",
     "nonce",
     "reward",
-    "rewards"
+    "rewards",
+    "airdrop",
+    "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-24_123605",
+    "previousSnapshotId": "2026-12-24_133541",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
-      "apiRoutes": 0,
+      "apiRoutes": 26,
       "liveApiRoutes": 0,
       "keywords": 0,
-      "criticalKeywords": 0
+      "criticalKeywords": 4
     },
     "observedCounts": {
       "labels": 18,
       "routes": 9,
-      "apiRoutes": 5,
+      "apiRoutes": 31,
       "keywords": 12,
-      "criticalKeywords": 12
+      "criticalKeywords": 16
     }
   }
 }
