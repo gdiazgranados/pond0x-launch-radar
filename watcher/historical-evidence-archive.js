@@ -118,6 +118,7 @@ function buildEntry({ latest, timeline, decision, chain, recipients, routeApi })
       unlockedFlags: arr(latest?.featureActivationEvidence?.unlockedFlags),
       activatedRoutes: arr(latest?.featureActivationEvidence?.activatedRoutes),
     },
+    buildCalibration: latest?.snapshotId === snapshotId && latest?.buildCalibration?.snapshotId === snapshotId ? latest.buildCalibration : null,
     // Score-neutral aggregate; do not archive user profile identities or raw feed items.
     portalActivity: latest?.portalActivity?.snapshotId === snapshotId
       ? latest.portalActivity : null,

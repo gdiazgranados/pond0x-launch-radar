@@ -35,6 +35,7 @@ export function PortalActivityPanel({ activity }: { activity?: PortalActivity | 
               </div>
             ))}
           </div>
+          {activity.telemetryHealth && <p className="mt-3 text-xs text-amber-200">Telemetry coverage: {activity.telemetryHealth.state.replaceAll("_"," ")} · {activity.telemetryHealth.consecutiveSweeps} consecutive sweep(s). {activity.telemetryHealth.comparableCounts ? "Comparable rolling window" : "Count deltas unavailable"}. Unavailable does not mean zero.</p>}
           {activity.activityOnly && <p className="mt-3 text-xs text-cyan-200">Activity only · no scoring activation evidence in this sweep.</p>}
           {activity.asOf && <p className="mt-4 text-xs text-slate-400">Feed as of {activity.asOf.replace("T", " ").replace(/\.\d+Z$/, " UTC")}{activity.retentionHours != null ? ` · ${activity.retentionHours}h rolling window` : ""}{activity.partial === true ? " · Partial" : ""}</p>}
           {activity.categories.length > 0 && (
@@ -44,10 +45,10 @@ export function PortalActivityPanel({ activity }: { activity?: PortalActivity | 
                 return (
                   <div key={category.kind} className="rounded-xl border border-white/10 p-3">
                     <p className="text-xs font-medium text-slate-300">{category.label || category.kind}</p>
-                    <p className="mt-1 text-xl tabular-nums text-slate-100">{category.available !== false && category.reportedCount != null ? numberFormat.format(category.reportedCount) : "—"}</p>
+                    <p className="mt-1 text-xl tabular-nums text-slate-100">{category.available === true && category.reportedCount != null ? numberFormat.format(category.reportedCount) : "—"}</p>
                     <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-400">
                       {category.available === false ? "Unavailable" : category.available === true ? "Listed" : "Availability unknown"}
-                      {category.available !== false && delta != null && delta !== 0 && <span className="text-cyan-200">{delta > 0 ? "+" : ""}{delta} vs capture</span>}
+                      {category.available === true && delta != null && delta !== 0 && <span className="text-cyan-200">{delta > 0 ? "+" : ""}{delta} vs capture</span>}
                       {activity.newlyObservedCategories.includes(category.kind) && <span className="text-amber-300">New category · review</span>}
                     </div>
                   </div>

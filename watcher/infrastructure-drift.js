@@ -5,6 +5,7 @@ const path = require("node:path");
 const { PUBLIC_ROUTES, summarizeRoute, buildReport, normalizeFlatPeerTraffic } = require("./lib/infrastructure-drift");
 
 const { normalizeValidProgress } = require("./lib/public-mining-progress");
+const { buildRuntimeConvergence } = require("./lib/runtime-convergence");
 const { captureBlockengine } = require("./lib/blockengine-capture");
 const { createMinerObserver, buildMinerVersionMonitor } = require("./lib/miner-version-monitor");
 
@@ -83,6 +84,7 @@ async function main() {
   try { chain = JSON.parse(await fs.readFile(CHAIN_PATH, "utf8")); } catch {}
   const report = buildReport({ routes, previous, observatory, chain });
   report.blockengineCapture = await captureBlockengine(previous?.blockengineCapture);
+  report.runtimeConvergence = buildRuntimeConvergence(report);
   report.minerVersionMonitor = buildMinerVersionMonitor({route:routes.find(r=>r.route==="/mining"), capture:minerCapture, previous:previous?.minerVersionMonitor, checkedAt:report.checkedAt});
   await fs.mkdir(path.dirname(REPORT_PATH), { recursive: true });
   const temp = REPORT_PATH + ".tmp";

@@ -332,6 +332,7 @@ export type PortalActivity = {
   newlyObservedCategories: string[]
   categories: { kind: string; label: string | null; reportedCount: number | null; available: boolean | null }[]
   categoryDeltas: { kind: string; delta: number }[]
+  telemetryHealth?: {state: string; consecutiveSweeps: number; comparableCounts: boolean; unavailableCategories: string[]; interpretation: string}
   visibleRows: number
   visibleKinds: Record<string, number>
   capturedItemCount: number | null
@@ -340,6 +341,7 @@ export type PortalActivity = {
 
 export type RadarData = {
   portalActivity?: PortalActivity | null
+  buildCalibration?: {mode: string; rawChangedFileCount: number; firstPartyScriptChanges: number; scoringMovementPct: number; rawMovementPct: number; novelKeywords: string[]; excludedKeywordCount: number; interpretation: string}
   id: string
   snapshotId?: string
 

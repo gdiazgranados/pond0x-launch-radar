@@ -1,0 +1,13 @@
+# December 24 consolidated calibration
+
+## Scope
+Prepared on top of main including PR #127 (Mining Session Lifecycle), not a new deployment. Keep GitHub's normal quality gate and Vercel production-only branch settings. No schema migration, dependency change, new user/wallet action or new upstream requests. Do not tune decision thresholds automatically.
+
+- Build Intelligence: preserve raw movement and semantic score; compare first-party JavaScript vocabulary globally between healthy captures with source manifests. Third-party assets and CSS do not enter activation strings. Structural-only semantic snapshots cannot re-award build movement or stale keywords. New visible text, live routes, backend deltas, feature-flag/route transitions and independent on-chain signals remain separately evaluated. Neither a build hash nor a version stamp proves feature activation. Normalized scoring movement differs from physical asset movement.
+- Visible discovery: exclude script/style/template/noscript/comment payloads before evaluating markup; use first-party JavaScript for declarations, not arbitrary third-party bundles. A real rendered timer is not globally blacklisted.
+- Portal Activity: distinguish partial, complete, missing and unknown coverage; unavailable categories cannot appear as zero or contribute rolling-window deltas. Count repeated coverage states by consecutive snapshot, not runs.
+- Runtime Convergence: reuse the existing bounded Observatory, Blockengine and distributor aggregates. Require a <=30-second observation gap for claim/queue coincidence. A matched queue order is not a matched mining claim. Settlement remains unverified without direct mapping and chain evidence. All runtime convergence categories are score-neutral.
+- Historical regression: keep 11 archived UTC snapshot summaries and the last bounded runtime aggregate from 2026-12-24. Three raw scores of 114/109/114 had structural semantic scores of 14/9/10.5, no semantic or activation component. The archived-summary regression exercises the gate and base scorer with existing vocabulary as a stress case, not a complete replay of original asset bodies. React fragment `a&&2e3` was part of a script, not a timer rule. No historical result is rewritten or labeled as a confirmed launch/non-launch.
+
+## Release criterion
+Run existing complete CI tests and production build on the single review branch. Merge once only after CI succeeds and Vercel quota can accept the production deployment. Verify production commit, fresh radar-data and runtime UI after next scheduled sweep. Upstream Observatory lifecycle timing remains separately dependent on its existing release.
