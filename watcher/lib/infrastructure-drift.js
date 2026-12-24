@@ -1,5 +1,6 @@
 "use strict";
 const { freshProgress, progressHistory }=require("./public-mining-progress");
+const { buildMiningSessionLifecycle } = require("./mining-session-lifecycle");
 const { buildNetworkIntelligence } = require("./network-intelligence");
 
 // Retain only protocol, host, and route template; never query strings, credentials,
@@ -126,7 +127,7 @@ function buildReport({ routes, previous, observatory, chain, checkedAt = new Dat
   return {
     schemaVersion: 1, checkedAt, status, baselineAt: previous?.checkedAt || null,
     scope: "Unauthenticated public route observations; changes are not proof of infrastructure or contract migration.",
-    routes, chainContext, networkIntelligence: buildNetworkIntelligence({observatory,peers,chain,previous,checkedAt}), peerTrafficHistory: peers.history, publicMiningProgressHistory: progressHistory(previous?.publicMiningProgressHistory,observatory,checkedAt), legacyRoutes: LEGACY_ROUTES, changes: observedChanges,
+    routes, chainContext, miningSessionLifecycle:buildMiningSessionLifecycle({progress,observedAt:observatory?.generatedAt,checkedAt,previous:previous?.miningSessionLifecycle}), networkIntelligence: buildNetworkIntelligence({observatory,peers,chain,previous,checkedAt}), peerTrafficHistory: peers.history, publicMiningProgressHistory: progressHistory(previous?.publicMiningProgressHistory,observatory,checkedAt), legacyRoutes: LEGACY_ROUTES, changes: observedChanges,
     miningCoverage: { state: coverageState, consecutiveSilentSweeps: silentSamples, reasons,
       observatory: observatory ? {
         status: observatory.status, subscriptionConfirmed: observatory.subscriptionConfirmed === true,

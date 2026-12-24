@@ -1,3 +1,4 @@
+import { MiningSessionLifecyclePanel, type MiningSessionLifecycle } from "./MiningSessionLifecyclePanel"
 import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
 import { MinerVersionPanel, type MinerVersionMonitor } from "./MinerVersionPanel"
 
@@ -21,6 +22,7 @@ export type InfrastructureReport = {
   peerTrafficHistory?: PeerTrafficPoint[]
   publicMiningProgressHistory?: MiningHistoryPoint[]
   networkIntelligence?: NetworkIntelligence
+  miningSessionLifecycle?: MiningSessionLifecycle
   miningCoverage: { state: string; consecutiveSilentSweeps: number; reasons: string[]; observatory?: { visibility?: string | null; flatPeerTraffic?: PeerTrafficPoint | null } | null }
   alertCandidates: {type: string; severity: string; route?: string}[]
 }
@@ -83,6 +85,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         {capture.lastDlnMatch?.matches.filter(m=>m.status==="matched").map((m,i)=><p key={i} className="mt-1 text-xs text-cyan-300">DLN API · {m.source==="1"?"Ethereum":"Solana"} → {m.destination==="1"?"Ethereum":"Solana"} · requested asset: {dlAssetLabel[m.token??"other"]??"Unknown"} · {m.state??"unknown state"} · destination reference {m.destinationReference?"present":"not established"}</p>)}
         <p className="mt-2 text-xs text-slate-400">Hourly bounded samples, not continuous monitoring. Empty or unavailable does not establish absence of mining or rewards. API matches do not prove on-chain finality or a mining payout.</p>
       </div>}
+      <MiningSessionLifecyclePanel report={report.miningSessionLifecycle} stale={!!stale}/>
       {report.networkIntelligence && <NetworkIntelligencePanel data={report.networkIntelligence} stale={!!stale}/> }
       {report.chainContext && <p className="mt-3 text-xs text-slate-400">On-chain context: {report.chainContext.status} · {report.chainContext.activityState}. {report.chainContext.relationship}</p>}
       {report.miningCoverage.reasons.map(reason => <p key={reason} className="mt-2 text-sm text-amber-300">{reason}</p>)}

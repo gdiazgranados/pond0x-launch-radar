@@ -1,5 +1,6 @@
 "use strict";
 // Strictly retain bounded aggregate counts from the public Observatory, not raw IDs.
+const {normalizeLifecycle}=require("./mining-session-lifecycle");
 const count=n=>Number.isSafeInteger(n)&&n>=0&&n<=256;
 const fields=["examined","validFrames","malformedValidFrames","runningWithReward","runningWithoutReward","joining","joiningWithReward","claiming","expired","otherStatus","sidFrames","sigFrames","bothIdFrames","noIdFrames","sidGroups","sigOnlyGroups","sidRunningClaimGroups","sigOnlyRunningClaimGroups"];
 function normalizeValidProgress(raw){
@@ -18,7 +19,7 @@ function normalizeValidProgress(raw){
    const v=cor.valueOnly,names=["matchedTuples","ambiguousTuples","mutualPairs","repeatedPositiveRewardPairs","conflictingPairs"];
    if(names.every(k=>count(v[k]))&&v.matchedTuples+v.ambiguousTuples<=p.validFrames&&v.mutualPairs+v.conflictingPairs<=v.matchedTuples&&v.repeatedPositiveRewardPairs<=v.mutualPairs&&(!cor.incomplete||v.mutualPairs===0))correlation.valueOnly=Object.fromEntries(names.map(k=>[k,v[k]]));
  }
- return {version:1,...p,overflow:raw.overflow,correlation};
+ return {version:1,...p,overflow:raw.overflow,correlation,lifecycle:normalizeLifecycle(raw.lifecycle,{...p,overflow:raw.overflow})};
 }
 function freshProgress(obs,checkedAt){
  const age=Date.parse(checkedAt)-Date.parse(obs?.generatedAt||"");
