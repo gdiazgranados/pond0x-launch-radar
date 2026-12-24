@@ -1,5 +1,9 @@
 const fs = require("fs-extra");
 const path = require("path");
+const {
+  firstPartyResponse, isActivationApi, isDynamicAccountRoute,
+  extractActivationApiRoutes, isolateActivityMarkup, observePortalActivity,
+} = require("./lib/portal-activity");
 
 const knownSurfaceFile = path.join(__dirname, "known-surface.json");
 const outputFile = path.join(__dirname, "..", "public", "data", "discovery.json");
@@ -123,6 +127,7 @@ function extractRoutesFromHtml(html) {
     if (href.startsWith("tel:")) continue;
 
     if (!href.startsWith("/")) href = `/${href}`;
+    if (isDynamicAccountRoute(href)) continue;
 
     if (href.startsWith("/_next/")) continue;
     if (href.startsWith("/static/")) continue;
@@ -154,30 +159,7 @@ function extractRoutesFromHtml(html) {
 }
 
 function extractApiRoutesFromText(text) {
-  const routes = new Set();
-  const source = String(text || "");
-
-  const patterns = [
-    /\/api\/[a-z0-9/_-]+/gi,
-    /https?:\/\/[^"'`\s]+\/api\/[a-z0-9/_-]+/gi,
-    /["'`]\/[a-z0-9/_-]*(claim|reward|rewards|account|auth|verify|wallet|portal|airdrop|payout|eligible|user|nonce)[a-z0-9/_-]*["'`]/gi,
-  ];
-
-  for (const regex of patterns) {
-    const matches = source.match(regex) || [];
-
-    for (const m of matches) {
-      routes.add(
-        String(m)
-          .replace(/^["'`]/, "")
-          .replace(/["'`]$/, "")
-          .toLowerCase()
-          .trim()
-      );
-    }
-  }
-
-  return [...routes].sort();
+  return extractActivationApiRoutes(text);
 }
 
 function extractKeywordCandidates(labels) {
@@ -278,7 +260,7 @@ function isNoisyDynamicLabel(value) {
 
   // Relative-time UI text.
   if (
-    /^(just now|\d+\s*(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)\s*ago)$/.test(
+    /^(just now|\d+\s*(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours)(?:\s*ago)?)$/.test(
       normalized
     )
   ) {
@@ -329,6 +311,7 @@ async function readSnapshotTextFiles(snapshotDir) {
       html: "",
       jsText: "",
       apiText: "",
+      apiEntries: [],
     };
   }
 
@@ -338,6 +321,7 @@ async function readSnapshotTextFiles(snapshotDir) {
 
   let html = "";
   let apiText = "";
+  let apiEntries = [];
   let jsText = "";
 
   if (await fs.pathExists(htmlFile)) {
@@ -348,27 +332,9 @@ async function readSnapshotTextFiles(snapshotDir) {
     try {
       const apiJson = await fs.readJson(apiFile);
 
-      const firstPartyApi = Array.isArray(apiJson)
-        ? apiJson.filter((entry) => {
-            if (entry?.sourceClass === "FIRST_PARTY") {
-              return true;
-            }
-
-            // Backward compatibility for snapshots created before
-            // explicit source attribution was added.
-            if (!entry?.sourceClass && entry?.url) {
-              try {
-                return new URL(entry.url).hostname === "www.pond0x.com";
-              } catch {
-                return false;
-              }
-            }
-
-            return false;
-          })
-        : [];
-
-      apiText = JSON.stringify(firstPartyApi);
+      apiEntries = Array.isArray(apiJson) ? apiJson.filter(firstPartyResponse) : [];
+      // Activity feed metadata and payload are observations, not activation strings.
+      apiText = JSON.stringify(apiEntries.filter(entry => isActivationApi(entry.url)));
     } catch {
       apiText = "";
     }
@@ -401,6 +367,7 @@ async function readSnapshotTextFiles(snapshotDir) {
     html,
     jsText,
     apiText,
+    apiEntries,
   };
 }
 
@@ -429,31 +396,7 @@ async function readFirstPartyApiSchemas(
     const schemas = {};
 
     for (const entry of apiJson) {
-      let isFirstParty = false;
-
-      if (
-        entry?.sourceClass === "FIRST_PARTY"
-      ) {
-        isFirstParty = true;
-      } else if (
-        !entry?.sourceClass &&
-        entry?.url
-      ) {
-        try {
-          isFirstParty =
-            new URL(entry.url).hostname ===
-            "www.pond0x.com";
-        } catch {
-          isFirstParty = false;
-        }
-      }
-
-      if (
-        !isFirstParty ||
-        !entry?.url
-      ) {
-        continue;
-      }
+      if (!firstPartyResponse(entry)) continue;
 
       let route;
 
@@ -463,6 +406,8 @@ async function readFirstPartyApiSchemas(
       } catch {
         continue;
       }
+
+      if (!isActivationApi(route)) continue;
 
       schemas[route] = {
         schemaFingerprint:
@@ -530,7 +475,9 @@ async function main() {
     html,
     jsText,
     apiText,
+    apiEntries,
   } = await readSnapshotTextFiles(snapshotDir);
+  const activationHtml = isolateActivityMarkup(html).cleaned;
 
   const observedApiSchemas =
   await readFirstPartyApiSchemas(
@@ -538,7 +485,7 @@ async function main() {
   );
 
   const declaredText = [
-    html,
+    activationHtml,
     jsText,
   ].join("\n\n");
 
@@ -550,54 +497,20 @@ async function main() {
   const declaredApiRoutes =
     extractApiRoutesFromText(declaredText);
 
-  let liveApiRoutes = [];
-
-  try {
-    const apiFile = path.join(snapshotDir, "api.json");
-    const apiJson = await fs.readJson(apiFile);
-
-    liveApiRoutes = Array.isArray(apiJson)
-      ? uniqueClean(
-          apiJson
-            .filter((entry) => {
-              if (entry?.sourceClass === "FIRST_PARTY") {
-                return true;
-              }
-
-              if (!entry?.sourceClass && entry?.url) {
-                try {
-                  return new URL(entry.url).hostname === "www.pond0x.com";
-                } catch {
-                  return false;
-                }
-              }
-
-              return false;
-            })
-            .map((entry) => {
-              try {
-                return new URL(entry.url).pathname;
-              } catch {
-                return null;
-              }
-            })
-            .filter(Boolean)
-        )
-      : [];
-  } catch {
-    liveApiRoutes = [];
-  }
+  const liveApiRoutes = uniqueClean(apiEntries.map(entry => {
+    try { return new URL(entry.url).pathname; } catch { return null; }
+  }).filter(isActivationApi));
 
   const labelsFromHtml =
-    extractVisibleLabelsFromHtml(html);
+    extractVisibleLabelsFromHtml(activationHtml);
 
   const routesFromHtml =
-    extractRoutesFromHtml(html);
+    extractRoutesFromHtml(activationHtml);
 
   const apiRoutes = uniqueClean([
     ...declaredApiRoutes,
     ...liveApiRoutes,
-  ]);
+  ]).filter(isActivationApi);
 
   const keywordCandidates =
     extractKeywordCandidates(labelsFromHtml).filter(
@@ -617,6 +530,21 @@ async function main() {
       previousDiscovery = {};
     }
   }
+
+  const portalActivity = observePortalActivity({
+    html,
+    entries: apiEntries,
+    previous: previousDiscovery.portalActivity || null,
+    snapshotId: snapshotDir ? path.basename(snapshotDir) : null,
+    readBody(entry) {
+      if (!snapshotDir || !entry.file) return null;
+      const fullPath = path.resolve(snapshotDir, entry.file);
+      const root = path.resolve(snapshotDir);
+      if (!fullPath.startsWith(root + path.sep) || !fs.existsSync(fullPath)) return null;
+      if (fs.statSync(fullPath).size > 2 * 1024 * 1024) return null;
+      return fs.readFileSync(fullPath, "utf8");
+    },
+  });
 
   const previousApiSchemas =
   previousDiscovery.observedApiSchemas &&
@@ -952,6 +880,7 @@ async function main() {
 
     newUnknownChange,
     keyFunctionCandidate,
+    portalActivity,
 
     /*
      * ==========================================================

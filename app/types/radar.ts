@@ -314,7 +314,32 @@ export type TelegramHealth = {
   lastError?: string | null
 }
 
+export type PortalActivity = {
+  version: number
+  snapshotId: string | null
+  scoreNeutral: true
+  activityOnly?: boolean
+  uiState: "LOADING" | "LOADED" | "PRESENT" | "NOT_OBSERVED"
+  apiState: "OBSERVED" | "HTTP_ERROR" | "INCOMPLETE" | "NOT_OBSERVED"
+  httpStatus: number | null
+  apiVersion: number | null
+  asOf: string | null
+  retentionHours: number | null
+  maxItems?: number | null
+  partial: boolean | null
+  categoryBaselineEstablished: boolean
+  knownCategoryKinds: string[]
+  newlyObservedCategories: string[]
+  categories: { kind: string; label: string | null; reportedCount: number | null; available: boolean | null }[]
+  categoryDeltas: { kind: string; delta: number }[]
+  visibleRows: number
+  visibleKinds: Record<string, number>
+  capturedItemCount: number | null
+  rewardsFeedItemCount: number | null
+}
+
 export type RadarData = {
+  portalActivity?: PortalActivity | null
   id: string
   snapshotId?: string
 
