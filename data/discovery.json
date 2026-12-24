@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-24T07:35:27.927Z",
-  "sourceSnapshotId": "2026-12-24_073507",
-  "snapshotDir": "2026-12-24_073507",
-  "newUnknownChange": false,
-  "keyFunctionCandidate": null,
+  "checkedAt": "2026-12-24T08:35:42.205Z",
+  "sourceSnapshotId": "2026-12-24_083523",
+  "snapshotDir": "2026-12-24_083523",
+  "newUnknownChange": true,
+  "keyFunctionCandidate": "a&&2e3",
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-24_073507",
+    "snapshotId": "2026-12-24_083523",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-24T07:35:04.467Z",
+    "asOf": "2026-12-24T08:35:11.466Z",
     "retentionHours": 24,
     "maxItems": 2400,
     "partial": true,
@@ -37,7 +37,7 @@
       {
         "kind": "mining",
         "label": "Mining",
-        "reportedCount": 81,
+        "reportedCount": 129,
         "available": true
       },
       {
@@ -67,7 +67,7 @@
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 74,
+        "reportedCount": 71,
         "available": true
       }
     ],
@@ -75,18 +75,22 @@
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "mining": 12
+      "mining": 9,
+      "boosts": 1,
+      "swaps": 2
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 12,
+      "dynamicAccountLinksExcluded": 9,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
     "interpretation": "Reported rolling-window counters and visible feed rows, not unique users, confirmed payments, executable functions or launch evidence."
   },
-  "newLabels": [],
+  "newLabels": [
+    "a&&2e3"
+  ],
   "newRoutes": [],
   "newApiRoutes": [],
   "newKeywords": [],
@@ -109,7 +113,8 @@
     "on",
     "solana",
     "receive",
-    "connect wallet"
+    "connect wallet",
+    "a&&2e3"
   ],
   "observedRoutes": [
     "/",
@@ -123,8 +128,8 @@
     "/solana/spare"
   ],
   "liveApiRoutes": [
-    "/api/version",
     "/api/max/search",
+    "/api/version",
     "/api/auth/session",
     "/api/promotions"
   ],
@@ -137,20 +142,12 @@
   ],
   "observedApiRoutes": [
     "/api/aqua",
-    "/api/version",
     "/api/max/search",
+    "/api/version",
     "/api/auth/session",
     "/api/promotions"
   ],
   "observedApiSchemas": {
-    "/api/version": {
-      "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
-      "schemaPaths": [
-        "buildId"
-      ],
-      "size": 27,
-      "status": 200
-    },
     "/api/max/search": {
       "schemaFingerprint": "b033be8910c912395de110294e92411bb1f4c18fded5eeea530d9eb83a88859c",
       "schemaPaths": [
@@ -197,7 +194,15 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 2998,
+      "size": 3017,
+      "status": 200
+    },
+    "/api/version": {
+      "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
+      "schemaPaths": [
+        "buildId"
+      ],
+      "size": 27,
       "status": 200
     },
     "/api/auth/session": {
@@ -253,9 +258,9 @@
     "rewards"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-24_063509",
+    "previousSnapshotId": "2026-12-24_073507",
     "freshCounts": {
-      "labels": 0,
+      "labels": 1,
       "routes": 0,
       "apiRoutes": 0,
       "liveApiRoutes": 0,
@@ -263,7 +268,7 @@
       "criticalKeywords": 0
     },
     "observedCounts": {
-      "labels": 18,
+      "labels": 19,
       "routes": 9,
       "apiRoutes": 5,
       "keywords": 12,
