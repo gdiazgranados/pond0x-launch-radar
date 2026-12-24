@@ -37,7 +37,11 @@ function buildEvidenceCorrelation({
       freshBackendSignals.length * 10 +
       (hasFreshSurfaceMovement ? 8 : 0)
   );
-  const semanticScore = Math.max(n(semanticChange.score), semanticProxyScore);
+  // Explicit semantic analysis (including an unavailable baseline) supersedes
+  // an API-derived proxy; the same
+  // API observation must not masquerade as independent semantic convergence.
+  const semanticEngineObserved = typeof semanticChange.comparable === "boolean";
+  const semanticScore = semanticEngineObserved ? n(semanticChange.score) : Math.max(n(semanticChange.score), semanticProxyScore);
   const semanticMaterial =
     semanticChange.material === true ||
     semanticScore >= 35;
@@ -121,7 +125,7 @@ function buildEvidenceCorrelation({
 
     semantic:
       correlationEvidence.semanticMaterial ||
-      correlationEvidence.criticalKeyword,
+      (!semanticEngineObserved && correlationEvidence.criticalKeyword),
 
     webSurface:
       correlationEvidence.surfaceMovement,
@@ -192,7 +196,7 @@ function buildEvidenceCorrelation({
     convergenceBonus,
     semanticScore,
     semanticScoreSource:
-      n(semanticChange.score) >= semanticProxyScore
+      (semanticEngineObserved || n(semanticChange.score) >= semanticProxyScore)
         ? "FEATURE_SEMANTIC_ENGINE"
         : "DISCOVERY_PROXY",
     semanticClassification:

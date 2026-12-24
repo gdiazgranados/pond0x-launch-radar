@@ -17,6 +17,7 @@ import { TrendGraph } from "./components/radar/TrendGraph"
 import { SentinelPanel } from "./components/radar/SentinelPanel"
 import { ChainIntelligencePanel } from "./components/radar/ChainIntelligencePanel"
 import { InfrastructureDriftPanel } from "./components/radar/InfrastructureDriftPanel"
+import { PortalActivityPanel } from "./components/radar/PortalActivityPanel"
 import { FeatureActivationPanel } from "./components/radar/FeatureActivationPanel"
 import { MiningIntelligencePanel } from "./components/radar/MiningIntelligencePanel"
 
@@ -1010,6 +1011,7 @@ export default function Home() {
           </div>
 
           <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
+          <PortalActivityPanel activity={current?.portalActivity} />
           <FeatureActivationPanel
             data={current}
           />

@@ -14,6 +14,7 @@ const { buildEvidenceCorrelation } = require("./lib/evidence-correlation");
 const { buildSignalBuilder } = require("./lib/signal-builder");
 const { buildDetectionPersistence } = require("./lib/detection-persistence");
 const { buildDetectionResultBuilder } = require("./lib/detection-result");
+const { isActivationApi, isDynamicAccountRoute, activationBackendSignals } = require("./lib/portal-activity");
 
 const KEY_SIGNALS = [
   "claim",
@@ -616,32 +617,21 @@ const oldApiData = oldApiFile
   : [];
 
   const discoveryCriticalKeywords = uniqueSortedStrings(discovery.criticalKeywords);
-  const discoveryNewApiRoutes = uniqueSortedStrings(discovery.newApiRoutes);
+  const discoveryNewApiRoutes = uniqueSortedStrings(discovery.newApiRoutes).filter(isActivationApi);
   const discoveryNewLiveApiRoutes = uniqueSortedStrings(
     discovery.newLiveApiRoutes
-  );
+  ).filter(isActivationApi);
   const discoveryNewLabels = uniqueSortedStrings(discovery.newLabels);
-  const discoveryNewRoutes = uniqueSortedStrings(discovery.newRoutes);
+  const discoveryNewRoutes = uniqueSortedStrings(discovery.newRoutes).filter(route => !isDynamicAccountRoute(route));
   const discoveryNewKeywords = uniqueSortedStrings(discovery.newKeywords);
-  const discoveryCandidate = String(discovery.keyFunctionCandidate || "");
+  const rawDiscoveryCandidate = String(discovery.keyFunctionCandidate || "");
+  const discoveryCandidate =
+    (rawDiscoveryCandidate.startsWith("api:") && !isActivationApi(rawDiscoveryCandidate.slice(4))) ||
+    isDynamicAccountRoute(rawDiscoveryCandidate)
+      ? "" : rawDiscoveryCandidate;
 
-  function collectBackendSignals(entries) {
-    const collected = [];
-
-    for (const entry of ensureArray(entries)) {
-      for (const sig of ensureArray(entry.backendSignals)) {
-        collected.push(sig);
-      }
-    }
-
-    return uniqueSortedStrings(collected);
-  }
-
-  const observedBackendSignals =
-    collectBackendSignals(apiData);
-
-  const previousBackendSignals =
-    collectBackendSignals(oldApiData);
+  const observedBackendSignals = activationBackendSignals(apiData);
+  const previousBackendSignals = activationBackendSignals(oldApiData);
 
   const previousBackendSet =
     new Set(previousBackendSignals);
@@ -664,6 +654,7 @@ const oldApiData = oldApiFile
       ...discovery,
       criticalKeywords: discoveryCriticalKeywords,
       newApiRoutes: discoveryNewApiRoutes,
+      keyFunctionCandidate: discoveryCandidate,
     },
     backendSignals: uniqueBackendSignals,
     onchain: normalizedOnchain,
@@ -922,6 +913,7 @@ const oldApiData = oldApiFile
     discoveryCriticalKeywords,
     hasFreshSurfaceMovement,
     normalizedOnchain,
+    featureActivationEvidence,
     existingHistory,
     generatedAt,
   });
@@ -983,6 +975,18 @@ const oldApiData = oldApiFile
     surfaceDiscovery,
 
     observability,
+
+    portalActivity: discoveryMatchesCurrentSnapshot && discovery.portalActivity?.snapshotId === snapshotId
+      ? {
+          ...discovery.portalActivity,
+          activityOnly: discovery.portalActivity.apiState === "OBSERVED" &&
+            !hasFreshActivationEvidence &&
+            !normalizedOnchain.hasOnchainMovement &&
+            evidenceCorrelation.score === 0 &&
+            featureActivationEvidence.semanticChange?.material !== true &&
+            rawScore === 0,
+        }
+      : null,
 
     discovery: {
       checkedAt: discovery.checkedAt || null,

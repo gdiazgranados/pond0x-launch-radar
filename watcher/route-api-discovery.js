@@ -2,6 +2,7 @@
 
 const fs = require("fs-extra");
 const path = require("path");
+const { isObservationalApi, isDynamicAccountRoute, isolateActivityMarkup } = require("./lib/portal-activity");
 
 const TARGET_URL = "https://www.pond0x.com";
 const TARGET_ORIGIN = new URL(TARGET_URL).origin;
@@ -44,6 +45,7 @@ function normalizeRoute(value) {
   if (route.length < 2 || route.length > 180) return null;
   if (route.startsWith("/_next/") || route.startsWith("/static/")) return null;
   if (ASSET_RE.test(route)) return null;
+  if (isDynamicAccountRoute(route) || isObservationalApi(route)) return null;
   return route.toLowerCase();
 }
 
@@ -75,7 +77,8 @@ async function discoverCandidates(snapshotDir) {
 
   const hrefRe = /href=["']([^"'#]+)["']/gi;
   let match;
-  while ((match = hrefRe.exec(html)) !== null) {
+  const activationHtml = isolateActivityMarkup(html).cleaned;
+  while ((match = hrefRe.exec(activationHtml)) !== null) {
     const route = normalizeRoute(match[1]);
     if (!route) continue;
     (looksApi(route) ? apiRoutes : pageRoutes).push(route);
@@ -93,7 +96,7 @@ async function discoverCandidates(snapshotDir) {
     }
     for (const raw of bundle?.semantic?.apiRoutes || []) {
       const route = normalizeRoute(raw);
-      if (route) apiRoutes.push(route);
+      if (route && looksApi(route)) apiRoutes.push(route);
     }
   }
 
@@ -103,7 +106,7 @@ async function discoverCandidates(snapshotDir) {
       const u = new URL(entry.url);
       if (u.origin !== TARGET_ORIGIN) continue;
       const route = normalizeRoute(u.pathname);
-      if (route) apiRoutes.push(route);
+      if (route && looksApi(route)) apiRoutes.push(route);
     } catch {}
   }
 
@@ -116,7 +119,7 @@ async function discoverCandidates(snapshotDir) {
         .filter((entry) => entry?.sourceClass === "FIRST_PARTY")
         .map((entry) => {
           try { return normalizeRoute(new URL(entry.url).pathname); } catch { return null; }
-        })
+        }).filter(route => route && looksApi(route))
     ),
   };
 }

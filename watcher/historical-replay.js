@@ -2,6 +2,7 @@
 
 const fs = require("fs-extra");
 const path = require("path");
+const { buildPortalActivityCalibration } = require("./lib/portal-activity-calibration");
 const { buildDecision, DEFAULT_THRESHOLDS, clamp100 } = require("./lib/activation-decision-engine");
 
 const PUBLIC_DATA = path.join(__dirname, "..", "public", "data");
@@ -345,6 +346,7 @@ async function main() {
       defaultMetrics: profiles.DEFAULT.groundTruthMetrics,
       note: "These metrics evaluate whether replayed decision states appeared near confirmed external distributor transfers. They do not measure launch prediction accuracy or reward eligibility.",
     },
+    portalActivityCalibration: buildPortalActivityCalibration(archiveEntries),
     archive: {
       available: archiveEntries.length > 0,
       entryCount: archiveEntries.length,
