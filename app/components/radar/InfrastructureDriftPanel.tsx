@@ -10,6 +10,7 @@ type BlockengineObservation = { observedAt: string; sample: {frames:number;nonEm
 const dlAssetLabel:Record<string,string>={PNDC:"PNDC",PORK:"PORK",WARP_WPOND:"Warp wPOND (Ethereum)",WPOND:"wPOND (Solana)",WORMHOLE_PNDC:"Wormhole PNDC (Solana)",other:"Other / unknown"};
 type BlockengineCapture = {state:string;checkedAt:string;latest:BlockengineObservation|null;firstNonEmpty:BlockengineObservation|null;lastNonEmpty:BlockengineObservation|null;firstDlnMatch:BlockengineObservation|null;lastDlnMatch:BlockengineObservation|null}
 export type InfrastructureReport = {
+  runtimeConvergence?: {scoreImpact: number; state: string; claimingFrames: number|null; runningClaimGroups: number|null; maxPoolSize: number|null; skewSeconds: number|null; orderMatchState: string; settlementState: string; distributionState: string; trackedTransfers5m: number|null; interpretation: string}
   blockengineCapture?: BlockengineCapture
   minerVersionMonitor?: MinerVersionMonitor
   checkedAt: string
@@ -84,6 +85,20 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         <p className="mt-1 text-xs text-slate-400">Last DLN match: {capture.lastDlnMatch?new Date(capture.lastDlnMatch.observedAt).toLocaleString()+" · "+capture.lastDlnMatch.matched+" API match(es)":"Not yet observed"}</p>
         {capture.lastDlnMatch?.matches.filter(m=>m.status==="matched").map((m,i)=><p key={i} className="mt-1 text-xs text-cyan-300">DLN API · {m.source==="1"?"Ethereum":"Solana"} → {m.destination==="1"?"Ethereum":"Solana"} · requested asset: {dlAssetLabel[m.token??"other"]??"Unknown"} · {m.state??"unknown state"} · destination reference {m.destinationReference?"present":"not established"}</p>)}
         <p className="mt-2 text-xs text-slate-400">Hourly bounded samples, not continuous monitoring. Empty or unavailable does not establish absence of mining or rewards. API matches do not prove on-chain finality or a mining payout.</p>
+      </div>}
+      {report.runtimeConvergence && <div className="mt-4 rounded-xl border border-white/10 p-3">
+        <h3 className="text-sm font-semibold">Runtime Convergence Intelligence</h3>
+        <p className="mt-1 text-xs text-cyan-200">{stale ? "STALE SAMPLE" : report.runtimeConvergence.state.replaceAll("_"," ")} · SCORE NEUTRAL</p>
+        {!stale && <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-300 sm:grid-cols-4">
+          <p>Claim frames: {report.runtimeConvergence.claimingFrames ?? "—"}</p>
+          <p>Running/claim groups: {report.runtimeConvergence.runningClaimGroups ?? "—"}</p>
+          <p>Max pool rows: {report.runtimeConvergence.maxPoolSize ?? "—"}</p>
+          <p>Sample skew: {report.runtimeConvergence.skewSeconds == null ? "—" : report.runtimeConvergence.skewSeconds+"s"}</p>
+          <p className="col-span-2">Order: {report.runtimeConvergence.orderMatchState.replaceAll("_"," ")}</p>
+          <p className="col-span-2">Settlement: {report.runtimeConvergence.settlementState.replaceAll("_"," ")}</p>
+          <p className="col-span-2">Tracked distributor transfers (5m): {report.runtimeConvergence.trackedTransfers5m ?? "—"}</p>
+        </div>}
+        <p className="mt-2 text-xs text-slate-400">{report.runtimeConvergence.interpretation}</p>
       </div>}
       <MiningSessionLifecyclePanel report={report.miningSessionLifecycle} stale={!!stale}/>
       {report.networkIntelligence && <NetworkIntelligencePanel data={report.networkIntelligence} stale={!!stale}/> }

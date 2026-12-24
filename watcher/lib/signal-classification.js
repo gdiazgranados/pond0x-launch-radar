@@ -9,7 +9,7 @@ function buildSignalClassification({ ensureArray }) {
     const score = Number(
       latest.scorePercent ?? latest.score ?? 0
     );
-    const movementPct = Number(latest.movementPct || 0);
+    const movementPct = Number(latest.buildCalibration?.scoringMovementPct ?? latest.movementPct ?? 0);
     const trend = Number(latest.trend || 0);
     const activationProbability = Number(latest.activationProbability || 0);
     const positiveTrend = Math.max(0, trend);
@@ -134,7 +134,7 @@ function buildSignalClassification({ ensureArray }) {
     const discovery = latest.discovery || {};
     const backendSignals = latest.backendSignals || [];
     const score = Number(latest.score || 0);
-    const movementPct = Number(latest.movementPct || 0);
+    const movementPct = Number(latest.buildCalibration?.scoringMovementPct ?? latest.movementPct ?? 0);
     const level = latest.level || "LOW";
 
     const hasRewards =
@@ -223,7 +223,7 @@ function buildSignalClassification({ ensureArray }) {
 
   function classifySignalRegime(latest, alpha, eventType) {
     const score = Number(latest.score || 0);
-    const movementPct = Number(latest.movementPct || 0);
+    const movementPct = Number(latest.buildCalibration?.scoringMovementPct ?? latest.movementPct ?? 0);
     const trend = Number(latest.trend || 0);
     const tags = latest.tags || [];
     const signals = latest.signals || [];
@@ -298,7 +298,7 @@ function buildSignalClassification({ ensureArray }) {
     const discovery = latest.discovery || {};
     const backendSignals = latest.backendSignals || [];
     const score = Number(latest.score || 0);
-    const movementPct = Number(latest.movementPct || 0);
+    const movementPct = Number(latest.buildCalibration?.scoringMovementPct ?? latest.movementPct ?? 0);
     const patternBoost = Number(latest?.breakdown?.patternBoost || 0);
 
     const hasRewards =
@@ -382,7 +382,7 @@ function buildSignalClassification({ ensureArray }) {
   function getEta(latest) {
     const tags = latest.tags || [];
     const score = Number(latest.score || 0);
-    const movementPct = Number(latest.movementPct || 0);
+    const movementPct = Number(latest.buildCalibration?.scoringMovementPct ?? latest.movementPct ?? 0);
     const trend = String(latest.trendDirection || "FLAT");
 
     if (tags.includes("LAUNCH_IMMINENT")) return "< 2h";

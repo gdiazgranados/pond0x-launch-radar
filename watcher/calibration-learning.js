@@ -3,6 +3,7 @@
 const fs = require("fs-extra");
 const path = require("path");
 const { buildPortalActivityCalibration } = require("./lib/portal-activity-calibration");
+const { buildCalibrationReport } = require("./lib/build-calibration-replay");
 const { buildDecision, DEFAULT_THRESHOLDS, clamp100 } = require("./lib/activation-decision-engine");
 
 const PUBLIC_DATA = path.join(__dirname, "..", "public", "data");
@@ -151,6 +152,7 @@ async function main() {
       readyForThresholdReview: enoughSweeps && enoughCoveredEvents,
     },
     portalActivityCalibration: buildPortalActivityCalibration(entries),
+    buildCalibrationRegression: buildCalibrationReport(entries),
     profiles,
     comparison: {
       sensitiveExtraSignalsVsDefault: profiles.SENSITIVE.metrics.signalCount - defaultMetrics.signalCount,

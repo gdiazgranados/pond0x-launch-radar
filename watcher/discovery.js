@@ -5,6 +5,8 @@ const {
   extractActivationApiRoutes, isolateActivityMarkup, observePortalActivity,
 } = require("./lib/portal-activity");
 
+const { firstPartyScripts, visibleMarkup, vocabulary } = require("./lib/sweep-calibration");
+
 const knownSurfaceFile = path.join(__dirname, "known-surface.json");
 const outputFile = path.join(__dirname, "..", "public", "data", "discovery.json");
 
@@ -239,7 +241,9 @@ function extractCriticalKeywordsFromText(text) {
     "portal",
   ];
 
-  return candidates.filter((k) => source.includes(k));
+  const hits = vocabulary(source);
+  // Keep the existing discovery keyword vocabulary, with token boundaries.
+  return candidates.filter((k) => hits.has(k));
 }
 
 function isNoisyDynamicLabel(value) {
@@ -341,11 +345,9 @@ async function readSnapshotTextFiles(snapshotDir) {
   }
 
   if (await fs.pathExists(assetsDir)) {
-    const files = await fs.readdir(assetsDir);
-
-    const jsFiles = files
-      .filter((f) => f.endsWith(".js"))
-      .slice(0, 15);
+    let captured = [];
+    try { captured = await fs.readJson(path.join(snapshotDir, "urls.json")); } catch {}
+    const jsFiles = [...firstPartyScripts(captured)].sort();
 
     const chunks = [];
 
@@ -354,7 +356,7 @@ async function readSnapshotTextFiles(snapshotDir) {
         const full = path.join(assetsDir, file);
         const content = await fs.readFile(full, "utf8");
 
-        chunks.push(content.slice(0, 50000));
+        chunks.push(content);
       } catch {
         // Ignore binary/minified read failures.
       }
@@ -477,7 +479,7 @@ async function main() {
     apiText,
     apiEntries,
   } = await readSnapshotTextFiles(snapshotDir);
-  const activationHtml = isolateActivityMarkup(html).cleaned;
+  const activationHtml = visibleMarkup(isolateActivityMarkup(html).cleaned);
 
   const observedApiSchemas =
   await readFirstPartyApiSchemas(

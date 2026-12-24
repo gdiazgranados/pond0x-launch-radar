@@ -1007,6 +1007,12 @@ export default function Home() {
               />
               <Gauge label="Movement %" value={uiMovement} tone="emerald" />
             </div>
+            {current?.buildCalibration && <div className="mt-3 rounded-xl border border-white/10 p-3 text-xs text-slate-300">
+              <p className="font-medium text-cyan-200">Build Intelligence · {current.buildCalibration.mode.replaceAll("_"," ")}</p>
+              <p className="mt-1">Raw asset changes: {current.buildCalibration.rawChangedFileCount} · first-party JS changes: {current.buildCalibration.firstPartyScriptChanges} · scoring movement: {current.buildCalibration.scoringMovementPct.toFixed(2)}%</p>
+              <p className="mt-1">Novel activation vocabulary: {current.buildCalibration.novelKeywords.length ? current.buildCalibration.novelKeywords.join(", ") : "None"} · existing or unverified terms excluded: {current.buildCalibration.excludedKeywordCount}</p>
+              <p className="mt-1 text-slate-400">Physical build movement remains visible; it is not proof of activation.</p>
+            </div>}
             <p className="mt-2 text-xs text-slate-400">Radar Score is normalized activity intensity ({Number(current?.rawScore ?? current?.score ?? 0).toFixed(2)} raw points), not a probability of launch or claim activation.</p>
           </div>
 

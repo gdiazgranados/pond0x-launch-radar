@@ -16,6 +16,8 @@ const { buildDetectionPersistence } = require("./lib/detection-persistence");
 const { buildDetectionResultBuilder } = require("./lib/detection-result");
 const { isActivationApi, isDynamicAccountRoute, activationBackendSignals } = require("./lib/portal-activity");
 
+const { firstPartyScripts, vocabulary, calibrateAssets } = require("./lib/sweep-calibration");
+
 const KEY_SIGNALS = [
   "claim",
   "claim now",
@@ -93,19 +95,6 @@ const DISCOVERY_CRITICAL_KEYWORDS = [
 
 const MAX_HISTORY = 200;
 const TRIGGER_PRIORITIES = new Set(["HIGH", "VERY HIGH", "CRITICAL"]);
-
-function scoreSignals(text) {
-  const lower = String(text || "").toLowerCase();
-  const hits = [];
-
-  for (const signal of KEY_SIGNALS) {
-    if (lower.includes(signal)) {
-      hits.push(signal);
-    }
-  }
-
-  return [...new Set(hits)];
-}
 
 async function loadLatestSnapshots() {
   const snapshotsDir = path.join(process.cwd(), "snapshots");
@@ -454,15 +443,22 @@ async function main() {
   let changed = 0;
   const allSignals = new Set();
   const changedFiles = [];
-  const changedContents = [];
+  const oldScripts = firstPartyScripts(oldDir ? await readJsonSafe(path.join(oldDir, "urls.json"), []) : []);
+  const newScripts = firstPartyScripts(await readJsonSafe(path.join(newDir, "urls.json"), []));
+  const oldVocabulary = new Set(), newVocabulary = new Set();
+  let comparableScriptFiles = oldScripts.size > 0 && newScripts.size > 0;
+  for (const [scripts, files, words] of [[oldScripts, oldMap, oldVocabulary], [newScripts, newMap, newVocabulary]]) {
+    for (const name of scripts) {
+      if (!files.has(name)) { comparableScriptFiles = false; continue; }
+      try { vocabulary(await fs.readFile(files.get(name), "utf8"), words); }
+      catch { comparableScriptFiles = false; }
+    }
+  }
 
   for (const [name, newFile] of newMap.entries()) {
     if (!oldMap.has(name)) {
       added++;
       changedFiles.push(name);
-      const content = await readFileSafe(newFile);
-      changedContents.push(content);
-      scoreSignals(content).forEach((signal) => allSignals.add(signal));
       continue;
     }
 
@@ -472,8 +468,6 @@ async function main() {
     if (oldContent !== newContent) {
       changed++;
       changedFiles.push(name);
-      changedContents.push(newContent);
-      scoreSignals(newContent).forEach((signal) => allSignals.add(signal));
     }
   }
 
@@ -483,8 +477,6 @@ async function main() {
   const addedPct = totalFiles > 0 ? Number(((added / totalFiles) * 100).toFixed(2)) : 0;
   const changedPct = totalFiles > 0 ? Number(((changed / totalFiles) * 100).toFixed(2)) : 0;
 
-  const combinedText = changedContents.join("\n\n");
-  const recentChangesCount = movementCount;
 
   const publicDir = path.join(__dirname, "..", "public", "data");
   const historyPath = path.join(publicDir, "history.json");
@@ -616,7 +608,34 @@ const oldApiData = oldApiFile
   ? await readJsonSafe(oldApiFile, [])
   : [];
 
-  const discoveryCriticalKeywords = uniqueSortedStrings(discovery.criticalKeywords);
+  const featureActivationEvidence =
+    buildFeatureActivationEvidence({
+      featureSurface:
+        manifest?.featureSurface ||
+        null,
+
+      featureSurfaceDrift:
+        manifest?.featureSurfaceDrift ||
+        null,
+
+      ensureArray,
+    });
+  const previousManifest = oldDir ? await readJsonSafe(path.join(oldDir, "manifest.json"), {}) : {};
+  const buildCalibration = calibrateAssets({
+    feature: featureActivationEvidence, oldVocabulary, newVocabulary, changedFiles,
+    firstPartyChangedFiles: changedFiles.filter(name => newScripts.has(name)),
+    movementPct, comparisonAvailable: comparableScriptFiles &&
+      previousManifest.coverage?.status === "HEALTHY" && manifest.coverage?.status === "HEALTHY",
+  });
+  const visibleDelta = vocabulary(ensureArray(discovery.newLabels).join(" "));
+  const sourceKeywords = new Set([...buildCalibration.novelKeywords, ...visibleDelta]);
+  // Critical declarations must be genuinely novel or newly visible. Keep
+  // independent live routes, backend transitions and feature flags untouched.
+  const discoveryCriticalKeywords = uniqueSortedStrings(discovery.criticalKeywords).filter(k => sourceKeywords.has(k));
+  const combinedText = [...sourceKeywords].join(" ");
+  const scoringFiles = buildCalibration.scoringFiles;
+  const scoringMovementPct = buildCalibration.scoringMovementPct;
+  for (const signal of sourceKeywords) if (KEY_SIGNALS.includes(signal)) allSignals.add(signal);
   const discoveryNewApiRoutes = uniqueSortedStrings(discovery.newApiRoutes).filter(isActivationApi);
   const discoveryNewLiveApiRoutes = uniqueSortedStrings(
     discovery.newLiveApiRoutes
@@ -625,10 +644,15 @@ const oldApiData = oldApiFile
   const discoveryNewRoutes = uniqueSortedStrings(discovery.newRoutes).filter(route => !isDynamicAccountRoute(route));
   const discoveryNewKeywords = uniqueSortedStrings(discovery.newKeywords);
   const rawDiscoveryCandidate = String(discovery.keyFunctionCandidate || "");
-  const discoveryCandidate =
+  let discoveryCandidate =
     (rawDiscoveryCandidate.startsWith("api:") && !isActivationApi(rawDiscoveryCandidate.slice(4))) ||
     isDynamicAccountRoute(rawDiscoveryCandidate)
       ? "" : rawDiscoveryCandidate;
+  if (discoveryCandidate.startsWith("critical:") && !discoveryCriticalKeywords.includes(discoveryCandidate.slice(9))) discoveryCandidate = "";
+  const calibratedUnknownChange = discoveryNewLabels.length > 0 || discoveryNewRoutes.length > 0 ||
+    discoveryNewApiRoutes.length > 0 || discoveryNewKeywords.length > 0 ||
+    discoveryCriticalKeywords.length > 0 || discoveryNewLiveApiRoutes.length > 0;
+  discovery = {...discovery, newUnknownChange: calibratedUnknownChange};
 
   const observedBackendSignals = activationBackendSignals(apiData);
   const previousBackendSignals = activationBackendSignals(oldApiData);
@@ -647,9 +671,9 @@ const oldApiData = oldApiFile
   const uniqueBackendSignals = freshBackendSignals;
   const advancedSignals = buildSignals({
     combinedText,
-    changedFiles,
-    movementPct,
-    recentChangesCount,
+    changedFiles: scoringFiles,
+    movementPct: scoringMovementPct,
+    recentChangesCount: scoringFiles.length,
     discovery: {
       ...discovery,
       criticalKeywords: discoveryCriticalKeywords,
@@ -679,18 +703,7 @@ const oldApiData = oldApiFile
 
   const signals = uniqueSortedStrings([...allSignals]);
   const detectedGroups = detectGroups(signals);
-  const featureActivationEvidence =
-    buildFeatureActivationEvidence({
-      featureSurface:
-        manifest?.featureSurface ||
-        null,
 
-      featureSurfaceDrift:
-        manifest?.featureSurfaceDrift ||
-        null,
-
-      ensureArray,
-    });
   const radarScore = computeRadarScore(advancedSignals, existingHistory);
 
   let weightedRawScore = Number(radarScore.score || 0);
@@ -777,15 +790,15 @@ const oldApiData = oldApiFile
   const draftSnapshot = {
     id: path.basename(newDir),
     totalFiles,
-    added,
-    changed,
-    movementCount,
-    movementPct,
-    addedPct,
-    changedPct,
+    added: scoringFiles.filter(name => !oldMap.has(name)).length,
+    changed: scoringFiles.filter(name => oldMap.has(name)).length,
+    movementCount: scoringFiles.length,
+    movementPct: scoringMovementPct,
+    addedPct: totalFiles ? scoringFiles.filter(name => !oldMap.has(name)).length / totalFiles * 100 : 0,
+    changedPct: totalFiles ? scoringFiles.filter(name => oldMap.has(name)).length / totalFiles * 100 : 0,
     signals,
     tags: detectedGroups,
-    changedFiles,
+    changedFiles: scoringFiles,
     score: round(weightedRawScore),
     trend: radarScore.trend,
     trendDirection: radarScore.trendDirection,
@@ -799,11 +812,11 @@ const oldApiData = oldApiFile
           }`,
     note:
       weightedRawScore >= 100
-        ? "Very strong signals of real activation or an imminent launch."
+        ? "High calibrated activity intensity; activation requires independent evidence."
         : radarScore.level === "CRITICAL"
-          ? "Very strong signals of a possible imminent launch."
+          ? "High activity intensity; check the Activation Decision."
           : radarScore.level === "VERY HIGH"
-            ? "Strong activation or pre-launch signals."
+            ? "Elevated calibrated activity; check independent evidence."
             : radarScore.level === "HIGH"
               ? "Significant frontend changes and relevant signals."
               : radarScore.level === "MEDIUM"
@@ -812,7 +825,7 @@ const oldApiData = oldApiFile
   };
 
   const { insight, confidence } = buildInsight(
-    movementPct,
+    scoringMovementPct,
     signals,
     detectedGroups,
     {
@@ -841,11 +854,11 @@ const oldApiData = oldApiFile
   const note = !oldDir
     ? "Initial baseline run. The next snapshot will allow change detection."
     : weightedRawScore >= 100
-      ? "Very strong signals of real activation or an imminent launch."
+      ? "High calibrated activity intensity; activation requires independent evidence."
       : radarScore.level === "CRITICAL"
-        ? "Very strong signals of a possible imminent launch."
+        ? "High activity intensity; check the Activation Decision."
         : radarScore.level === "VERY HIGH"
-          ? "Strong activation or pre-launch signals."
+          ? "Elevated calibrated activity; check independent evidence."
           : radarScore.level === "HIGH"
             ? "Significant frontend changes and relevant signals."
             : radarScore.level === "MEDIUM"
@@ -886,13 +899,15 @@ const oldApiData = oldApiFile
     freshBackendSignals.length > 0;
 
   const hasFreshSurfaceMovement =
-    movementCount > 0 &&
-    movementPct > 0;
+    scoringFiles.length > 0 &&
+    scoringMovementPct > 0;
 
   const hasFreshActivationEvidence =
     hasFreshSurfaceMovement ||
     hasFreshDiscoveryEvidence ||
-    hasFreshBackendEvidence;
+    hasFreshBackendEvidence ||
+    featureActivationEvidence.unlockedFlags.length > 0 ||
+    featureActivationEvidence.activatedRoutes.length > 0;
 
   if (!hasFreshActivationEvidence) {
     effectiveLevel =
@@ -975,6 +990,11 @@ const oldApiData = oldApiFile
     surfaceDiscovery,
 
     observability,
+    buildCalibration: {
+      ...buildCalibration,
+      snapshotId,
+      rawMovementPct: movementPct,
+    },
 
     portalActivity: discoveryMatchesCurrentSnapshot && discovery.portalActivity?.snapshotId === snapshotId
       ? {

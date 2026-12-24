@@ -138,10 +138,17 @@ function observePortalActivity({ html, entries, readBody, previous = null, snaps
     maxItems !== null && maxItems === previous.maxItems &&
     asOf !== null && validIso(previous.asOf) !== null && Date.parse(asOf) > Date.parse(previous.asOf) &&
     body.version !== undefined && body.version === previous.apiVersion;
-  const previousCounts = new Map((previous?.categories || []).map(c => [c.kind, c.reportedCount]));
+  const previousCounts = new Map((previous?.categories || []).filter(c=>c.available===true).map(c => [c.kind, c.reportedCount]));
   const categoryDeltas = comparable ? categories
-    .filter(c => c.reportedCount !== null && typeof previousCounts.get(c.kind) === "number")
+    .filter(c => c.available === true && c.reportedCount !== null && typeof previousCounts.get(c.kind) === "number")
     .map(c => ({ kind: c.kind, delta: c.reportedCount - previousCounts.get(c.kind) })) : [];
+  const healthState = apiState !== "OBSERVED" ? "UNAVAILABLE" : body.partial === false ? "COMPLETE" : body.partial === true ? "PARTIAL" : "COVERAGE_UNKNOWN";
+  const olderAt = Date.parse(String(previous?.snapshotId||"").replace("_","T").replace(/T(\d{2})(\d{2})(\d{2})$/, "T$1:$2:$3Z"));
+  const currentAt = Date.parse(String(snapshotId||"").replace("_","T").replace(/T(\d{2})(\d{2})(\d{2})$/, "T$1:$2:$3Z"));
+  const contiguous = Number.isFinite(olderAt) && Number.isFinite(currentAt) && currentAt > olderAt && currentAt-olderAt <= 3*3600000;
+  const previousStreak = Number.isSafeInteger(previous?.telemetryHealth?.consecutiveSweeps) && previous.telemetryHealth.consecutiveSweeps > 0 ? previous.telemetryHealth.consecutiveSweeps : 1;
+  const sameState = previous?.telemetryHealth?.state === healthState;
+  const streak = sameState && snapshotId && snapshotId === previous?.snapshotId ? previousStreak : contiguous && sameState ? Math.min(1000,previousStreak+1) : 1;
   const accountRefs = new Set([...feedMarkup.matchAll(/href=["']([^"']+)["']/gi)].map(m => m[1]).filter(isDynamicAccountRoute));
   return {
     version: 1, snapshotId, scoreNeutral: true, uiState, apiState,
@@ -153,6 +160,9 @@ function observePortalActivity({ html, entries, readBody, previous = null, snaps
     categoryBaselineEstablished: hasCategoryBaseline || complete,
     knownCategoryKinds, newlyObservedCategories,
     categories, categoryDeltas,
+    telemetryHealth: {state: healthState, consecutiveSweeps: streak, comparableCounts: comparable,
+      unavailableCategories: categories.filter(c=>c.available!==true).map(c=>c.kind),
+      interpretation:"Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."},
     capturedItemCount: Array.isArray(body?.items) ? body.items.length : null,
     visibleRows: rows.length, visibleKinds,
     rewardsFeedItemCount: Array.isArray(rewardsBody?.rewards) ? rewardsBody.rewards.length : null,
