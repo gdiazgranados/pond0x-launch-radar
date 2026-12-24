@@ -1,99 +1,244 @@
 {
-  "id": "2026-12-24_115602__2026-12-24T11:56:59.160Z",
-  "snapshotId": "2026-12-24_115602",
+  "id": "2026-12-24_123605__2026-12-24T12:37:12.201Z",
+  "snapshotId": "2026-12-24_123605",
   "totalFiles": 84,
-  "added": 0,
-  "changed": 1,
-  "movementCount": 1,
-  "movementPct": 1.19,
-  "addedPct": 0,
-  "changedPct": 1.19,
-  "rawScore": 14,
-  "rawActivationProbability": 5,
-  "movementPercent": 1.19,
-  "addedPercent": 0,
-  "changedPercent": 1.19,
-  "scorePercent": 58.8,
-  "activationProbability": 5,
-  "score": 14,
-  "intensityClass": "LOW",
-  "overdrive": false,
+  "added": 4,
+  "changed": 0,
+  "movementCount": 4,
+  "movementPct": 4.76,
+  "addedPct": 4.76,
+  "changedPct": 0,
+  "rawScore": 114,
+  "rawActivationProbability": 30,
+  "movementPercent": 4.76,
+  "addedPercent": 4.76,
+  "changedPercent": 0,
+  "scorePercent": 100,
+  "activationProbability": 30,
+  "score": 114,
+  "intensityClass": "EXTREME",
+  "overdrive": true,
   "portalArmed": false,
   "launchImminent": false,
-  "signals": [],
+  "signals": [
+    "account",
+    "active",
+    "airdrop",
+    "connect",
+    "disabled",
+    "enabled",
+    "nonce",
+    "reward",
+    "rewards",
+    "solana",
+    "wallet"
+  ],
   "backendSignals": [],
-  "patternScore": 0,
-  "patterns": [],
-  "level": "LOW",
-  "significance": "LOW",
-  "rarityScore": 20,
-  "focusAreas": [],
-  "sensitiveHits": [],
+  "patternScore": 55,
+  "patterns": [
+    {
+      "tag": "PRE-ACTIVATION",
+      "boost": 15,
+      "confidence": "HIGH",
+      "reasons": [
+        "Wallet-related strings detected",
+        "Connect UI detected",
+        "UI still appears disabled"
+      ]
+    },
+    {
+      "tag": "REWARD_PREP",
+      "boost": 20,
+      "confidence": "HIGH",
+      "reasons": [
+        "Reward logic detected in code or strings",
+        "No confirming on-chain movement yet"
+      ]
+    },
+    {
+      "tag": "UI_ARMING",
+      "boost": 12,
+      "confidence": "HIGH",
+      "reasons": [
+        "Connect UI visible",
+        "CTA or interactive surface changed"
+      ]
+    },
+    {
+      "tag": "BEHAVIOR_SPIKE",
+      "boost": 10,
+      "confidence": "MEDIUM",
+      "reasons": [
+        "Behavioral signal convergence elevated (75/100)"
+      ]
+    },
+    {
+      "tag": "LAUNCH_IMMINENT",
+      "boost": 30,
+      "confidence": "CRITICAL",
+      "reasons": [
+        "Frontend strongly active",
+        "Reward preparation strong",
+        "Behavioral cadence accelerated",
+        "Multiple fresh surface changes detected"
+      ]
+    }
+  ],
+  "level": "CRITICAL",
+  "significance": "HIGH",
+  "rarityScore": 0,
+  "focusAreas": [
+    "REWARDS",
+    "AUTH",
+    "WALLET",
+    "ACCOUNT",
+    "SYSTEM"
+  ],
+  "sensitiveHits": [
+    "reward",
+    "rewards",
+    "airdrop",
+    "auth",
+    "wallet",
+    "connect",
+    "solana",
+    "account",
+    "enabled",
+    "disabled"
+  ],
   "changeTypes": [
+    "asset",
     "style"
   ],
   "insight": "No significant activity detected",
   "confidence": 0.2,
-  "tags": [],
-  "summary": "1 of 84 files show movement (1.19%). 0 new (0%) and 1 modified (1.19). No relevant signals.",
-  "note": "No strong signals at this time.",
-  "changedFiles": [
-    "css2.css"
+  "tags": [
+    "AUTH",
+    "REWARDS",
+    "CHAIN",
+    "SYSTEM",
+    "PRE-ACTIVATION",
+    "REWARD_PREP",
+    "UI_ARMING",
+    "BEHAVIOR_SPIKE",
+    "LAUNCH_IMMINENT"
   ],
-  "generatedAt": "2026-12-24T11:56:59.160Z",
-  "trend": -35.4,
-  "trendDirection": "DOWN",
+  "summary": "4 of 84 files show movement (4.76%). 4 new (4.76%) and 0 modified (0). Signals: account, active, airdrop, connect, disabled, enabled, nonce, reward, rewards, solana, wallet.",
+  "note": "Very strong signals of real activation or an imminent launch.",
+  "changedFiles": [
+    "_next_static_chunks_76570-c71a8742b495ee06.js",
+    "_next_static_chunks_app_layout-e771e58ea1a8a438.js",
+    "_next_static_chunks_webpack-675863754e0c5317.js",
+    "_next_static_css_ae792f223025968b.css"
+  ],
+  "generatedAt": "2026-12-24T12:37:12.201Z",
+  "trend": 51.8,
+  "trendDirection": "UP",
   "breakdown": {
     "frontend": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 100,
+      "weighted": 35,
+      "hits": [
+        "wallet_strings",
+        "connect_ui",
+        "disabled_state",
+        "enabled_state",
+        "cta_change",
+        "auth_flow"
+      ]
     },
     "infra": {
-      "raw": 40,
-      "weighted": 10,
+      "raw": 60,
+      "weighted": 15,
       "hits": [
         "new_chunks",
-        "css_change"
+        "css_change",
+        "js_change"
       ]
     },
     "rewards": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 75,
+      "weighted": 18.75,
+      "hits": [
+        "reward_logic",
+        "reward_activation",
+        "active_signal"
+      ]
     },
     "behavior": {
-      "raw": 0,
-      "weighted": 0,
-      "hits": []
+      "raw": 75,
+      "weighted": 11.25,
+      "hits": [
+        "multi_file_burst",
+        "recent_change_cluster",
+        "wallet_auth_reward_convergence"
+      ]
     },
     "onchain": {
       "raw": 0,
       "hits": []
     },
-    "patternBoost": 0,
-    "weightedBoost": 4,
+    "patternBoost": 87,
+    "weightedBoost": 14,
     "discoveryApiCount": 0,
     "discoveryKeywordCount": 0,
     "backendSignalCount": 0
   },
   "featureActivationEvidence": {
-    "classification": "DORMANT_FEATURE_SURFACE",
+    "classification": "BUNDLE_SURFACE_DRIFT",
     "comparable": true,
-    "buildChanged": false,
+    "buildChanged": true,
     "previousBuildId": "1798110665373",
-    "currentBuildId": "1798110665373",
+    "currentBuildId": "1798113641390",
     "buildIdSource": "FIRST_PARTY_JS_FINGERPRINT",
-    "bundleFingerprint": "ecfe70576fafc6c78488",
+    "bundleFingerprint": "51ac0d223f508614e991",
     "bundleCount": 71,
-    "bundleChanged": false,
+    "bundleChanged": true,
     "bundleDiff": {
       "comparable": true,
-      "status": "STABLE",
+      "status": "DRIFT",
       "previousBundleCount": 71,
       "currentBundleCount": 71,
-      "addedBundles": [],
-      "removedBundles": [],
+      "addedBundles": [
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/76570-c71a8742b495ee06.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-c71a8742b495ee06.js",
+          "sha256": "567980c66592bb97bfeecc3a2915b231b6c509bb64ffeedc79890ca8b7acdba3",
+          "size": 52318
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/layout-e771e58ea1a8a438.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-e771e58ea1a8a438.js",
+          "sha256": "4f8873f7315d63ac4e695eaf6bc103b20d30724521819c660cc7ca8ac143e434",
+          "size": 7393
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/webpack-675863754e0c5317.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-675863754e0c5317.js",
+          "sha256": "8dd65ef88fe11adde77637b44727c2606cc4d821d0533c38ff7d62acebe5c342",
+          "size": 23842
+        }
+      ],
+      "removedBundles": [
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/76570-5827bc4ff5e9a2bf.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-5827bc4ff5e9a2bf.js",
+          "sha256": "c31c6d7c9d075f7aae09c2fff158688eccfda6c4ac30ea547f0875da250207a2",
+          "size": 52318
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/app/layout-307329eec1a5c125.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-307329eec1a5c125.js",
+          "sha256": "358e5453d754706216ab42a8e9742a148c0f3890cf97581a641798eaf4ffca87",
+          "size": 7393
+        },
+        {
+          "key": "https://www.pond0x.com/_next/static/chunks/webpack-139b54223be4273b.js",
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-139b54223be4273b.js",
+          "sha256": "aaca79ebc29e197ec5085eb4d147785211be1ab2e8696bc9b546f38eab0864b5",
+          "size": 23842
+        }
+      ],
       "changedBundles": [],
       "addedRoutes": [],
       "removedRoutes": [],
@@ -106,24 +251,24 @@
     },
     "semanticChange": {
       "comparable": true,
-      "score": 0,
+      "score": 10.5,
       "level": "TRIVIAL",
-      "classification": "SEMANTICALLY_STABLE",
+      "classification": "STRUCTURAL_BUNDLE_CHANGE",
       "material": false,
       "highValueEvidence": [],
       "reasons": [
-        "No material semantic delta detected."
+        "0 changed, 3 added, 3 removed bundles."
       ],
       "components": {
-        "structural": 0,
+        "structural": 10.5,
         "semantic": 0,
         "activation": 0,
         "convergenceBonus": 0
       },
       "counts": {
         "changedBundles": 0,
-        "addedBundles": 0,
-        "removedBundles": 0,
+        "addedBundles": 3,
+        "removedBundles": 3,
         "addedRoutes": 0,
         "addedApiRoutes": 0,
         "addedKeywords": 0,
@@ -147,35 +292,51 @@
     "activationCluster": false
   },
   "advancedSignals": {
-    "frontend": [],
+    "frontend": [
+      "wallet_strings",
+      "connect_ui",
+      "disabled_state",
+      "enabled_state",
+      "cta_change",
+      "auth_flow"
+    ],
     "infra": [
       "new_chunks",
-      "css_change"
+      "css_change",
+      "js_change"
     ],
-    "rewards": [],
-    "behavior": [],
-    "frontendScore": 0,
-    "infraScore": 40,
-    "rewardsScore": 0,
-    "behaviorScore": 0,
-    "movementPct": 1.19,
-    "recentChangesCount": 1,
+    "rewards": [
+      "reward_logic",
+      "reward_activation",
+      "active_signal"
+    ],
+    "behavior": [
+      "multi_file_burst",
+      "recent_change_cluster",
+      "wallet_auth_reward_convergence"
+    ],
+    "frontendScore": 100,
+    "infraScore": 60,
+    "rewardsScore": 75,
+    "behaviorScore": 75,
+    "movementPct": 4.76,
+    "recentChangesCount": 4,
     "onchainStatus": "QUIET",
     "onchainAvailable": true,
     "onchainFresh": true,
     "hasOnchainMovement": false,
     "onchainScore": 0,
     "onchain": [],
-    "hasWalletStrings": false,
-    "hasConnectUI": false,
-    "hasDisabledState": false,
-    "hasEnabledState": false,
-    "hasRewardLogic": false,
-    "hasRewardActivation": false,
-    "hasAuthSignals": false,
+    "hasWalletStrings": true,
+    "hasConnectUI": true,
+    "hasDisabledState": true,
+    "hasEnabledState": true,
+    "hasRewardLogic": true,
+    "hasRewardActivation": true,
+    "hasAuthSignals": true,
     "hasClaimSignal": false,
     "hasEligibilitySignal": false,
-    "hasActiveSignal": false,
+    "hasActiveSignal": true,
     "hasApiSurface": false,
     "hasClaimApi": false,
     "hasRewardApi": false,
@@ -187,7 +348,7 @@
     "hasActiveTrue": false,
     "hasRewardsArray": false,
     "hasNewChunks": true,
-    "hasVisibleCTAChange": false
+    "hasVisibleCTAChange": true
   },
   "evidenceCorrelation": {
     "apiResponseDrift": false,
@@ -226,9 +387,9 @@
       "recipients": 0
     },
     "convergenceBonus": 0,
-    "semanticScore": 0,
+    "semanticScore": 10.5,
     "semanticScoreSource": "FEATURE_SEMANTIC_ENGINE",
-    "semanticClassification": "SEMANTICALLY_STABLE",
+    "semanticClassification": "STRUCTURAL_BUNDLE_CHANGE",
     "newExternalTransfers": 0,
     "newExternalRecipients": 0,
     "classification": "ISOLATED"
@@ -242,13 +403,13 @@
     "events": [
       {
         "domain": "webSurface",
-        "seenAt": "2026-12-24T11:36:07.669Z",
+        "seenAt": "2026-12-24T11:56:59.160Z",
         "source": "history",
         "detail": null
       }
     ],
-    "firstSeenAt": "2026-12-24T11:36:07.669Z",
-    "lastSeenAt": "2026-12-24T11:36:07.669Z",
+    "firstSeenAt": "2026-12-24T11:56:59.160Z",
+    "lastSeenAt": "2026-12-24T11:56:59.160Z",
     "spanMinutes": 0,
     "observedSequencePattern": null,
     "classification": "NONE",
@@ -359,12 +520,12 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 6,
+        "requestCount": 7,
         "sourceClasses": [
           "THIRD_PARTY"
         ],
         "resourceTypes": {
-          "image": 6
+          "image": 7
         },
         "present": true,
         "driftState": "STABLE"
@@ -480,12 +641,12 @@
         "host": "pbs.twimg.com",
         "role": "UNCLASSIFIED",
         "provider": null,
-        "requestCount": 6,
+        "requestCount": 7,
         "sourceClasses": [
           "THIRD_PARTY"
         ],
         "resourceTypes": {
-          "image": 6
+          "image": 7
         },
         "present": true,
         "driftState": "STABLE"
@@ -521,9 +682,9 @@
       }
     ],
     "inventory": {
-      "requestCount": 132,
+      "requestCount": 133,
       "firstPartyRequestCount": 100,
-      "thirdPartyRequestCount": 32,
+      "thirdPartyRequestCount": 33,
       "unknownRequestCount": 0,
       "hosts": [
         "api.web3modal.org",
@@ -556,7 +717,7 @@
       "resourceTypes": {
         "document": 1,
         "font": 4,
-        "image": 9,
+        "image": 10,
         "stylesheet": 9,
         "script": 72,
         "fetch": 37
@@ -564,15 +725,129 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-24_113509",
+      "baselineSnapshotId": "2026-12-24_115602",
       "status": "DRIFT",
-      "newSurfaceCount": 3,
-      "missingSurfaceCount": 4,
+      "newSurfaceCount": 10,
+      "missingSurfaceCount": 9,
       "newHostCount": 0,
       "missingHostCount": 0,
       "newHosts": [],
       "missingHosts": [],
       "newSurfaces": [
+        {
+          "url": "https://www.pond0x.com/_next/static/css/ae792f223025968b.css",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-675863754e0c5317.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-c71a8742b495ee06.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-e771e58ea1a8a438.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1820302701986537472/waUnahah_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1791821166631424000/0iVg-ZiO_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1814199471942639617/VP5NuFF9_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1759670067011223552/Kz-_ErvY_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1827792357862821888/Vipmw_d1_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1812890159114797057/NwkWVdPQ_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        }
+      ],
+      "missingSurfaces": [
+        {
+          "url": "https://www.pond0x.com/_next/static/css/0386a1cdc32a7194.css",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/webpack-139b54223be4273b.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/76570-5827bc4ff5e9a2bf.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
+        {
+          "url": "https://www.pond0x.com/_next/static/chunks/app/layout-307329eec1a5c125.js",
+          "origin": "https://www.pond0x.com",
+          "sourceHost": "www.pond0x.com",
+          "sourceClass": "FIRST_PARTY",
+          "method": "GET",
+          "resourceType": "script"
+        },
         {
           "url": "https://pbs.twimg.com/profile_images/1820093055036162048/P3ph9jJx_normal.jpg",
           "origin": "https://pbs.twimg.com",
@@ -590,41 +865,23 @@
           "resourceType": "image"
         },
         {
+          "url": "https://pbs.twimg.com/profile_images/1841147822638329859/2Mcc07Hs_normal.png",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
+          "url": "https://pbs.twimg.com/profile_images/1795262959314219008/ZAYeaLPV_normal.jpg",
+          "origin": "https://pbs.twimg.com",
+          "sourceHost": "pbs.twimg.com",
+          "sourceClass": "THIRD_PARTY",
+          "method": "GET",
+          "resourceType": "image"
+        },
+        {
           "url": "https://pbs.twimg.com/profile_images/1819817597782618112/Gmlt25JA_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        }
-      ],
-      "missingSurfaces": [
-        {
-          "url": "https://pbs.twimg.com/profile_images/1820830672463798273/A2l9Ndzt_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1792657233911631872/TR1vKYPp_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1371975144462225408/w0J6Hpy1_normal.jpg",
-          "origin": "https://pbs.twimg.com",
-          "sourceHost": "pbs.twimg.com",
-          "sourceClass": "THIRD_PARTY",
-          "method": "GET",
-          "resourceType": "image"
-        },
-        {
-          "url": "https://pbs.twimg.com/profile_images/1827792357862821888/Vipmw_d1_normal.jpg",
           "origin": "https://pbs.twimg.com",
           "sourceHost": "pbs.twimg.com",
           "sourceClass": "THIRD_PARTY",
@@ -648,13 +905,13 @@
   },
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-24_115602",
+    "snapshotId": "2026-12-24_123605",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-24T11:55:58.273Z",
+    "asOf": "2026-12-24T12:36:04.320Z",
     "retentionHours": 24,
     "maxItems": 2400,
     "partial": true,
@@ -679,7 +936,7 @@
       {
         "kind": "mining",
         "label": "Mining",
-        "reportedCount": 50,
+        "reportedCount": 32,
         "available": true
       },
       {
@@ -709,7 +966,7 @@
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 69,
+        "reportedCount": 67,
         "available": true
       }
     ],
@@ -717,13 +974,13 @@
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "mining": 9,
-      "swaps": 3
+      "mining": 8,
+      "swaps": 4
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 12,
+      "dynamicAccountLinksExcluded": 11,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
@@ -731,14 +988,12 @@
     "activityOnly": false
   },
   "discovery": {
-    "checkedAt": "2026-12-24T11:56:21.296Z",
-    "sourceSnapshotId": "2026-12-24_115602",
-    "snapshotDir": "2026-12-24_115602",
-    "newUnknownChange": true,
-    "keyFunctionCandidate": "a&&2e3",
-    "newLabels": [
-      "a&&2e3"
-    ],
+    "checkedAt": "2026-12-24T12:36:24.846Z",
+    "sourceSnapshotId": "2026-12-24_123605",
+    "snapshotDir": "2026-12-24_123605",
+    "newUnknownChange": false,
+    "keyFunctionCandidate": null,
+    "newLabels": [],
     "newRoutes": [],
     "newApiRoutes": [],
     "newLiveApiRoutes": [],
@@ -750,18 +1005,18 @@
       "changedRoutes": []
     }
   },
-  "whyItMatters": "",
-  "alphaScore": 16,
-  "alphaClass": "NOISE",
-  "triggerState": "IDLE",
-  "suggestedAction": "Ignore noise and continue baseline monitoring.",
+  "whyItMatters": "Wallet and authentication layers are being tightly integrated. Reward systems are a primary focus of current changes.",
+  "alphaScore": 100,
+  "alphaClass": "CRITICAL",
+  "triggerState": "TRIGGERED",
+  "suggestedAction": "Critical signal. Treat as imminent event candidate and escalate immediately.",
   "activationState": "IDLE",
   "activationAction": "No fresh activation event confirmed.",
-  "eventType": "NOISE",
-  "signalRegime": "NOISE DISGUISED AS SIGNAL",
-  "signalFusion": "UNCLASSIFIED SIGNAL MIX",
-  "priority": "LOW",
-  "eta": "unknown",
-  "signature": "LOW::10::::",
-  "alertSignature": "2cdf01577ecdcbd40769da2da8ac5c82e8021996a8a57acd807e0c51e2232c96"
+  "eventType": "REWARD ACTIVATION",
+  "signalRegime": "PRE-LAUNCH REAL",
+  "signalFusion": "FULL ACTIVATION STACK",
+  "priority": "CRITICAL",
+  "eta": "< 2h",
+  "signature": "CRITICAL::110::AUTH|BEHAVIOR_SPIKE|CHAIN|LAUNCH_IMMINENT|PRE-ACTIVATION|REWARDS|REWARD_PREP|SYSTEM|UI_ARMING::BEHAVIOR_SPIKE|LAUNCH_IMMINENT|PRE-ACTIVATION|REWARD_PREP|UI_ARMING",
+  "alertSignature": "5ca7f9659d767e0075b2dba6a9e830772568137617d620297a92f27c5bb3ebc3"
 }
