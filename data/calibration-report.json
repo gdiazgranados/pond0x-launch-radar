@@ -1,9 +1,9 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-24T01:36:20.483Z",
-  "sampleCount": 78,
+  "generatedAt": "2026-12-24T02:37:42.049Z",
+  "sampleCount": 79,
   "groundTruthEventCount": 4,
-  "exactSweepCount": 26,
+  "exactSweepCount": 27,
   "profiles": {
     "SENSITIVE": {
       "thresholds": {
@@ -19,14 +19,14 @@
         "strongSemantic": 50
       },
       "distribution": {
-        "QUIET": 53,
+        "QUIET": 54,
         "WATCH": 25
       },
       "nonQuietCount": 25,
       "runtimeOrHigherCount": 0,
-      "exactSweepCount": 26,
+      "exactSweepCount": 27,
       "reconstructedEvidenceCount": 0,
-      "usableEvidenceCount": 26,
+      "usableEvidenceCount": 27,
       "groundTruthMetrics": {
         "eventCount": 4,
         "signalCount": 25,
@@ -37,7 +37,7 @@
         "precision": 0,
         "recall": 0,
         "missRate": 100,
-        "falsePositiveRate": 32.05,
+        "falsePositiveRate": 31.65,
         "medianLeadMinutes": null,
         "lookbackMinutes": 1440,
         "postEventGraceMinutes": 60,
@@ -99,14 +99,14 @@
         "strongSemantic": 60
       },
       "distribution": {
-        "QUIET": 53,
+        "QUIET": 54,
         "WATCH": 25
       },
       "nonQuietCount": 25,
       "runtimeOrHigherCount": 0,
-      "exactSweepCount": 26,
+      "exactSweepCount": 27,
       "reconstructedEvidenceCount": 0,
-      "usableEvidenceCount": 26,
+      "usableEvidenceCount": 27,
       "groundTruthMetrics": {
         "eventCount": 4,
         "signalCount": 25,
@@ -117,7 +117,7 @@
         "precision": 0,
         "recall": 0,
         "missRate": 100,
-        "falsePositiveRate": 32.05,
+        "falsePositiveRate": 31.65,
         "medianLeadMinutes": null,
         "lookbackMinutes": 1440,
         "postEventGraceMinutes": 60,
@@ -179,14 +179,14 @@
         "strongSemantic": 70
       },
       "distribution": {
-        "QUIET": 53,
+        "QUIET": 54,
         "WATCH": 25
       },
       "nonQuietCount": 25,
       "runtimeOrHigherCount": 0,
-      "exactSweepCount": 26,
+      "exactSweepCount": 27,
       "reconstructedEvidenceCount": 0,
-      "usableEvidenceCount": 26,
+      "usableEvidenceCount": 27,
       "groundTruthMetrics": {
         "eventCount": 4,
         "signalCount": 25,
@@ -197,7 +197,7 @@
         "precision": 0,
         "recall": 0,
         "missRate": 100,
-        "falsePositiveRate": 32.05,
+        "falsePositiveRate": 31.65,
         "medianLeadMinutes": null,
         "lookbackMinutes": 1440,
         "postEventGraceMinutes": 60,
@@ -267,7 +267,7 @@
       "precision": 0,
       "recall": 0,
       "missRate": 100,
-      "falsePositiveRate": 32.05,
+      "falsePositiveRate": 31.65,
       "medianLeadMinutes": null,
       "lookbackMinutes": 1440,
       "postEventGraceMinutes": 60,
@@ -316,11 +316,115 @@
     },
     "note": "These metrics evaluate whether replayed decision states appeared near confirmed external distributor transfers. They do not measure launch prediction accuracy or reward eligibility."
   },
+  "portalActivityCalibration": {
+    "version": 1,
+    "scope": "OBSERVATIONAL_TELEMETRY_ONLY",
+    "automaticThresholdChanges": false,
+    "referenceCase": {
+      "id": "portal-activity-20261223-feed-noise",
+      "classification": "OBSERVATIONAL_NOISE_CASE",
+      "source": {
+        "branch": "radar-data",
+        "previousSnapshotId": "2026-12-24_003616",
+        "snapshotId": "2026-12-24_013515",
+        "sourceAsOf": "2026-12-24T01:35:13.200Z"
+      },
+      "legacy": {
+        "rawScore": 116.25,
+        "displayedScore": 100,
+        "correlationScore": 32,
+        "decisionState": "WATCH",
+        "decisionScore": 18,
+        "reportedNewApiRoutes": 12
+      },
+      "observations": {
+        "previousUiState": "LOADING",
+        "currentUiState": "LOADED",
+        "reappearedApi": "/api/activity",
+        "httpStatus": 200,
+        "apiVersion": 1,
+        "partial": false,
+        "refreshAfterMs": 10000,
+        "retentionHours": 24,
+        "maxItems": 2400,
+        "capturedItemCount": 30,
+        "visibleRows": 12,
+        "visibleKinds": {
+          "mining": 11,
+          "boosts": 1
+        },
+        "profileLinksMisclassified": 11,
+        "categories": [
+          {
+            "kind": "swaps",
+            "label": "Swaps",
+            "count": 200,
+            "available": true
+          },
+          {
+            "kind": "mining",
+            "label": "Mining",
+            "count": 200,
+            "available": true
+          },
+          {
+            "kind": "votes",
+            "label": "Votes",
+            "count": 0,
+            "available": true
+          },
+          {
+            "kind": "claims",
+            "label": "Claims",
+            "count": 0,
+            "available": true
+          },
+          {
+            "kind": "rewards",
+            "label": "Rewards",
+            "count": 0,
+            "available": true
+          },
+          {
+            "kind": "pro",
+            "label": "Pro",
+            "count": 0,
+            "available": true
+          },
+          {
+            "kind": "boosts",
+            "label": "Boosts",
+            "count": 75,
+            "available": true
+          }
+        ],
+        "rewardsFeedItemCount": 0,
+        "changedAssets": 0,
+        "unlockedFlags": 0,
+        "newlyReachableFeatureRoutes": 0,
+        "externalDistributorTransferObserved": false
+      },
+      "expected": {
+        "activityDerivedLaunchScore": 0,
+        "activityDerivedCorrelationScore": 0,
+        "activityDerivedNewApiRoutes": 0,
+        "scoreNeutral": true,
+        "groundTruthLaunchOutcome": "UNKNOWN"
+      },
+      "note": "Curated, aggregate-only regression case from the original captures. The old score is historical; expected values are the isolated activity contribution, not a recomputed full historical score or a ground-truth negative launch outcome."
+    },
+    "exactTelemetrySweeps": 1,
+    "observedActivitySweeps": 0,
+    "completeActivitySweeps": 0,
+    "activityOnlySweeps": 0,
+    "newlyObservedCategoryCounts": {},
+    "note": "Noise controls prevent feed data from scoring. Preserve original historical decisions; this labeled regression case is not counted as a confirmed launch or non-launch for precision/recall. Review new categories against independent evidence before considering activation weights."
+  },
   "archive": {
     "available": true,
-    "entryCount": 26,
+    "entryCount": 27,
     "firstObservedAt": "2026-12-23T03:36:16.384Z",
-    "lastObservedAt": "2026-12-24T01:36:20.153Z",
+    "lastObservedAt": "2026-12-24T02:37:41.664Z",
     "note": "Exact sweep evidence will gradually replace compatibility reconstruction as the archive grows."
   },
   "caution": "Calibration v3 combines exact registered on-chain outcomes, exact sweep evidence, and compatibility replay for older periods. Precision/recall remain coverage-sensitive for events predating the archive."
