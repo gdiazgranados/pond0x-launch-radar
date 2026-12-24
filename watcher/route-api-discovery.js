@@ -2,6 +2,7 @@
 
 const fs = require("fs-extra");
 const path = require("path");
+const { observationOf, successful } = require("./lib/api-observation");
 const { isObservationalApi, isDynamicAccountRoute, isolateActivityMarkup } = require("./lib/portal-activity");
 
 const TARGET_URL = "https://www.pond0x.com";
@@ -114,13 +115,12 @@ async function discoverCandidates(snapshotDir) {
     snapshotId: path.basename(snapshotDir),
     pageRoutes: unique(pageRoutes),
     apiRoutes: unique(apiRoutes),
-    liveCapturedApiRoutes: unique(
-      (Array.isArray(apiEntries) ? apiEntries : [])
-        .filter((entry) => entry?.sourceClass === "FIRST_PARTY")
-        .map((entry) => {
-          try { return normalizeRoute(new URL(entry.url).pathname); } catch { return null; }
-        }).filter(route => route && looksApi(route))
-    ),
+    capturedApis: Object.fromEntries((Array.isArray(apiEntries) ? apiEntries : []).flatMap(entry => {
+      try {
+        const u = new URL(entry.url), route = normalizeRoute(u.pathname);
+        return u.origin === TARGET_ORIGIN && route && looksApi(route) && (!entry.sourceClass || entry.sourceClass === "FIRST_PARTY") ? [[route, entry]] : [];
+      } catch { return []; }
+    })),
   };
 }
 
@@ -144,11 +144,11 @@ async function probe(route, kind) {
 
     const status = response.status;
     const live = kind === "API"
-      ? ((status >= 200 && status < 400) || [401, 403, 405].includes(status))
+      ? false
       : status >= 200 && status < 400;
     const exists = live || status !== 404;
 
-    return { probed: true, method, status, live, exists, reason: null };
+    return { probed: true, method, status, live, exists, reason: kind === "API" ? "HEAD_REACHABILITY_ONLY" : null };
   } catch (error) {
     return {
       probed: true,
@@ -169,7 +169,9 @@ function updateHistory(previous, kind, route, observation, checkedAt, snapshotId
   const firstSeenAt = before?.firstSeenAt || checkedAt;
   const previousLive = before?.live === true;
   const currentLive = observation.live === true;
-  const transition = !before
+  const transition = kind === "API"
+    ? !before ? "FIRST_OBSERVED" : before.observationVersion !== 2 ? "API_BASELINE" : currentLive ? "API_SUCCESS_OBSERVED" : "API_SUCCESS_NOT_OBSERVED"
+    : !before
     ? "FIRST_OBSERVED"
     : !previousLive && currentLive
       ? "DORMANT_TO_LIVE"
@@ -181,6 +183,8 @@ function updateHistory(previous, kind, route, observation, checkedAt, snapshotId
 
   return {
     key,
+    observationVersion: 2,
+    responseClass: observation.responseClass || null,
     kind,
     route,
     firstSeenAt,
@@ -218,8 +222,10 @@ async function main() {
 
   for (const item of bounded) {
     let observation;
-    if (item.kind === "API" && candidates.liveCapturedApiRoutes.includes(item.route)) {
-      observation = { probed: false, method: "CAPTURED", status: null, live: true, exists: true, reason: "OBSERVED_IN_RUNTIME" };
+    if (item.kind === "API" && candidates.capturedApis[item.route]) {
+      const entry = candidates.capturedApis[item.route];
+      const responseClass = observationOf(entry).responseClass;
+      observation = { probed: false, method: entry.method || "CAPTURED", status: Number(entry.status) || null, live: successful(entry), exists: Number(entry.status) !== 404, reason: responseClass, responseClass };
     } else {
       observation = await probe(item.route, item.kind);
     }
@@ -236,7 +242,7 @@ async function main() {
   const dormant = observations.filter((x) => !x.live);
 
   const result = {
-    version: 2,
+    version: 3,
     checkedAt,
     snapshotId: candidates.snapshotId,
     target: TARGET_URL,

@@ -93,11 +93,21 @@ export type DiscoveryMeta = {
   newKeywords?: string[]
   criticalKeywords?: string[]
 
+  newCapturedApiSuccessRoutes?: string[]
   apiResponseDrift?: {
+    scoreNeutral?: boolean
+    previousSnapshotId?: string | null
     detected?: boolean
     changedRouteCount?: number
     changedRoutes?: Array<{
       route?: string
+      previousStatus?: number | null
+      currentStatus?: number | null
+      classification?: string
+      requestComparable?: boolean
+      rpcMethod?: string | null
+      previousResponseClass?: string
+      currentResponseClass?: string
       previousFingerprint?: string | null
       currentFingerprint?: string | null
       previousSize?: number

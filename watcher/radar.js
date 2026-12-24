@@ -1018,6 +1018,7 @@ const oldApiData = oldApiFile
       newRoutes: discoveryNewRoutes.slice(0, 15),
       newApiRoutes: discoveryNewApiRoutes.slice(0, 20),
       newLiveApiRoutes: discoveryNewLiveApiRoutes.slice(0, 20),
+      newCapturedApiSuccessRoutes: discoveryMatchesCurrentSnapshot ? uniqueSortedStrings(discovery.newCapturedApiSuccessRoutes).slice(0,20) : [],
       newKeywords: discoveryNewKeywords.slice(0, 20),
       criticalKeywords: discoveryCriticalKeywords.slice(0, 20),
       apiResponseDrift:

@@ -78,8 +78,11 @@ function buildSemanticChangeScore({ bundleDiff = null, flagChanges = [], routeCh
 
   const addedApiRoutes = unique(bundleDiff.addedApiRoutes);
   const removedApiRoutes = unique(bundleDiff.removedApiRoutes);
-  const addedRoutes = unique(bundleDiff.addedRoutes);
-  const removedRoutes = unique(bundleDiff.removedRoutes);
+  const routeKey = route => String(route).toLowerCase().replace(/\/+$/, "");
+  const addedApiKeys = new Set(addedApiRoutes.map(routeKey));
+  const removedApiKeys = new Set(removedApiRoutes.map(routeKey));
+  const addedRoutes = unique(bundleDiff.addedRoutes).filter(route => !addedApiKeys.has(routeKey(route)));
+  const removedRoutes = unique(bundleDiff.removedRoutes).filter(route => !removedApiKeys.has(routeKey(route)));
   const addedKeywords = unique(bundleDiff.addedKeywords);
   const removedKeywords = unique(bundleDiff.removedKeywords);
   const addedFlags = unique(bundleDiff.addedFlags);

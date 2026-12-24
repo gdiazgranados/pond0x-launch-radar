@@ -2,6 +2,7 @@
 const fs = require("fs-extra");
 const path = require("path");
 const crypto = require("crypto");
+const { observeApi } = require("./lib/api-observation");
 
 const {
   extractFeatureSurface,
@@ -517,8 +518,9 @@ async function main() {
             `${responseUrl}\n${textBody}`
           );
 
+        const apiObservation = observeApi({ url: responseUrl, method, status, requestBody: response.request().postData(), responseBody: textBody });
         const backendSignals =
-          detectBackendSignals(textBody);
+          ["HTTP_SUCCESS", "RPC_RESULT"].includes(apiObservation.responseClass) ? detectBackendSignals(textBody) : [];
 
         const schemaPaths =
           extractJsonSchemaPaths(textBody);
@@ -528,6 +530,7 @@ async function main() {
 
         apiCaptured.push({
           ...entry,
+          apiObservation,
           endpointHints: hints,
           backendSignals,
           schemaPaths,
