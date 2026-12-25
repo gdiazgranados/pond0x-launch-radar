@@ -1,5 +1,6 @@
 const fs = require("fs-extra");
 const path = require("path");
+const { observationOf, successful, compareApiResponses } = require("./lib/api-observation");
 const {
   firstPartyResponse, isActivationApi, isDynamicAccountRoute,
   extractActivationApiRoutes, isolateActivityMarkup, observePortalActivity,
@@ -338,7 +339,7 @@ async function readSnapshotTextFiles(snapshotDir) {
 
       apiEntries = Array.isArray(apiJson) ? apiJson.filter(firstPartyResponse) : [];
       // Activity feed metadata and payload are observations, not activation strings.
-      apiText = JSON.stringify(apiEntries.filter(entry => isActivationApi(entry.url)));
+      apiText = JSON.stringify(apiEntries.filter(entry => isActivationApi(entry.url) && successful(entry) && new URL(entry.url).pathname !== "/api/solana/rpc"));
     } catch {
       apiText = "";
     }
@@ -412,6 +413,7 @@ async function readFirstPartyApiSchemas(
       if (!isActivationApi(route)) continue;
 
       schemas[route] = {
+        apiObservation: observationOf(entry),
         schemaFingerprint:
           entry.schemaFingerprint || null,
 
@@ -499,7 +501,11 @@ async function main() {
   const declaredApiRoutes =
     extractApiRoutesFromText(declaredText);
 
-  const liveApiRoutes = uniqueClean(apiEntries.map(entry => {
+  const capturedApiRoutes = uniqueClean(apiEntries.map(entry => {
+    try { return new URL(entry.url).pathname; } catch { return null; }
+  }).filter(isActivationApi));
+
+  const liveApiRoutes = uniqueClean(apiEntries.filter(successful).map(entry => {
     try { return new URL(entry.url).pathname; } catch { return null; }
   }).filter(isActivationApi));
 
@@ -511,7 +517,7 @@ async function main() {
 
   const apiRoutes = uniqueClean([
     ...declaredApiRoutes,
-    ...liveApiRoutes,
+    ...capturedApiRoutes,
   ]).filter(isActivationApi);
 
   const keywordCandidates =
@@ -575,76 +581,16 @@ async function main() {
         continue;
       }
 
-      const currentFingerprint =
-        currentSchema?.schemaFingerprint || null;
-
-      const previousFingerprint =
-        previousSchema?.schemaFingerprint || null;
-
-      if (
-        !currentFingerprint ||
-        !previousFingerprint ||
-        currentFingerprint === previousFingerprint
-      ) {
-        continue;
-      }
-
-      const currentPaths =
-        new Set(
-          currentSchema.schemaPaths || []
-        );
-
-      const previousPaths =
-        new Set(
-          previousSchema.schemaPaths || []
-        );
-
-      const addedPaths =
-        [...currentPaths].filter(
-          (value) =>
-            !previousPaths.has(value)
-        );
-
-      const removedPaths =
-        [...previousPaths].filter(
-          (value) =>
-            !currentPaths.has(value)
-        );
-
-      changedApiResponseRoutes.push({
-        route,
-
-        previousFingerprint,
-        currentFingerprint,
-
-        previousSize:
-          Number(
-            previousSchema.size || 0
-          ),
-
-        currentSize:
-          Number(
-            currentSchema.size || 0
-          ),
-
-        sizeDelta:
-          Number(
-            currentSchema.size || 0
-          ) -
-          Number(
-            previousSchema.size || 0
-          ),
-
-        addedPaths:
-          addedPaths.sort(),
-
-        removedPaths:
-          removedPaths.sort(),
-      });
+      const currentId = snapshotDir ? path.basename(snapshotDir) : null;
+      const distinctSamples = !!previousDiscovery.sourceSnapshotId && !!currentId && previousDiscovery.sourceSnapshotId < currentId;
+      const change = compareApiResponses(previousSchema, currentSchema, distinctSamples);
+      if (change) changedApiResponseRoutes.push({ route, ...change });
     }
   }
 
   const apiResponseDrift = {
+  scoreNeutral: true,
+  previousSnapshotId: previousDiscovery.sourceSnapshotId || null,
   detected:
     changedApiResponseRoutes.length > 0,
 
@@ -658,22 +604,20 @@ async function main() {
     ),
 };
 
-  const currentLiveApiRouteSet = new Set(
-    liveApiRoutes.map((route) =>
+  const currentCapturedApiRouteSet = new Set(
+    capturedApiRoutes.map((route) =>
       String(route || "").toLowerCase().trim()
     )
   );
 
   const hasPreviousLiveApiBaseline =
-    Array.isArray(previousDiscovery.liveApiRoutes);
+    previousDiscovery.detectorVersion === 2 && Array.isArray(previousDiscovery.capturedApiRoutes) && previousDiscovery.sourceSnapshotId !== (snapshotDir ? path.basename(snapshotDir) : null);
 
-  const previousLiveApiRouteSet = new Set(
-    hasPreviousLiveApiBaseline
-      ? previousDiscovery.liveApiRoutes.map((route) =>
-          String(route || "").toLowerCase().trim()
-        )
-      : []
-  );
+  const previousLiveApiRouteSet = new Set(uniqueClean([
+    ...(previousDiscovery.knownCapturedApiRoutes || []),
+    ...(previousDiscovery.capturedApiRoutes || []),
+    ...(previousDiscovery.liveApiRoutes || []),
+  ]));
 
   const declaredOnlyApiRoutes =
     declaredApiRoutes.filter((route) => {
@@ -682,7 +626,7 @@ async function main() {
 
       return (
         normalized &&
-        !currentLiveApiRouteSet.has(normalized)
+        !currentCapturedApiRouteSet.has(normalized)
       );
     });
 
@@ -693,7 +637,7 @@ async function main() {
             String(route || "").toLowerCase().trim();
 
           return (
-            normalized &&
+            normalized && normalized !== "/api/solana/rpc" &&
             !previousLiveApiRouteSet.has(normalized)
           );
         })
@@ -877,6 +821,9 @@ async function main() {
   const result = {
     checkedAt: new Date().toISOString(),
 
+    detectorVersion: 2,
+    capturedApiRoutes,
+    knownCapturedApiRoutes: uniqueClean([...previousLiveApiRouteSet, ...capturedApiRoutes]),
     sourceSnapshotId: currentSnapshotId,
     snapshotDir: currentSnapshotId,
 
@@ -930,8 +877,9 @@ async function main() {
     liveApiRoutes:
       liveApiRoutes.slice(0, 100),
 
-    newLiveApiRoutes:
-      newLiveApiRoutes.slice(0, 100),
+    // Compatibility field: a generic HTTP response is not independent activation evidence.
+    newLiveApiRoutes: [],
+    newCapturedApiSuccessRoutes: newLiveApiRoutes.slice(0, 100),
 
     declaredApiRoutes:
       declaredApiRoutes.slice(0, 250),

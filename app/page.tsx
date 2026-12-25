@@ -1059,6 +1059,16 @@ export default function Home() {
                         </div>
                       </div>
 
+                      {drift.classification && (
+                        <div className="mt-2 text-xs text-slate-300">
+                          {drift.classification === "FUNCTIONAL_API_TRANSITION" ? "Functional API transition (matched read-only request)" : "HTTP response change — function not verified"}
+                          {" · "}{drift.previousStatus ?? "?"} → {drift.currentStatus ?? "?"}
+                          {drift.rpcMethod ? " · " + drift.rpcMethod : ""}
+                          {" · "}{drift.requestComparable ? "Comparable request" : "Request comparability unverified"}
+                          {" · Score-neutral; claims and payouts not confirmed"}
+                        </div>
+                      )}
+
                       {!!drift.addedPaths?.length && (
                         <div className="mt-3">
                           <div className="mb-2 text-[11px] uppercase tracking-[0.2em] text-emerald-400">

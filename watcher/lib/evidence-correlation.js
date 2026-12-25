@@ -80,7 +80,7 @@ function buildEvidenceCorrelation({
   const correlationEvidence = {
     apiResponseDrift:
       discoveryMatchesCurrentSnapshot &&
-      discovery.apiResponseDrift?.detected === true,
+      discovery.apiResponseDrift?.detected === true && discovery.apiResponseDrift?.scoreNeutral !== true,
 
     newApiRoute:
       discoveryMatchesCurrentSnapshot &&

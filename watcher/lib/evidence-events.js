@@ -90,6 +90,16 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
     previousBuildId: feature.previousBuildId || null, currentBuildId: feature.currentBuildId || null },
     { startAt: previous.webProcessedThrough || latest.generatedAt, endAt: latest.generatedAt }, true,
     "Observed access or flag transition; claim availability is not established");
+  const drift = latest.discovery?.apiResponseDrift;
+  const snapshotTime = id => typeof id === "string" && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(id) ? Date.parse(id.replace("_","T").replace(/T(\d{2})(\d{2})(\d{2})$/, "T$1:$2:$3Z")) : NaN;
+  const priorApiAt = snapshotTime(drift?.previousSnapshotId), currentApiAt = snapshotTime(latest.snapshotId);
+  if (webFresh && Number.isFinite(priorApiAt) && currentApiAt > priorApiAt && currentApiAt <= now && now - currentApiAt <= 90*60000 && currentApiAt - priorApiAt <= 3*HOUR && latest.discovery?.sourceSnapshotId === latest.snapshotId && drift?.scoreNeutral === true &&
+      currentApiAt > (Date.parse(state.functionalApiProcessedThrough) || 0)) {
+    const rows = array(drift.changedRoutes).filter(row => row.classification === "FUNCTIONAL_API_TRANSITION" && row.requestComparable === true && row.currentResponseClass === "RPC_RESULT" && row.route === "/api/solana/rpc");
+    if (rows.length) event("FUNCTIONAL_API_TRANSITION", {changes:rows.map(row=>({kind:"read_rpc_recovered",target:row.route + " · " + row.rpcMethod,before:row.previousResponseClass,after:row.currentResponseClass})),previousSnapshotId:drift.previousSnapshotId,snapshotId:latest.snapshotId},
+      {startAt:iso(priorApiAt),endAt:iso(currentApiAt)}, true, "Matched read-only RPC request recovered; score-neutral, not evidence of claims, settlement or launch");
+    state.functionalApiProcessedThrough=iso(currentApiAt);
+  }
   // A separate, comparable unauthenticated infrastructure sample. A missing
   // endpoint in a capture does not prove a route is unavailable.
   const infraAt = Date.parse(infrastructure.checkedAt);
@@ -104,6 +114,8 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
       infraAt > (Date.parse(state.infrastructureProcessedThrough) || 0)) {
     const changes = [];
     const pending = [];
+    const suppressed = [];
+    const transitionStarts = [];
     const revision=minerRevisionTransition(infrastructure.minerVersionMonitor);
     const revisionCurrent=revision && revision.interval.endAt===infrastructure.checkedAt;
     if(revisionCurrent)event("MINER_REVISION_CHANGED", {changes:revision.changes}, revision.interval,true,
@@ -116,10 +128,15 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
       const current = array(infrastructure.routes).find(r=>r.route===p.route && r.complete===true);
       const values = p.category==="api" ? current?.apiEndpoints : current?.socketOrigins;
       if (!Array.isArray(values)) continue;
-      if (values.includes(p.value)===p.present) changes.push({
+      if (values.includes(p.value)===p.present) {
+        const row = {
         kind:p.category+(p.present?"_newly_observed":"_not_observed"),
         target:p.route+" · "+p.value,before:p.present?"not observed":"observed",after:p.present?"observed":"not observed"
-      });
+        };
+        const feedHealthy = webFresh && latest.portalActivity?.snapshotId === latest.snapshotId && latest.portalActivity?.httpStatus === 200 && Math.abs(Date.parse(latest.generatedAt)-infraAt) <= 15*60000;
+        if (p.category === "api" && p.route === "/" && p.value === "https://www.pond0x.com/api/activity" && feedHealthy) suppressed.push(row);
+        else { changes.push(row); transitionStarts.push(p.baselineAt || p.at); }
+      }
     }
     if (Number.isFinite(infraBefore) && infraBefore < infraAt && infraAt - infraBefore <= 3 * HOUR) {
       for (const row of array(infrastructure.changes)) {
@@ -131,13 +148,27 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
         if (Number.isInteger(row.previousStatus) && Number.isInteger(row.currentStatus) && row.previousStatus !== row.currentStatus && row.previousStatus >= 100 && row.previousStatus <= 599 && row.currentStatus >= 100 && row.currentStatus <= 599)
           changes.push({kind:"http_status_changed",target:row.route,before:row.previousStatus,after:row.currentStatus});
         for (const [category, diff] of [["api",row.api],["socket",row.sockets]]) {
-          for (const value of array(diff?.added).filter(safeEndpoint)) pending.push({route:row.route,category,value,present:true,at:infrastructure.checkedAt});
-          for (const value of array(diff?.removed).filter(safeEndpoint)) pending.push({route:row.route,category,value,present:false,at:infrastructure.checkedAt});
+          for (const value of array(diff?.added).filter(safeEndpoint)) pending.push({route:row.route,category,value,present:true,baselineAt:infrastructure.baselineAt,at:infrastructure.checkedAt});
+          for (const value of array(diff?.removed).filter(safeEndpoint)) pending.push({route:row.route,category,value,present:false,baselineAt:infrastructure.baselineAt,at:infrastructure.checkedAt});
         }
       }
     }
     state.pendingInfrastructureEndpoints=pending.slice(0,200);
-    if (changes.length) event("INFRASTRUCTURE_CHANGE", {changes:changes.slice(0,30), additionalChanges:Math.max(0,changes.length-30)}, {startAt:infrastructure.baselineAt,endAt:infrastructure.checkedAt},true,"Comparable public capture changed; not proof of migration, shutdown, claims, or launch");
+    if (suppressed.length) event("INFRASTRUCTURE_CHANGE", {changes:suppressed}, {startAt:infrastructure.baselineAt,endAt:infrastructure.checkedAt},false,"Home feed capture varied while independent same-sweep activity request returned HTTP 200; retained, not alerted");
+    if (changes.length) {
+      const groups = new Map();
+      for (const row of changes) {
+        const [route,endpoint] = row.target.split(" · ");
+        if (!endpoint) continue;
+        const key = row.kind + ":" + endpoint;
+        const group = groups.get(key) || {kind:row.kind,endpoint,routes:[]};
+        if (!group.routes.includes(route)) group.routes.push(route);
+        groups.set(key,group);
+      }
+      const dependencyGroups = [...groups.values()];
+      const startAt = [infrastructure.baselineAt,...transitionStarts].filter(t=>Number.isFinite(Date.parse(t))).sort((a,b)=>Date.parse(a)-Date.parse(b))[0] || infrastructure.checkedAt;
+      event("INFRASTRUCTURE_CHANGE", {changes, dependencyGroups, affectedRoutes:[...new Set(dependencyGroups.flatMap(g=>g.routes))]}, {startAt,endAt:infrastructure.checkedAt},true,"Comparable public capture changed; not proof of migration, shutdown, claims, or launch");
+    }
     const obs = infrastructure.miningCoverage?.observatory;
     const obsAt = Date.parse(obs?.generatedAt);
     const valid = obs?.subscriptionConfirmed === true && Number.isInteger(obs.observedMinerSignals) && obs.observedMinerSignals >= 0 && Math.abs(infraAt-obsAt) <= 120000;
@@ -176,7 +207,7 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
 }
 
 function formatEvidenceMessage(event) {
-  const titles = { FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
+  const titles = { FUNCTIONAL_API_TRANSITION: "Comparable read-only API recovered", FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
   const rows = array(event.evidence.transfers);
   const lines = [titles[event.kind], `Interval: ${event.interval.startAt} — ${event.interval.endAt}`];
   if (rows.length) {
@@ -186,7 +217,12 @@ function formatEvidenceMessage(event) {
       lines.push(`Amount (${mint}): ${rows.filter(row => row.mint === mint).reduce((sum, row) => sum + row.amount, 0)}`);
     }
   }
-  if (event.evidence.changes) lines.push(`Observed transitions: ${event.evidence.changes.length}`);
+  if (event.evidence.dependencyGroups?.length) lines.push("Unique dependency transitions: " + event.evidence.dependencyGroups.length + "; affected routes: " + event.evidence.affectedRoutes.length + "; raw observations: " + event.evidence.changes.length);
+  else if (event.evidence.changes) lines.push("Observed transitions: " + event.evidence.changes.length);
+  if (event.kind === "FUNCTIONAL_API_TRANSITION") {
+    for (const row of array(event.evidence.changes)) lines.push(row.target + ": " + row.before + " → " + row.after);
+    lines.push("Matched public read-only RPC response; score-neutral. Not proof of mining settlement, claims or launch.");
+  }
   if (event.kind === "INFRASTRUCTURE_CHANGE") lines.push("Public observations only; capture differences do not prove migration or endpoint shutdown.");
   if (event.kind === "MINER_REVISION_CHANGED") {
     for(const row of event.evidence.changes.filter(c=>["version_changed","static_worker_parameter","bundle_replacement"].includes(c.kind)))lines.push(`${row.target}: ${row.before} → ${row.after}`);

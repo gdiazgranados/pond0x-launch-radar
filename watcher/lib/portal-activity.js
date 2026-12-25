@@ -46,9 +46,10 @@ function firstPartyResponse(entry) {
 }
 
 function activationBackendSignals(entries) {
+  const { successful } = require("./api-observation");
   const result = new Set();
   for (const entry of Array.isArray(entries) ? entries : []) {
-    if (!firstPartyResponse(entry) || !isActivationApi(entry.url) || ![200,201,202,203,204,205,206].includes(Number(entry.status))) continue;
+    if (!firstPartyResponse(entry) || !isActivationApi(entry.url) || firstPartyPath(entry.url) === "/api/solana/rpc" || !successful(entry) || ![200,201,202,203,204,205,206].includes(Number(entry.status))) continue;
     for (const signal of Array.isArray(entry.backendSignals) ? entry.backendSignals : []) {
       if (signal === "rewards_array" && entry.schemaPaths?.includes("rewards[]:EMPTY_ARRAY")) continue;
       result.add(signal);
