@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/date"
 import { IndicatorHelp } from "./IndicatorHelp"
 import type { ChainIntelligence, ChainRecipient, HistoricalChainBaseline } from "../../types/radar"
 
@@ -6,12 +7,6 @@ function fmt(v: unknown, digits = 1) {
   return Number.isFinite(n)
     ? n.toLocaleString("en-US", { maximumFractionDigits: digits })
     : "—"
-}
-
-function when(v?: string | null) {
-  if (!v) return "—"
-  const d = new Date(v)
-  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString()
 }
 
 const RECIPIENT_DISPLAY_LIMIT = 10
@@ -304,7 +299,7 @@ export function ChainIntelligencePanel({
           </div>
 
           <div className="mt-2 font-mono text-sm text-white">
-            {when(p.nextFundingExpectedAt)}
+            {formatDate(p.nextFundingExpectedAt)}
           </div>
 
           <div className={`mt-2 text-xs ${windowState.tone}`}>
@@ -491,7 +486,7 @@ export function ChainIntelligencePanel({
 
           <div className="mt-3 flex flex-col gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-[11px] text-slate-400 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              Last observed transfer: {d.latestTransfer?.time ? when(d.latestTransfer.time) : "—"}
+              Last observed transfer: {d.latestTransfer?.time ? formatDate(d.latestTransfer.time) : "—"}
               {d.lastTransferAgeMinutes !== null && d.lastTransferAgeMinutes !== undefined
                 ? ` · ${fmt(d.lastTransferAgeMinutes)} min ago`
                 : ""}
@@ -539,7 +534,7 @@ export function ChainIntelligencePanel({
         </div>
 
         {recipients.length > 0 ? (
-          <div className="mt-4 overflow-x-auto">
+          <div role="region" aria-label="Tracked recipient history" tabIndex={0} className="mt-4 overflow-x-auto">
             <div className="mb-3 text-[11px] text-slate-500">
               Showing {fmt(priorityRecipients.length, 0)} of {fmt(observedRecipientCount, 0)} prioritized recipients
               {hiddenRecipientCount > 0
@@ -605,11 +600,11 @@ export function ChainIntelligencePanel({
                     </td>
 
                     <td className="py-3 pr-4 text-slate-400">
-                      {when(recipient.firstSeenAt)}
+                      {formatDate(recipient.firstSeenAt)}
                     </td>
 
                     <td className="py-3 pr-4 text-slate-400">
-                      {when(recipient.lastSeenAt)}
+                      {formatDate(recipient.lastSeenAt)}
                     </td>
 
                     <td className="py-3">

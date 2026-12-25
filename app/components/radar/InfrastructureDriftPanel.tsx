@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/date"
 import { MiningSessionLifecyclePanel, type MiningSessionLifecycle } from "./MiningSessionLifecyclePanel"
 import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
 import { MinerVersionPanel, type MinerVersionMonitor } from "./MinerVersionPanel"
@@ -44,7 +45,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
       <span className={verified ? "text-emerald-300 text-sm" : "text-amber-300 text-sm"}>{!report ? "AWAITING FIRST SWEEP" : stale ? "STALE COVERAGE" : report.status}</span>
     </div>
     {!report ? <p className="mt-2 text-sm text-slate-400">No infrastructure sweep has been published yet; mining visibility is unverified.</p> : <>
-      <p className="mt-2 text-xs text-slate-400">{report.scope} Checked {new Date(report.checkedAt).toLocaleString()}</p>
+      <p className="mt-2 text-xs text-slate-400">{report.scope} Checked {formatDate(report.checkedAt)}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-white/10 p-3"><p className="text-xs text-slate-400">PUBLIC ROUTES</p><p className="mt-1 text-2xl">{report.routes.filter(r => r.complete).length}/{report.routes.length}</p></div>
         <div className="rounded-xl border border-white/10 p-3"><p className="text-xs text-slate-400">MINING COVERAGE</p><p className="mt-1 text-sm font-semibold">{report.miningCoverage.state}</p></div>
@@ -54,10 +55,10 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
       <div className="mt-4 rounded-xl border border-white/10 p-3">
         <p className="text-xs text-slate-400">PONDSTREAM REPORTED PEERS (NOT MINERS)</p>
         <p className="mt-1 text-2xl text-cyan-300">{peer ? peerRange(peer) : "—"}</p>
-        {peer && <p className="mt-1 text-xs text-slate-400">{peer.flatMessages} flat messages · {peer.withSignatureField} with a signature field · {new Date(peer.at).toLocaleString()}{stale ? " · STALE" : ""}</p>}
+        {peer && <p className="mt-1 text-xs text-slate-400">{peer.flatMessages} flat messages · {peer.withSignatureField} with a signature field · {formatDate(peer.at)}{stale ? " · STALE" : ""}</p>}
         <p className="mt-2 text-xs text-slate-400">Upstream counter with unverified meaning; not a measure of active miners or hashrate.</p>
         {peerHistory.length > 0 && <details className="mt-3"><summary className="cursor-pointer text-sm text-cyan-300">{peerHistory.length} recent peer observations</summary>
-          <div className="mt-2 space-y-1">{[...peerHistory].reverse().slice(0,12).map(p => <div key={p.at} className="flex justify-between gap-3 text-xs"><span>{new Date(p.at).toLocaleString()}</span><span>{peerRange(p)}</span></div>)}</div>
+          <div className="mt-2 space-y-1">{[...peerHistory].reverse().slice(0,12).map(p => <div key={p.at} className="flex justify-between gap-3 text-xs"><span>{formatDate(p.at)}</span><span>{peerRange(p)}</span></div>)}</div>
         </details>}
       </div>
       <div className="mt-4 min-w-0 rounded-xl border border-white/10 p-3">
@@ -66,9 +67,9 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         <p className="mt-1 text-xs text-slate-400">Up to 168 hourly sweep observations over seven days; gaps are not backfilled. Counts represent frames in a bounded sample, not unique miners, cumulative rewards, or payouts.</p>
         {progressHistory.length > 0 && <details className="mt-3">
           <summary className="cursor-pointer text-sm text-cyan-300">View recent sample history ({progressHistory.length})</summary>
-          <div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs">
+          <div role="region" aria-label="Mining sample history" tabIndex={0} className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs">
             <thead className="text-slate-400"><tr>{["Sweep time","Coverage","Valid frames","Running + reward","Joining + reward","Claiming"].map(h=><th key={h} className="whitespace-nowrap px-2 py-2">{h}</th>)}</tr></thead>
-            <tbody>{progressHistory.slice().reverse().map(p=><tr key={p.checkedAt} className="border-t border-white/10"><td className="whitespace-nowrap px-2 py-2">{new Date(p.checkedAt).toLocaleString()}</td><td className="px-2">{p.state}</td>{[p.validFrames,p.runningWithReward,p.joiningWithReward,p.claiming].map((v,i)=><td key={i} className="px-2">{v??"—"}</td>)}</tr>)}</tbody>
+            <tbody>{progressHistory.slice().reverse().map(p=><tr key={p.checkedAt} className="border-t border-white/10"><td className="whitespace-nowrap px-2 py-2">{formatDate(p.checkedAt)}</td><td className="px-2">{p.state}</td>{[p.validFrames,p.runningWithReward,p.joiningWithReward,p.claiming].map((v,i)=><td key={i} className="px-2">{v??"—"}</td>)}</tr>)}</tbody>
           </table></div>
         </details>}
       </div>
@@ -79,10 +80,10 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
           <div className="min-w-0 rounded-lg border border-white/10 p-2"><p className="text-xs text-slate-400">Order-shaped rows</p><p className="text-xl">{hasPoolFrame?capture.latest?.sample.orderRows:"—"}</p></div>
           <div className="min-w-0 rounded-lg border border-white/10 p-2"><p className="text-xs text-slate-400">DLN API matches</p><p className="text-xl text-cyan-300">{hasPoolFrame?capture.latest?.matched:"—"}</p></div>
         </div>
-        <p className="mt-2 text-xs text-slate-400">First nonempty observation: {capture.firstNonEmpty?new Date(capture.firstNonEmpty.observedAt).toLocaleString():"Not yet observed"}</p>
-        <p className="mt-1 text-xs text-slate-400">Last nonempty observation: {capture.lastNonEmpty?new Date(capture.lastNonEmpty.observedAt).toLocaleString()+" · max "+capture.lastNonEmpty.sample.maxPoolSize+" rows":"Not yet observed"}</p>
+        <p className="mt-2 text-xs text-slate-400">First nonempty observation: {capture.firstNonEmpty?formatDate(capture.firstNonEmpty.observedAt):"Not yet observed"}</p>
+        <p className="mt-1 text-xs text-slate-400">Last nonempty observation: {capture.lastNonEmpty?formatDate(capture.lastNonEmpty.observedAt)+" · max "+capture.lastNonEmpty.sample.maxPoolSize+" rows":"Not yet observed"}</p>
         {capture.lastNonEmpty?.sample.rowShapes&&<p className="mt-1 text-xs text-slate-400">Last nonempty sample rows · native warped label: {capture.lastNonEmpty.sample.rowShapes.nativeWarped} · native eth label: {capture.lastNonEmpty.sample.rowShapes.nativeEth} · other native: {capture.lastNonEmpty.sample.rowShapes.nativeOther} · unrecognized: {capture.lastNonEmpty.sample.rowShapes.unrecognized}. Labels only, not attributed assets or miners.</p>}
-        <p className="mt-1 text-xs text-slate-400">Last DLN match: {capture.lastDlnMatch?new Date(capture.lastDlnMatch.observedAt).toLocaleString()+" · "+capture.lastDlnMatch.matched+" API match(es)":"Not yet observed"}</p>
+        <p className="mt-1 text-xs text-slate-400">Last DLN match: {capture.lastDlnMatch?formatDate(capture.lastDlnMatch.observedAt)+" · "+capture.lastDlnMatch.matched+" API match(es)":"Not yet observed"}</p>
         {capture.lastDlnMatch?.matches.filter(m=>m.status==="matched").map((m,i)=><p key={i} className="mt-1 text-xs text-cyan-300">DLN API · {m.source==="1"?"Ethereum":"Solana"} → {m.destination==="1"?"Ethereum":"Solana"} · requested asset: {dlAssetLabel[m.token??"other"]??"Unknown"} · {m.state??"unknown state"} · destination reference {m.destinationReference?"present":"not established"}</p>)}
         <p className="mt-2 text-xs text-slate-400">Hourly bounded samples, not continuous monitoring. Empty or unavailable does not establish absence of mining or rewards. API matches do not prove on-chain finality or a mining payout.</p>
       </div>}
@@ -104,7 +105,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
       {report.networkIntelligence && <NetworkIntelligencePanel data={report.networkIntelligence} stale={!!stale}/> }
       {report.chainContext && <p className="mt-3 text-xs text-slate-400">On-chain context: {report.chainContext.status} · {report.chainContext.activityState}. {report.chainContext.relationship}</p>}
       {report.miningCoverage.reasons.map(reason => <p key={reason} className="mt-2 text-sm text-amber-300">{reason}</p>)}
-      <div className="mt-4 overflow-x-auto"><table className="w-full text-left text-xs">
+      <div role="region" aria-label="Infrastructure route comparison" tabIndex={0} className="mt-4 overflow-x-auto"><table className="w-full text-left text-xs">
         <thead className="text-slate-400"><tr><th className="py-2">Route</th><th>Status</th><th>API endpoints</th><th>Socket origins</th><th>Observed version</th></tr></thead>
         <tbody>{report.routes.map(route => <tr key={route.route} className="border-t border-white/10"><td className="py-2">{route.route}</td><td>{route.documentStatus ?? "Unknown"}{route.walletGate ? " · wallet gated" : ""}</td><td>{route.apiEndpoints.length}</td><td>{route.socketOrigins.length}</td><td>{route.version || "—"}</td></tr>)}</tbody>
       </table></div>
