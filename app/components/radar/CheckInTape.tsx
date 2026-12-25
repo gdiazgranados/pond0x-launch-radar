@@ -1,3 +1,4 @@
+import { RadarTimestamp } from "./RadarTimestamp"
 import { SectionTitle } from "./SectionTitle"
 
 type CheckInStatus =
@@ -8,8 +9,8 @@ type CheckInStatus =
 
 type CheckInItem = {
   id: string
-  time: string
-  full: string
+  time?: string
+  full?: string
   status: CheckInStatus | string
 }
 
@@ -57,7 +58,7 @@ export function CheckInTape({
         subtitle="Recent monitoring sweeps"
       />
 
-      <div className="mt-3 max-h-[260px] overflow-y-auto pr-1">
+      <div role="region" aria-label="Recent check-ins" tabIndex={0} className="mt-3 max-h-[260px] overflow-y-auto pr-1">
         <div className="space-y-1.5">
           {items.length > 0 ? (
             items.map((item, index) => {
@@ -66,19 +67,19 @@ export function CheckInTape({
               return (
                 <div
                   key={`${item.id}-${index}`}
-                  className="grid grid-cols-[minmax(0,auto)_1fr_auto] items-center gap-3 rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-xs transition-colors hover:border-white/20"
+                  className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-xs transition-colors hover:border-white/20"
                   title={item.full}
                 >
-                  <span className="whitespace-nowrap text-slate-500">
-                    {item.time}
+                  <span className="text-slate-300">
+                    <RadarTimestamp value={item.time} />
                   </span>
 
-                  <div className="flex min-w-0 items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2 sm:flex-1">
                     <span
                       className={`h-2 w-2 shrink-0 rounded-full ${statusPalette.dot}`}
                     />
 
-                    <span className="truncate text-slate-300">
+                    <span className="text-slate-300">
                       ✓ sweep completed
                     </span>
                   </div>

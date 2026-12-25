@@ -25,11 +25,11 @@ export function TrendGraph({
             width={width}
             height={height}
             viewBox={`0 0 ${width} ${height}`}
-            className="w-full min-w-[600px]"
+            className="h-auto w-full"
             role="img"
             aria-label="Trend graph of movement score evolution"
           >
-            <polyline fill="none" stroke="#22d3ee" strokeWidth="2" points={points} />
+            <polyline fill="none" stroke="#22d3ee" strokeWidth="2" vectorEffect="non-scaling-stroke" points={points} />
           </svg>
         </div>
       ) : (

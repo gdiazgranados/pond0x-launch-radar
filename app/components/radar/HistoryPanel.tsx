@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/date"
 import { SectionTitle } from "./SectionTitle"
 import {
   clampPercent,
@@ -6,17 +7,6 @@ import {
   probabilityClass,
 } from "../../lib/radar"
 import type { RadarData } from "../../types/radar"
-
-function formatMexicoCityDate(value?: string | null) {
-  if (!value) return "—"
-
-  const dt = new Date(value)
-  if (Number.isNaN(dt.getTime())) return "—"
-
-  return dt.toLocaleString("es-MX", {
-    timeZone: "America/Mexico_City",
-  })
-}
 
 export function HistoryPanel({
   history,
@@ -46,9 +36,9 @@ export function HistoryPanel({
                 key={`${item.id || "history"}-${item.generatedAt || index}-${index}`}
                 className="rounded-xl border border-white/10 bg-black/20 p-4"
               >
-                <div className="flex items-center justify-between gap-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
                   <span className="text-slate-400">
-                    {formatMexicoCityDate(item.generatedAt)}
+                    {formatDate(item.generatedAt)}
                   </span>
 
                   <span className={`rounded-full border px-2 py-0.5 ${palette.badge}`}>
@@ -56,7 +46,7 @@ export function HistoryPanel({
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-3">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm text-white">
                     Score:{" "}
                     <span className="font-semibold">{scorePercent}/100</span>

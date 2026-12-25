@@ -43,3 +43,9 @@ jobs:
 
       - name: Validate repository
         run: npm run check
+
+      - name: Install Chromium for dashboard UX regression
+        run: npx playwright install --with-deps chromium
+
+      - name: Check responsive Radar with fixed data
+        run: node scripts/quality/radar-ux-smoke.mjs

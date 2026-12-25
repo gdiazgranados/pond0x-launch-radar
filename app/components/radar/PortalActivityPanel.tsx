@@ -1,3 +1,4 @@
+import { RadarTimestamp } from "./RadarTimestamp"
 import type { PortalActivity } from "../../types/radar"
 
 const numberFormat = new Intl.NumberFormat("en-US")
@@ -37,7 +38,7 @@ export function PortalActivityPanel({ activity }: { activity?: PortalActivity | 
           </div>
           {activity.telemetryHealth && <p className="mt-3 text-xs text-amber-200">Telemetry coverage: {activity.telemetryHealth.state.replaceAll("_"," ")} · {activity.telemetryHealth.consecutiveSweeps} consecutive sweep(s). {activity.telemetryHealth.comparableCounts ? "Comparable rolling window" : "Count deltas unavailable"}. Unavailable does not mean zero.</p>}
           {activity.activityOnly && <p className="mt-3 text-xs text-cyan-200">Activity only · no scoring activation evidence in this sweep.</p>}
-          {activity.asOf && <p className="mt-4 text-xs text-slate-400">Feed as of {activity.asOf.replace("T", " ").replace(/\.\d+Z$/, " UTC")}{activity.retentionHours != null ? ` · ${activity.retentionHours}h rolling window` : ""}{activity.partial === true ? " · Partial" : ""}</p>}
+          {activity.asOf && <p className="mt-4 text-xs text-slate-400">Feed as of <RadarTimestamp value={activity.asOf} />{activity.retentionHours != null ? ` · ${activity.retentionHours}h rolling window` : ""}{activity.partial === true ? " · Partial" : ""}</p>}
           {activity.categories.length > 0 && (
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
               {activity.categories.map(category => {
