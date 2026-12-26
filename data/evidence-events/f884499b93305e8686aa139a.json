@@ -1,0 +1,50 @@
+{
+  "id": "f884499b93305e8686aa139a",
+  "version": 1,
+  "kind": "INFRASTRUCTURE_CHANGE",
+  "observedAt": "2026-12-26T12:34:59.835Z",
+  "interval": {
+    "startAt": "2026-12-26T10:35:20.677Z",
+    "endAt": "2026-12-26T12:34:43.566Z"
+  },
+  "context": {
+    "chainStatus": "NO_NEW_TRANSFERS",
+    "webStatus": "NO_NEW_CHANGE",
+    "chainObservedAt": "2026-12-26T12:34:25.718Z",
+    "webObservedAt": "2026-12-26T12:34:58.975Z",
+    "claimsAvailable": "NOT_CONFIRMED"
+  },
+  "evidence": {
+    "changes": [
+      {
+        "kind": "api_newly_observed",
+        "target": "/solana/leaderboard · https://www.pond0x.com/api/solana/rewardpool",
+        "before": "not observed",
+        "after": "observed"
+      }
+    ],
+    "dependencyGroups": [
+      {
+        "kind": "api_newly_observed",
+        "endpoint": "https://www.pond0x.com/api/solana/rewardpool",
+        "routes": [
+          "/solana/leaderboard"
+        ]
+      }
+    ],
+    "affectedRoutes": [
+      "/solana/leaderboard"
+    ]
+  },
+  "decision": {
+    "eligible": true,
+    "reason": "Comparable public capture changed; not proof of migration, shutdown, claims, or launch",
+    "ruleVersion": "evidence-v1"
+  },
+  "delivery": {
+    "status": "OBSERVATION_ONLY",
+    "sentAt": null
+  },
+  "detailPath": "/events/f884499b93305e8686aa139a",
+  "message": "Observed infrastructure change\nInterval: 2026-12-26T10:35:20.677Z — 2026-12-26T12:34:43.566Z\nUnique dependency transitions: 1; affected routes: 1; raw observations: 1\nPublic observations only; capture differences do not prove migration or endpoint shutdown.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/f884499b93305e8686aa139a"
+}
