@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T17:36:24.219Z",
-  "regime": "COOLING",
-  "confidence": 65,
-  "candidateRegime": "COOLING",
-  "candidateConfidence": 65,
+  "generatedAt": "2026-12-26T18:35:44.955Z",
+  "regime": "QUIET",
+  "confidence": 60,
+  "candidateRegime": "QUIET",
+  "candidateConfidence": 60,
   "history": {
     "stage": "USABLE",
-    "exactSweepCount": 100,
+    "exactSweepCount": 101,
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-26_173520",
-    "generatedAt": "2026-12-26T17:36:23.833Z",
-    "decisionState": "QUIET",
-    "activityScore": 0
+    "snapshotId": "2026-12-26_183443",
+    "generatedAt": "2026-12-26T18:35:44.691Z",
+    "decisionState": "WATCH",
+    "activityScore": 15
   },
   "baseline": {
     "recentWindowSweeps": 6,
@@ -23,13 +23,20 @@
     "previousSixSweepAverageActivity": 2.5
   },
   "trendContext": {
-    "status": "NORMAL",
-    "anomalyScore": 0,
-    "driverCount": 0,
-    "drivers": []
+    "status": "ELEVATED",
+    "anomalyScore": 81.5,
+    "driverCount": 1,
+    "drivers": [
+      {
+        "metric": "semantic",
+        "value": 14,
+        "percentile": 97,
+        "trend": "FALLING"
+      }
+    ]
   },
   "reasons": [
-    "Recent activity has materially declined from the preceding baseline."
+    "Observed activity does not satisfy a stronger regime definition."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
