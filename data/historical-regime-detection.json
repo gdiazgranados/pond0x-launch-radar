@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T20:35:00.004Z",
-  "regime": "QUIET",
-  "confidence": 85,
-  "candidateRegime": "QUIET",
-  "candidateConfidence": 85,
+  "generatedAt": "2026-12-26T21:36:02.306Z",
+  "regime": "BUILDING",
+  "confidence": 70,
+  "candidateRegime": "BUILDING",
+  "candidateConfidence": 70,
   "history": {
     "stage": "USABLE",
-    "exactSweepCount": 104,
+    "exactSweepCount": 105,
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-26_203402",
-    "generatedAt": "2026-12-26T20:34:59.697Z",
-    "decisionState": "QUIET",
-    "activityScore": 0
+    "snapshotId": "2026-12-26_213457",
+    "generatedAt": "2026-12-26T21:36:02.014Z",
+    "decisionState": "WATCH",
+    "activityScore": 10
   },
   "baseline": {
     "recentWindowSweeps": 6,
@@ -24,12 +24,20 @@
   },
   "trendContext": {
     "status": "NORMAL",
-    "anomalyScore": 0,
-    "driverCount": 0,
-    "drivers": []
+    "anomalyScore": 79.1,
+    "driverCount": 1,
+    "drivers": [
+      {
+        "metric": "semantic",
+        "value": 9,
+        "percentile": 91.8,
+        "trend": "RISING"
+      }
+    ]
   },
   "reasons": [
-    "Current exact sweep has no meaningful activation, evidence, or historical-driver activity."
+    "Recent activity is rising relative to the preceding baseline.",
+    "1 historical drivers are rising."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
