@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T06:36:15.185Z",
+  "generatedAt": "2026-12-26T07:36:41.962Z",
   "status": "LIVE_OBSERVATION",
   "state": "ISSUANCE_OBSERVED",
   "scoreNeutral": true,
@@ -8,18 +8,18 @@
   "tokens": {
     "paper": {
       "mint": "PAPERu8xjrqfjBLj8XG6FCiokuk7pG1GzUbRTYwX1nU",
-      "supply": 11847.748333
+      "supply": 11867.470675
     },
     "ccpu": {
       "mint": "CCPU6wgqmMiWigL3Tffpg7NgPfKuBRePTmrhxqqizWSa",
-      "supply": 12110.976967,
-      "reserveBalance": 11859.633518
+      "supply": 12130.699309,
+      "reserveBalance": 11879.35586
     }
   },
   "accounting": {
     "reservePaperDelta": 11.885185,
     "supplyGap": 263.228634,
-    "vaultUsdc": 12088.022366,
+    "vaultUsdc": 12107.943924,
     "backingRatio": 1.0203,
     "backingStatus": "PARTIAL_OBSERVATION",
     "note": "Vault USDC is observable, but a balance alone does not prove a legal or programmatic 1:1 redemption claim."
@@ -28,8 +28,8 @@
     "portalPaper": "HISTORICAL_QUOTE",
     "usdcToPaper": "NOT_TESTED",
     "paperToUsdc": "NOT_TESTED",
-    "usdcToCcpu": "NOT_TESTED",
-    "ccpuToUsdc": "NOT_TESTED",
+    "usdcToCcpu": "QUOTE_AVAILABLE",
+    "ccpuToUsdc": "QUOTE_AVAILABLE",
     "quotes": {
       "usdcToPaper": {
         "error": "HTTP_400"
@@ -38,10 +38,24 @@
         "error": "HTTP_400"
       },
       "usdcToCcpu": {
-        "error": "HTTP_400"
+        "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputMint": "CCPU6wgqmMiWigL3Tffpg7NgPfKuBRePTmrhxqqizWSa",
+        "inAmount": "1000000",
+        "outAmount": "999000",
+        "priceImpactPct": "1.0",
+        "routeLabels": [
+          "Meteora DLMM"
+        ]
       },
       "ccpuToUsdc": {
-        "error": "HTTP_400"
+        "inputMint": "CCPU6wgqmMiWigL3Tffpg7NgPfKuBRePTmrhxqqizWSa",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmount": "1000000",
+        "outAmount": "999000",
+        "priceImpactPct": "1.0",
+        "routeLabels": [
+          "Meteora DLMM"
+        ]
       }
     }
   },
@@ -49,16 +63,22 @@
     "issuanceObserved": true,
     "issuanceEvents": [
       {
+        "signature": "49SnUHuTAhacZdA3bKCVZip9xt4VK1fMPxcjTgpgSnnRwFtrQLY9zuqRUEs6qnk5NuER2Btu5eWymRNRadbfrvHh",
+        "timestamp": "2026-12-26T07:06:10.000Z",
+        "paperAmount": 9.861669,
+        "ccpuAmount": 19.723338
+      },
+      {
+        "signature": "5z1K3Mut8m1ti7EsDFh5ogpepEdSkroT5K7piDjtyHJNKC7LPKxGqhx55YL1XFsBogCfua22jvgnQJfKPDFSrFcc",
+        "timestamp": "2026-12-26T07:04:59.000Z",
+        "paperAmount": 9.860673,
+        "ccpuAmount": 19.721346
+      },
+      {
         "signature": "59apvYnAc5F7UGAkReNQyCCXY6VBnzb5RkGPy8FKveFxT9kcVjdv9mgEbfK6ntkXR2ruStfv9gd1pMKqUZmAMu9r",
         "timestamp": "2026-12-25T09:00:04.000Z",
         "paperAmount": 19.014068,
         "ccpuAmount": 38.028136
-      },
-      {
-        "signature": "5JV84VEsH7gDtuJN2X8xygJySshgAb4h8XPmGRzhHX6K1EEFtasvdwHhVJb3ZfueU4pAiJocqhSxbsyVdzEQ9ymb",
-        "timestamp": "2026-12-25T07:07:28.000Z",
-        "paperAmount": 3,
-        "ccpuAmount": 3
       }
     ],
     "redemptionObserved": false
