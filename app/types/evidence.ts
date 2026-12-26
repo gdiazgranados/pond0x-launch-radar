@@ -1,3 +1,5 @@
+import type { BoostTransition } from "./radar"
+
 export type EvidenceEvent = {
   id: string
   kind: string
@@ -8,6 +10,8 @@ export type EvidenceEvent = {
     transfers?: { id: string; kind: string; signature: string; from: string; to: string; mint: string; amount: number; occurredAt: string; explorerUrl: string }[]
     changes?: { kind: string; target: string; before: string | number | boolean; after: string | number | boolean }[]
     issues?: string[]
+    boostTransitions?: BoostTransition[]
+    scoreNeutral?: boolean
   }
   decision: { eligible: boolean; reason: string; ruleVersion: string }
   delivery: { status: string; sentAt: string | null }

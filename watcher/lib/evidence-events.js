@@ -90,6 +90,30 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
     previousBuildId: feature.previousBuildId || null, currentBuildId: feature.currentBuildId || null },
     { startAt: previous.webProcessedThrough || latest.generatedAt, endAt: latest.generatedAt }, true,
     "Observed access or flag transition; claim availability is not established");
+
+  // Score-neutral metadata transitions only, confirmed in two healthy
+  // distinct captures, using the same immutable evidence/delivery pipeline.
+  const boost = latest.boostIntelligence;
+  if (webFresh && boost?.version===1 && boost.scoreNeutral===true && boost.coverage==="COMPLETE" &&
+      boost.snapshotId===latest.snapshotId && fresh(boost.capturedAt,now) &&
+      Date.parse(boost.capturedAt)>(Date.parse(state.boostProcessedThrough)||0)) {
+    for (const kind of ["BOOST_DISCOVERED","BOOST_DEFINITION_CHANGED"]) {
+      const transitions=array(boost.transitions).filter(t=>t.kind===kind&&t.snapshotId===latest.snapshotId&&
+        t.firstSnapshotId!==t.snapshotId&&t.confirmedAt===boost.capturedAt&&
+        Date.parse(t.firstObservedAt)<Date.parse(t.confirmedAt)&&
+        Date.parse(t.confirmedAt)-Date.parse(t.firstObservedAt)<=3*HOUR&&
+        typeof t.id==="string"&&typeof t.after?.name==="string"&&array(t.after?.sources).length>0&&
+        (kind==="BOOST_DISCOVERED"?!t.before:!!t.before&&t.before.hash!==t.after.hash));
+      if(!transitions.length)continue;
+      const startAt=transitions.map(t=>t.firstObservedAt).sort((a,b)=>Date.parse(a)-Date.parse(b))[0];
+      const label=row=>row?row.name+" — "+row.details:"Not previously confirmed";
+      event(kind,{changes:transitions.map(t=>({kind:"static_catalog_metadata",target:t.id,before:label(t.before),after:label(t.after)})),
+        boostTransitions:transitions,scoreNeutral:true,snapshotId:boost.snapshotId},
+        {startAt,endAt:boost.capturedAt},true,
+        "Public JS metadata verified in two distinct healthy captures; not a confirmed new deployment, eligibility change, activation or payout");
+    }
+    state.boostProcessedThrough=boost.capturedAt;
+  }
   const drift = latest.discovery?.apiResponseDrift;
   const snapshotTime = id => typeof id === "string" && /^\d{4}-\d{2}-\d{2}_\d{6}$/.test(id) ? Date.parse(id.replace("_","T").replace(/T(\d{2})(\d{2})(\d{2})$/, "T$1:$2:$3Z")) : NaN;
   const priorApiAt = snapshotTime(drift?.previousSnapshotId), currentApiAt = snapshotTime(latest.snapshotId);
@@ -207,7 +231,7 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
 }
 
 function formatEvidenceMessage(event) {
-  const titles = { FUNCTIONAL_API_TRANSITION: "Comparable read-only API recovered", FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
+  const titles = { BOOST_DISCOVERED: "Boost / reward metadata newly observed", BOOST_DEFINITION_CHANGED: "Boost / reward metadata changed", FUNCTIONAL_API_TRANSITION: "Comparable read-only API recovered", FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
   const rows = array(event.evidence.transfers);
   const lines = [titles[event.kind], `Interval: ${event.interval.startAt} — ${event.interval.endAt}`];
   if (rows.length) {
@@ -219,6 +243,11 @@ function formatEvidenceMessage(event) {
   }
   if (event.evidence.dependencyGroups?.length) lines.push("Unique dependency transitions: " + event.evidence.dependencyGroups.length + "; affected routes: " + event.evidence.affectedRoutes.length + "; raw observations: " + event.evidence.changes.length);
   else if (event.evidence.changes) lines.push("Observed transitions: " + event.evidence.changes.length);
+  if (["BOOST_DISCOVERED","BOOST_DEFINITION_CHANGED"].includes(event.kind)) {
+    for (const row of array(event.evidence.changes).slice(0,6)) lines.push(row.target+": "+String(row.before).slice(0,180)+" → "+String(row.after).slice(0,180));
+    if(event.evidence.changes.length>6)lines.push("Additional definitions in the evidence record.");
+    lines.push("Static catalog only, confirmed in two healthy captures. Score-neutral; runtime, eligibility, claims and payouts are not confirmed.");
+  }
   if (event.kind === "FUNCTIONAL_API_TRANSITION") {
     for (const row of array(event.evidence.changes)) lines.push(row.target + ": " + row.before + " → " + row.after);
     lines.push("Matched public read-only RPC response; score-neutral. Not proof of mining settlement, claims or launch.");

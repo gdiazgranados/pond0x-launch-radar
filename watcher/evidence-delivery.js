@@ -6,7 +6,7 @@ const EVENT_ID=/^[a-f0-9]{24}$/;
 const SITE="https://pond0x-launch-radar.vercel.app";
 const RAW="https://raw.githubusercontent.com/gdiazgranados/pond0x-launch-radar/radar-data/data";
 const STATUSES=new Set(["RESERVED","SENT","REJECTED","UNCONFIRMED","NOT_SENT_MISSING_CREDENTIALS","OVERLAP_CROSS_CHAIN"]);
-const LEVELS={FUNCTIONAL_API_TRANSITION:"INFO",WEB_CHANGE:"INFO",FUNDS_MOVEMENT:"WARNING",MONITORING_PROBLEM:"WARNING",INFRASTRUCTURE_CHANGE:"INFO",MINER_SIGNAL_OBSERVED:"WARNING",MINER_REVISION_CHANGED:"INFO"};
+const LEVELS={BOOST_DISCOVERED:"INFO",BOOST_DEFINITION_CHANGED:"INFO",FUNCTIONAL_API_TRANSITION:"INFO",WEB_CHANGE:"INFO",FUNDS_MOVEMENT:"WARNING",MONITORING_PROBLEM:"WARNING",INFRASTRUCTURE_CHANGE:"INFO",MINER_SIGNAL_OBSERVED:"WARNING",MINER_REVISION_CHANGED:"INFO"};
 const time=x=>typeof x==="string"?Date.parse(x):NaN;
 const fresh=(v,now)=>Number.isFinite(time(v))&&time(v)<=now&&time(v)>now-MAX_AGE;
 function read(file,fallback){
@@ -30,7 +30,8 @@ function level(event){
  if(event?.decision?.eligible!==true||event?.version!==1||event?.delivery?.status!=="OBSERVATION_ONLY"||!EVENT_ID.test(event.id||"")||
     event.detailPath!=="/events/"+event.id||typeof event.message!=="string"||!event.message.endsWith("Evidence: "+SITE+event.detailPath)||
     event.message.length>3800||event.context?.claimsAvailable!=="NOT_CONFIRMED")return null;
- if(["FUNCTIONAL_API_TRANSITION","WEB_CHANGE","INFRASTRUCTURE_CHANGE","MINER_SIGNAL_OBSERVED","MINER_REVISION_CHANGED"].includes(event.kind)&&!event.evidence?.changes?.length)return null;
+ if(["BOOST_DISCOVERED","BOOST_DEFINITION_CHANGED"].includes(event.kind)&&(event.evidence?.scoreNeutral!==true||!event.evidence?.boostTransitions?.length))return null;
+ if(["BOOST_DISCOVERED","BOOST_DEFINITION_CHANGED","FUNCTIONAL_API_TRANSITION","WEB_CHANGE","INFRASTRUCTURE_CHANGE","MINER_SIGNAL_OBSERVED","MINER_REVISION_CHANGED"].includes(event.kind)&&!event.evidence?.changes?.length)return null;
  if(event.kind==="FUNDS_MOVEMENT"&&!event.evidence?.transfers?.length)return null;
  if(event.kind==="MONITORING_PROBLEM"&&!event.evidence?.issues?.length)return null;
  return Object.hasOwn(LEVELS,event.kind)?LEVELS[event.kind]:null;

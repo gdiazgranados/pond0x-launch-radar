@@ -17,6 +17,7 @@ const { buildDetectionResultBuilder } = require("./lib/detection-result");
 const { isActivationApi, isDynamicAccountRoute, activationBackendSignals } = require("./lib/portal-activity");
 
 const { firstPartyScripts, vocabulary, calibrateAssets } = require("./lib/sweep-calibration");
+const { analyzeBoostCatalog, scanBoostBundles, observeBoostIntelligence } = require("./lib/boost-intelligence");
 
 const KEY_SIGNALS = [
   "claim",
@@ -444,13 +445,14 @@ async function main() {
   const allSignals = new Set();
   const changedFiles = [];
   const oldScripts = firstPartyScripts(oldDir ? await readJsonSafe(path.join(oldDir, "urls.json"), []) : []);
-  const newScripts = firstPartyScripts(await readJsonSafe(path.join(newDir, "urls.json"), []));
+  const capturedEntries = await readJsonSafe(path.join(newDir, "urls.json"), []);
+  const newScripts = firstPartyScripts(capturedEntries);
   const oldVocabulary = new Set(), newVocabulary = new Set();
   let comparableScriptFiles = oldScripts.size > 0 && newScripts.size > 0;
   for (const [scripts, files, words] of [[oldScripts, oldMap, oldVocabulary], [newScripts, newMap, newVocabulary]]) {
     for (const name of scripts) {
       if (!files.has(name)) { comparableScriptFiles = false; continue; }
-      try { vocabulary(await fs.readFile(files.get(name), "utf8"), words); }
+      try { vocabulary(analyzeBoostCatalog(await fs.readFile(files.get(name), "utf8")).activationText, words); }
       catch { comparableScriptFiles = false; }
     }
   }
@@ -867,6 +869,21 @@ const oldApiData = oldApiFile
 
   const snapshotId = path.basename(newDir);
   const generatedAt = new Date().toISOString();
+  // Reuse the on-disk public JS capture; no additional HTTP or wallet requests.
+  const priorLatest = await readJsonSafe(path.join(publicDir, "latest.json"), {});
+  const boostScan = await scanBoostBundles({
+    entries: capturedEntries,
+    healthy: captureCoverage.status === "HEALTHY",
+    readFile: async file => {
+      const name = file.slice("assets/".length);
+      if (!newMap.has(name)) throw new Error("Captured JS body unavailable");
+      return fs.readFile(newMap.get(name));
+    },
+  });
+  const boostIntelligence = observeBoostIntelligence({
+    scan: boostScan, previous: priorLatest.boostIntelligence,
+    snapshotId, capturedAt: manifest.capturedAt,
+  });
   const normalizedPatterns = ensureArray(radarScore.patterns).map(normalizePatternEntry);
   const rawScore = round(weightedRawScore);
   const scorePercent = normalizeScoreToPercent(rawScore);
@@ -981,6 +998,7 @@ const oldApiData = oldApiFile
       backendSignalCount: uniqueBackendSignals.length,
     },
     featureActivationEvidence,
+    boostIntelligence,
     advancedSignals,
 
     evidenceCorrelation,
@@ -1076,7 +1094,3 @@ main().catch((err) => {
   console.error("Error:", err.message || err);
   process.exit(1);
 });
-
-
-
-

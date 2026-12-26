@@ -1,3 +1,4 @@
+const { analyzeBoostCatalog } = require("./lib/boost-intelligence");
 const fs = require("fs-extra");
 const path = require("path");
 const { observationOf, successful, compareApiResponses } = require("./lib/api-observation");
@@ -357,7 +358,7 @@ async function readSnapshotTextFiles(snapshotDir) {
         const full = path.join(assetsDir, file);
         const content = await fs.readFile(full, "utf8");
 
-        chunks.push(content);
+        chunks.push(analyzeBoostCatalog(content).activationText);
       } catch {
         // Ignore binary/minified read failures.
       }

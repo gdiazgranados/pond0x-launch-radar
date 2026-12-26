@@ -35,6 +35,18 @@ export default async function EvidencePage({ params }: { params: Promise<{ id: s
       {event.evidence.changes?.map((change, index) => <article key={`${change.target}-${index}`} className="mt-3 rounded-xl border border-white/10 p-4 text-sm">
         <p className="break-all">{change.kind}: {change.target}</p><p>{String(change.before)} → {String(change.after)}</p>
       </article>)}
+      {event.evidence.boostTransitions?.map(transition => <article key={transition.id} className="mt-3 rounded-xl border border-white/10 p-4 text-sm">
+        <p className="font-medium text-cyan-200">{transition.id} · Static metadata</p>
+        <p className="mt-2 text-slate-400">First observed: {transition.firstObservedAt} · Confirmed in capture: {transition.confirmedAt}</p>
+        {([["Previous",transition.before],["Current",transition.after]] as const).map(([label,definition]) => {
+          const d = typeof definition === "object" ? definition : null
+          return d && <div key={String(label)} className="mt-3 min-w-0">
+            <p className="text-slate-400">{String(label)} · {d.name}</p>
+            <p className="break-words">{d.details}</p>
+            {d.sources.map(source => <div key={source.url+source.sha256} className="mt-2 break-all text-xs text-slate-400">{source.url}<br />SHA-256: {source.sha256}</div>)}
+          </div>
+        })}
+      </article>)}
       {event.evidence.issues?.map(issue => <p key={issue} className="mt-3 text-amber-200">{issue}</p>)}
     </div>
   </main>

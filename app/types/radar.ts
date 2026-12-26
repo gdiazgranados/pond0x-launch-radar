@@ -349,7 +349,53 @@ export type PortalActivity = {
   rewardsFeedItemCount: number | null
 }
 
+export type BoostDefinition = {
+  id: string
+  name: string
+  details: string
+  hash: string
+  sources: { url: string; sha256: string }[]
+}
+export type BoostTransition = {
+  kind: "BOOST_DISCOVERED" | "BOOST_DEFINITION_CHANGED"
+  id: string
+  before: BoostDefinition | null
+  after: BoostDefinition
+  firstObservedAt: string
+  confirmedAt: string
+  firstSnapshotId: string
+  snapshotId: string
+}
+export type BoostIntelligence = {
+  version: 1
+  scoreNeutral: true
+  snapshotId: string
+  capturedAt: string
+  coverage: "COMPLETE" | "PARTIAL"
+  baselineEstablished: boolean
+  scriptCount: number
+  scannedCount: number
+  observedCount: number
+  conflictCount: number
+  candidateCount: number
+  records: {
+    id: string
+    candidate: boolean
+    expectedName: string | null
+    firstSeenAt: string | null
+    lastSeenAt: string | null
+    observedThisSweep: boolean
+    status: "CODE_VERIFIED" | "NOT_OBSERVED" | "UNVERIFIED_CANDIDATE" | "CONFLICTING_DEFINITIONS"
+    observed: BoostDefinition | null
+    confirmed: BoostDefinition | null
+    pending: { hash: string; firstObservedAt: string; snapshotId: string } | null
+  }[]
+  transitions: BoostTransition[]
+  interpretation: string
+}
+
 export type RadarData = {
+  boostIntelligence?: BoostIntelligence | null
   portalActivity?: PortalActivity | null
   buildCalibration?: {mode: string; rawChangedFileCount: number; firstPartyScriptChanges: number; scoringMovementPct: number; rawMovementPct: number; novelKeywords: string[]; excludedKeywordCount: number; interpretation: string}
   id: string

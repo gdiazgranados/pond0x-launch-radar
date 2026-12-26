@@ -18,6 +18,7 @@ import { SentinelPanel } from "./components/radar/SentinelPanel"
 import { ChainIntelligencePanel } from "./components/radar/ChainIntelligencePanel"
 import { InfrastructureDriftPanel } from "./components/radar/InfrastructureDriftPanel"
 import { PortalActivityPanel } from "./components/radar/PortalActivityPanel"
+import { BoostIntelligencePanel } from "./components/radar/BoostIntelligencePanel"
 import { FeatureActivationPanel } from "./components/radar/FeatureActivationPanel"
 import { MiningIntelligencePanel } from "./components/radar/MiningIntelligencePanel"
 
@@ -1018,6 +1019,7 @@ export default function Home() {
 
           <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
           <PortalActivityPanel activity={current?.portalActivity} />
+          <BoostIntelligencePanel report={current?.boostIntelligence} />
           <FeatureActivationPanel
             data={current}
           />
@@ -1480,4 +1482,3 @@ export default function Home() {
     </main>
   )
 }
-
