@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
+import { PublicAnalytics } from "./components/radar/PublicAnalytics"
 import { CalibrationLearningMount } from "./components/radar/CalibrationLearningMount"
 
 const geistSans = Geist({
@@ -29,6 +30,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
         <CalibrationLearningMount />
+        <PublicAnalytics />
       </body>
     </html>
   )
