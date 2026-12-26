@@ -1019,7 +1019,7 @@ export default function Home() {
 
           <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
           <PortalActivityPanel activity={current?.portalActivity} />
-          <BoostIntelligencePanel report={current?.boostIntelligence} />
+          <BoostIntelligencePanel report={current?.boostIntelligence} payments={current?.hashBoostIntelligence} />
           <FeatureActivationPanel
             data={current}
           />
@@ -1482,3 +1482,4 @@ export default function Home() {
     </main>
   )
 }
+

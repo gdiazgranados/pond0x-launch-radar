@@ -1,4 +1,4 @@
-import type { BoostIntelligence } from "../../types/radar"
+import type { BoostIntelligence, HashBoostIntelligence } from "../../types/radar"
 
 const labels = {
   CODE_VERIFIED: "Static code verified",
@@ -12,7 +12,30 @@ function stamp(value: string | null) {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" }).format(new Date(value)) + " UTC"
 }
 
-export function BoostIntelligencePanel({ report }: { report?: BoostIntelligence | null }) {
+function HashBoostPayments({ report }: { report?: HashBoostIntelligence | null }) {
+  const label = report?.status === "RECIPIENT_WINDOW_SCANNED" ? "Recipient window scanned" : report?.status === "PARTIAL" ? "Partial coverage" : report?.status === "STALE" ? "Previous observation (stale)" : "Awaiting / unavailable"
+  const unavailable = !report || report.status === "UNAVAILABLE"
+  return <div className="mt-5 border-t border-white/10 pt-4" aria-label="Hash Boost Intelligence">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="text-base font-semibold text-slate-100">Hash Boost Intelligence</h3>
+      <span className={"text-xs "+(report?.status==="RECIPIENT_WINDOW_SCANNED"?"text-cyan-200":"text-amber-200")}>{label}</span>
+    </div>
+    <p className="mt-1 text-xs text-slate-400">Finalized SOL payments with the exact hashboost memo to one observed recipient. No launch score contribution.</p>
+    {report && <>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-left text-xs text-slate-300 tabular-nums">
+          <thead className="text-slate-400"><tr><th scope="col" className="p-2">Window</th><th scope="col" className="p-2">Payments</th><th scope="col" className="p-2">Unique wallets</th><th scope="col" className="p-2">SOL paid</th></tr></thead>
+          <tbody>{report.windows.map(w=><tr key={w.hours} className="border-t border-white/10"><th scope="row" className="p-2">{w.hours}h</th><td className="p-2">{unavailable ? "—" : w.payments}</td><td className="p-2">{unavailable ? "—" : w.uniquePayers}</td><td className="p-2">{unavailable ? "—" : w.sol.toLocaleString("en-US",{maximumFractionDigits:9})}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-xs text-slate-400">Observation: {stamp(report.checkedAt)} · {report.coverage.signatureRows} signatures scanned · {report.coverage.unresolved} pending detail checks.</p>
+    </>}
+    <p className="mt-2 text-xs leading-relaxed text-slate-400">Observed minimums, not ecosystem totals. Payment is not evidence of Boost credit, mining rewards, or release. Fees excluded.</p>
+    {report && <details className="mt-2 text-xs text-slate-400"><summary className="cursor-pointer">Source and coverage</summary><p className="mt-2 break-all">Recipient: <a href={"https://solscan.io/account/"+report.recipient} target="_blank" rel="noreferrer" className="text-cyan-200 underline">{report.recipient}</a></p><p className="mt-1">{report.coverage.pages} signature pages · {report.coverage.memoCandidates} memo candidates · {report.coverage.detailRequests} new transaction checks · {report.coverage.errors+report.coverage.invalid} unavailable/invalid results. The signature memo index and recipient scope can miss payments.</p></details>}
+  </div>
+}
+
+export function BoostIntelligencePanel({ report, payments }: { report?: BoostIntelligence | null; payments?: HashBoostIntelligence | null }) {
   return (
     <section aria-label="Boost & Reward Intelligence" className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -61,6 +84,8 @@ export function BoostIntelligencePanel({ report }: { report?: BoostIntelligence 
           </div>
         </details>
       </>}
+      <HashBoostPayments report={payments} />
     </section>
   )
 }
+
