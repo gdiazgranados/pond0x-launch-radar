@@ -1,3 +1,4 @@
+const { analyzeBoostCatalog } = require("./boost-intelligence");
 const fs = require("fs-extra");
 const path = require("path");
 const crypto = require("crypto");
@@ -205,13 +206,16 @@ async function extractFeatureSurface({ captured, outDir, baseUrl }) {
       continue;
     }
 
+    const rawSize = Buffer.byteLength(text, "utf8");
+    text = analyzeBoostCatalog(text).activationText;
+
     if (entry.sourceClass === "FIRST_PARTY" && entry.sha256) {
       bundleInventory.push({
         key: normalizeBundleUrl(entry.url || entry.file),
         url: entry.url || null,
         file: entry.file || null,
         sha256: entry.sha256,
-        size: Number(entry.size || Buffer.byteLength(text, "utf8")),
+        size: Number(entry.size || rawSize),
         semantic: extractSemanticEvidence(text),
       });
     }

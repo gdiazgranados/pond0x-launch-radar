@@ -1,7 +1,7 @@
 "use client"
 
 import EcosystemNavigation from "../components/ecosystem-navigation"
-import Link from "next/link"
+import { RadarNavigation } from "./components/radar/RadarNavigation"
 import { IndicatorHelp } from "./components/radar/IndicatorHelp"
 import { useEffect, useMemo, useState } from "react"
 import { useRadarData } from "./hooks/useRadarData"
@@ -17,9 +17,7 @@ import { TrendGraph } from "./components/radar/TrendGraph"
 import { SentinelPanel } from "./components/radar/SentinelPanel"
 import { ChainIntelligencePanel } from "./components/radar/ChainIntelligencePanel"
 import { InfrastructureDriftPanel } from "./components/radar/InfrastructureDriftPanel"
-import { PortalActivityPanel } from "./components/radar/PortalActivityPanel"
 import { FeatureActivationPanel } from "./components/radar/FeatureActivationPanel"
-import { MiningIntelligencePanel } from "./components/radar/MiningIntelligencePanel"
 
 import { EvidencePanel } from "./components/radar/EvidencePanel"
 import {
@@ -207,7 +205,6 @@ export default function Home() {
     heartbeatData,
     chainIntelligence,
     chainBaseline,
-    miningIntelligence,
     readFreshness,
     evidenceLedger,
     telegramDeliveryTest,
@@ -617,7 +614,7 @@ export default function Home() {
         <header
           className={`mb-5 rounded-3xl border p-5 transition-all duration-500 ${priorityMode.headerClass}`}
         >
-          <nav aria-label="Radar navigation" className="mb-5 flex gap-3"><Link href="/" aria-current="page" className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-200">Dashboard</Link><Link href="/guide" className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-cyan-400">Guía / Q&amp;A</Link></nav>
+          <RadarNavigation active="dashboard" />
           <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.32em] text-cyan-400">
@@ -1017,7 +1014,6 @@ export default function Home() {
           </div>
 
           <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
-          <PortalActivityPanel activity={current?.portalActivity} />
           <FeatureActivationPanel
             data={current}
           />
@@ -1469,7 +1465,6 @@ export default function Home() {
               baseline={chainBaseline}
             />
 
-            <MiningIntelligencePanel mining={miningIntelligence} />
           </div>
 
           <div className="min-w-0">
