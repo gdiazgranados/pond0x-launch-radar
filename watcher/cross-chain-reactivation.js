@@ -2,6 +2,7 @@
 // Dedicated cross-chain observation and Telegram delivery. No wallet, no DB, no legacy alerts.
 const fs=require("node:fs");
 const path=require("node:path");
+const {readReserve,decodeTransfers,buildObservation}=require("./lib/distributor-flow-evidence");
 const A={
  pndc:"0x423f4e6138e475d85cf7ea071ac92097ed631eea",
  warp:"0x4E810aD33733BEF360B12eB59C98c1D5D3A225F8",
@@ -75,7 +76,7 @@ async function distributorAccounts(rpc){
  });
  if(accounts.length>3||new Set(accounts).size!==accounts.length)throw Error("Account coverage limit");
  // Slot of account lookup precedes subsequent finalized head read.
- return {accounts,position:slot(r.context.slot)};
+ return {accounts,position:slot(r.context.slot),reserve:readReserve(r,accounts)};
 }
 async function signatureWindow(rpc,address,prior,head){
  const result=new Map();let before;
@@ -117,7 +118,7 @@ function classifySol(tx,ref,route,accounts){
  }
  return [...found].map(kind=>({id:route+":"+ref.signature+":"+kind,route,kind,...ref}));
 }
-async function solEvents(rpc,route,prior,head,accounts){
+async function solEvents(rpc,route,prior,head,accounts,flowParts){
  if(prior==null)return {position:head,events:[],status:"BASELINE"};
  if(head<prior)throw Error("Finalized slot behind cursor");
  if(!accounts.length)return {position:prior,events:[],status:"NO_CURRENT_ACCOUNTS"};
@@ -126,10 +127,15 @@ async function solEvents(rpc,route,prior,head,accounts){
  if(refs.size>40)throw Error("Transaction coverage limit");
  const events=[]; const values=[...refs.values()];
  for(let i=0;i<values.length;i+=5){
-  const group=await Promise.all(values.slice(i,i+5).map(async ref=>classifySol(await rpc("getTransaction",[ref.signature,{encoding:"jsonParsed",commitment:"finalized",maxSupportedTransactionVersion:0}]),ref,route,accounts)));
+  const group=await Promise.all(values.slice(i,i+5).map(async ref=>{
+   const tx=await rpc("getTransaction",[ref.signature,{encoding:"jsonParsed",commitment:"finalized",maxSupportedTransactionVersion:0}]);
+   const events=classifySol(tx,ref,route,accounts);
+   if(flowParts&&route==="distributor")flowParts.push(decodeTransfers(tx,ref,accounts));
+   return events;
+  }));
   events.push(...group.flat());
  }
- return {position:head,events,status:"COVERED"};
+ return {position:head,events,status:"COVERED",...(flowParts?{refCount:values.length}:{})};
 }
 function makeMessage(events){
  const lines=["Pond0x · CROSS-CHAIN ACTIVITY","New finalized on-chain observations (not proof of mining rewards or bridge activation)."];
@@ -146,6 +152,7 @@ function makeMessage(events){
 async function observe(state,eth,sol,run,now=new Date().toISOString()){
  validateState(state);
  const next=structuredClone(state);const all=[];
+ let flowInput={previous:state.rewardsClaims,now,prior:state.cursors.distributor?.position??null,position:null,status:"UNAVAILABLE_OR_INCOMPLETE",reserve:null,parts:[],refCount:null};
  // Persist an unresolved previous reservation as uncertain; never auto-resend.
  for(const d of next.deliveries)if(d.status==="RESERVED")d.status="UNCONFIRMED";
  const task=async(route,fn)=>{
@@ -163,9 +170,14 @@ async function observe(state,eth,sol,run,now=new Date().toISOString()){
   task("wormholeMint",async p=>solEvents(sol,"wormholeMint",p,await sh,[A.wormholeMint])),
   task("distributor",async p=>{
    const a=await distributorAccounts(sol);
-   return solEvents(sol,"distributor",p,a.position,a.accounts);
+   flowInput.reserve=a.reserve;
+   const result=await solEvents(sol,"distributor",p,a.position,a.accounts,flowInput.parts);
+   flowInput={...flowInput,position:result.position,status:result.status,refCount:result.refCount??null};
+   return result;
   })
  ]);
+ // Enrichment is deliberately isolated from the existing cursor, Score and delivery path.
+ try{next.rewardsClaims=buildObservation(flowInput);}catch{/* Keep previous evidence; its timestamp will not match this sweep. */}
  next.checkedAt=now;
  if(all.length){
   // Save reservation and cursor BEFORE contacting Telegram, under the same git writer lock.

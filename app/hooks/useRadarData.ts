@@ -14,6 +14,7 @@ import type {
   TelegramHealth,
 } from "../types/radar"
 
+import type { RewardsClaimsView } from "../lib/rewards-claims"
 import type { RadarReadFreshness } from "../lib/radar-read-freshness"
 import type { EvidenceLedger, TelegramDeliveryTest, EvidenceDeliveryState } from "../types/evidence"
 import type { MiningIntelligence } from "../components/radar/MiningIntelligencePanel"
@@ -40,6 +41,7 @@ type RadarApiResponse = {
   heartbeatData?: HeartbeatData | null
   heartbeat?: HeartbeatData | null
   meta?: RadarApiSyncMeta
+  rewardsClaims?: RewardsClaimsView | null
   chainIntelligence?: ChainIntelligence | null
   chainBaseline?: HistoricalChainBaseline | null
   systemHealth?: SystemHealth | null
@@ -190,6 +192,7 @@ export function useRadarData() {
   const [error, setError] = useState<string | null>(null)
   const [meta, setMeta] = useState<RadarApiSyncMeta | null>(null)
 
+  const [rewardsClaims, setRewardsClaims] = useState<RewardsClaimsView | null>(null)
   const [chainIntelligence, setChainIntelligence] = useState<ChainIntelligence | null>(null)
   const [chainBaseline, setChainBaseline] = useState<HistoricalChainBaseline | null>(null)
   const [systemHealth, setSystemHealth] = useState<SystemHealth | null>(null)
@@ -288,6 +291,7 @@ export function useRadarData() {
     )
     setMeta(json?.meta || null)
 
+    setRewardsClaims(json?.rewardsClaims || null)
     setChainIntelligence(
       json?.chainIntelligence || null
     )
@@ -383,6 +387,7 @@ export function useRadarData() {
     error,
     meta,
 
+    rewardsClaims,
     chainIntelligence,
     chainBaseline,
     systemHealth,
