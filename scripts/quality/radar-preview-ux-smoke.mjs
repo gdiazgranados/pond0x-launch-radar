@@ -135,6 +135,16 @@ await withServer("preview", async () => {
       for (const link of await sourceLinks.all()) {
         assert.match(await link.getAttribute("href"), /^https:\/\/solscan\.io\/tx\/[1-9A-HJ-NP-Za-km-z]{64,88}$/)
       }
+      const graph = page.getByRole("region", {name:"wPOND distribution graph"})
+      await graph.waitFor()
+      assert.equal(await graph.getByText("OFFLINE ARCHIVED REPORTS",{exact:false}).count(),1)
+      const latestGraph=graph.getByRole("article",{name:"Latest archived 24h sample"})
+      const baselineGraph=graph.getByRole("article",{name:"Historical baseline · bounded pages"})
+      assert.equal(await latestGraph.getByText("0 transfers",{exact:true}).count(),3)
+      for(const n of [36,145,455]) assert.equal(await baselineGraph.getByText(n+" transfers",{exact:true}).count(),1)
+      assert.equal(await graph.getByText("Not established",{exact:true}).count(),3)
+      assert.equal(await graph.getByRole("link",{name:"Pinned collector report"}).count(),2)
+      assert.equal(await graph.getByText("Zero reported outflows does not establish inactivity.",{exact:false}).count(),1)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, "Preview overflow at " + width + "px")
       await page.screenshot({ path: "artifacts/radar-ux/rewards-preview-" + width + ".png", animations: "disabled", fullPage: true })
       console.log("PASS: Preview fixture, unavailable behavior, historical evidence and layout at " + width + "px")

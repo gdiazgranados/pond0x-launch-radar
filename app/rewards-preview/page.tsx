@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation"
 import { RewardsIntelligencePanel, type RewardsIntelligence } from "../components/radar/RewardsIntelligencePanel"
 
+import { WpondDistributionGraph, type WpondGraph } from "../components/radar/WpondDistributionGraph"
+import graphEvidence from "../../watcher/fixtures/wpond-distribution-20261227.json"
+import { buildWpondGraph } from "../../watcher/lib/experimental-wpond-graph"
 import clearEvidence from "../../watcher/fixtures/clear-reactivation-20261227.json"
 import fixture from "../../watcher/fixtures/revision-intelligence-20261227.json"
 import { buildExperimentalIntelligence } from "../../watcher/lib/experimental-revision-intelligence"
@@ -58,5 +61,6 @@ export default function RewardsPreview(){
      <p>27 December · Refresh BVL reported in community screenshot ({clearEvidence.bvl.displayedTime}, source timezone unknown; {clearEvidence.bvl.signaturePrefix}…{clearEvidence.bvl.signatureSuffix}). Full signature not verified.</p>
      <p>ClearSCAN queue: <a className="underline" href={clearEvidence.queueSource} target="_blank" rel="noreferrer">source</a>. Pondwater: <a className="underline" href={clearEvidence.pondwaterSource} target="_blank" rel="noreferrer">public route</a> observed; new operations unverified.</p>
    </section>}
+   {historical && <WpondDistributionGraph data={(buildWpondGraph as unknown as (source:unknown)=>WpondGraph|null)(graphEvidence)}/>}
  </main>
 }
