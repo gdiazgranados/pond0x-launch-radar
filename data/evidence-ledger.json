@@ -1,16 +1,66 @@
 {
   "version": 1,
   "mode": "OBSERVATION_ONLY",
-  "generatedAt": "2026-12-27T13:36:44.250Z",
+  "generatedAt": "2026-12-27T13:58:12.810Z",
   "context": {
     "chainStatus": "NO_NEW_TRANSFERS",
     "webStatus": "NO_NEW_CHANGE",
-    "chainObservedAt": "2026-12-27T13:36:09.318Z",
-    "webObservedAt": "2026-12-27T13:36:43.326Z",
+    "chainObservedAt": "2026-12-27T13:57:37.119Z",
+    "webObservedAt": "2026-12-27T13:58:11.718Z",
     "claimsAvailable": "NOT_CONFIRMED"
   },
   "issues": [],
   "events": [
+    {
+      "id": "f29156906629586373fdc691",
+      "version": 1,
+      "kind": "INFRASTRUCTURE_CHANGE",
+      "observedAt": "2026-12-27T13:58:12.810Z",
+      "interval": {
+        "startAt": "2026-12-27T12:37:10.333Z",
+        "endAt": "2026-12-27T13:57:56.625Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-27T13:57:37.119Z",
+        "webObservedAt": "2026-12-27T13:58:11.718Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "api_newly_observed",
+            "target": "/mining · https://www.pond0x.com/water",
+            "before": "not observed",
+            "after": "observed"
+          }
+        ],
+        "dependencyGroups": [
+          {
+            "kind": "api_newly_observed",
+            "endpoint": "https://www.pond0x.com/water",
+            "routes": [
+              "/mining"
+            ]
+          }
+        ],
+        "affectedRoutes": [
+          "/mining"
+        ]
+      },
+      "decision": {
+        "eligible": true,
+        "reason": "Comparable public capture changed; not proof of migration, shutdown, claims, or launch",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/f29156906629586373fdc691",
+      "message": "Observed infrastructure change\nInterval: 2026-12-27T12:37:10.333Z — 2026-12-27T13:57:56.625Z\nUnique dependency transitions: 1; affected routes: 1; raw observations: 1\nPublic observations only; capture differences do not prove migration or endpoint shutdown.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/f29156906629586373fdc691"
+    },
     {
       "id": "cdf359281afb6a8522fc13c9",
       "version": 1,
