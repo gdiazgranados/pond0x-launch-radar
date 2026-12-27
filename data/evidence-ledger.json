@@ -1,16 +1,98 @@
 {
   "version": 1,
   "mode": "OBSERVATION_ONLY",
-  "generatedAt": "2026-12-27T15:36:22.669Z",
+  "generatedAt": "2026-12-27T16:36:21.827Z",
   "context": {
     "chainStatus": "NO_NEW_TRANSFERS",
     "webStatus": "NO_NEW_CHANGE",
-    "chainObservedAt": "2026-12-27T15:35:48.300Z",
-    "webObservedAt": "2026-12-27T15:36:21.631Z",
+    "chainObservedAt": "2026-12-27T16:35:47.948Z",
+    "webObservedAt": "2026-12-27T16:36:20.825Z",
     "claimsAvailable": "NOT_CONFIRMED"
   },
   "issues": [],
   "events": [
+    {
+      "id": "35f67c46b53300aec6b26ef4",
+      "version": 1,
+      "kind": "MINER_REVISION_CHANGED",
+      "observedAt": "2026-12-27T16:36:21.827Z",
+      "interval": {
+        "startAt": "2026-12-27T15:36:06.794Z",
+        "endAt": "2026-12-27T16:36:06.203Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-27T16:35:47.948Z",
+        "webObservedAt": "2026-12-27T16:36:20.825Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "bundle_revision",
+            "target": "Public mining bundle fingerprint (SHA-256)",
+            "before": "b7b4c196464ab2565fbdf111306d2c54c7a974a62e5b1e77ce5526e99509579e",
+            "after": "5b2795fcb5c48048c33b80e138355998a46da9dbbe1e87c9cf1418822ba3d3bf"
+          },
+          {
+            "kind": "bundle_replacement",
+            "target": "Retired vs newly observed bundle fingerprints",
+            "before": 1,
+            "after": 1
+          }
+        ]
+      },
+      "decision": {
+        "eligible": true,
+        "reason": "Comparable complete public xMiner captures changed; static source evidence only, not backend execution or payout",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/35f67c46b53300aec6b26ef4",
+      "message": "xMiner public revision changed\nInterval: 2026-12-27T15:36:06.794Z — 2026-12-27T16:36:06.203Z\nObserved transitions: 2\nRetired vs newly observed bundle fingerprints: 1 → 1\nComplete public JS fingerprint comparison only; runtime, backend changes and payouts are not confirmed.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/35f67c46b53300aec6b26ef4"
+    },
+    {
+      "id": "51eb62a9bfb7916405f07312",
+      "version": 1,
+      "kind": "INFRASTRUCTURE_CHANGE",
+      "observedAt": "2026-12-27T16:36:21.827Z",
+      "interval": {
+        "startAt": "2026-12-27T15:36:06.794Z",
+        "endAt": "2026-12-27T16:36:06.203Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-27T16:35:47.948Z",
+        "webObservedAt": "2026-12-27T16:36:20.825Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "api_not_observed",
+            "target": "/ · https://www.pond0x.com/api/activity",
+            "before": "observed",
+            "after": "not observed"
+          }
+        ]
+      },
+      "decision": {
+        "eligible": false,
+        "reason": "Home feed capture varied while independent same-sweep activity request returned HTTP 200; retained, not alerted",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/51eb62a9bfb7916405f07312",
+      "message": "Observed infrastructure change\nInterval: 2026-12-27T15:36:06.794Z — 2026-12-27T16:36:06.203Z\nObserved transitions: 1\nPublic observations only; capture differences do not prove migration or endpoint shutdown.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/51eb62a9bfb7916405f07312"
+    },
     {
       "id": "b2991e8e6de042cf2d36ed10",
       "version": 1,
