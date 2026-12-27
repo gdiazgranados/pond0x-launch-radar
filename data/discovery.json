@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-27T11:35:32.128Z",
+  "checkedAt": "2026-12-27T12:36:40.958Z",
   "detectorVersion": 2,
   "capturedApiRoutes": [
     "/api/version",
-    "/api/max/search",
     "/api/auth/session",
+    "/api/max/search",
     "/api/promotions",
     "/api/solana/rpc"
   ],
@@ -15,19 +15,19 @@
     "/api/promotions",
     "/api/solana/rpc"
   ],
-  "sourceSnapshotId": "2026-12-27_113511",
-  "snapshotDir": "2026-12-27_113511",
+  "sourceSnapshotId": "2026-12-27_123621",
+  "snapshotDir": "2026-12-27_123621",
   "newUnknownChange": false,
   "keyFunctionCandidate": null,
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-27_113511",
+    "snapshotId": "2026-12-27_123621",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-27T11:35:12.930Z",
+    "asOf": "2026-12-27T12:36:13.564Z",
     "retentionHours": 24,
     "maxItems": 2800,
     "partial": true,
@@ -70,20 +70,20 @@
       {
         "kind": "pro",
         "label": "Pro",
-        "reportedCount": 28,
+        "reportedCount": 32,
         "available": true
       },
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 100,
+        "reportedCount": 112,
         "available": true
       }
     ],
     "categoryDeltas": [],
     "telemetryHealth": {
       "state": "PARTIAL",
-      "consecutiveSweeps": 81,
+      "consecutiveSweeps": 82,
       "comparableCounts": false,
       "unavailableCategories": [
         "rewards"
@@ -93,8 +93,9 @@
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "swaps": 3,
-      "mining": 9
+      "mining": 8,
+      "pro": 1,
+      "swaps": 3
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
@@ -143,8 +144,8 @@
   ],
   "liveApiRoutes": [
     "/api/version",
-    "/api/max/search",
     "/api/auth/session",
+    "/api/max/search",
     "/api/promotions",
     "/api/solana/rpc"
   ],
@@ -261,6 +262,20 @@
       "size": 27,
       "status": 200
     },
+    "/api/auth/session": {
+      "apiObservation": {
+        "version": 2,
+        "responseClass": "HTTP_SUCCESS",
+        "rpcMethod": null,
+        "requestFingerprint": null
+      },
+      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
+      "schemaPaths": [
+        "ROOT:EMPTY_OBJECT"
+      ],
+      "size": 2,
+      "status": 200
+    },
     "/api/max/search": {
       "apiObservation": {
         "version": 2,
@@ -306,21 +321,7 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3020,
-      "status": 200
-    },
-    "/api/auth/session": {
-      "apiObservation": {
-        "version": 2,
-        "responseClass": "HTTP_SUCCESS",
-        "rpcMethod": null,
-        "requestFingerprint": null
-      },
-      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
-      "schemaPaths": [
-        "ROOT:EMPTY_OBJECT"
-      ],
-      "size": 2,
+      "size": 2965,
       "status": 200
     },
     "/api/promotions": {
@@ -369,36 +370,10 @@
   },
   "apiResponseDrift": {
     "scoreNeutral": true,
-    "previousSnapshotId": "2026-12-27_103438",
-    "detected": true,
-    "changedRouteCount": 1,
-    "changedRoutes": [
-      {
-        "route": "/api/max/search",
-        "previousStatus": 200,
-        "currentStatus": 200,
-        "previousFingerprint": "b033be8910c912395de110294e92411bb1f4c18fded5eeea530d9eb83a88859c",
-        "currentFingerprint": "f21c063c4bba639c1ad993dbe6045f2d3d7dc17f52d5d7dc39a69b8e14d59193",
-        "previousResponseClass": "HTTP_SUCCESS",
-        "currentResponseClass": "HTTP_SUCCESS",
-        "requestComparable": false,
-        "rpcMethod": null,
-        "classification": "HTTP_RESPONSE_CHANGE_UNVERIFIED",
-        "previousSize": 3227,
-        "currentSize": 3020,
-        "sizeDelta": -207,
-        "addedPaths": [],
-        "removedPaths": [
-          "markets",
-          "markets[]",
-          "markets[].category",
-          "markets[].icon",
-          "markets[].kind",
-          "markets[].slug",
-          "markets[].title"
-        ]
-      }
-    ]
+    "previousSnapshotId": "2026-12-27_113511",
+    "detected": false,
+    "changedRouteCount": 0,
+    "changedRoutes": []
   },
   "observedKeywords": [
     "search",
@@ -433,7 +408,7 @@
     "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-27_103438",
+    "previousSnapshotId": "2026-12-27_113511",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
