@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { RewardsIntelligencePanel, type RewardsIntelligence } from "../components/radar/RewardsIntelligencePanel"
 
+import clearEvidence from "../../watcher/fixtures/clear-reactivation-20261227.json"
 import fixture from "../../watcher/fixtures/revision-intelligence-20261227.json"
 import { buildExperimentalIntelligence } from "../../watcher/lib/experimental-revision-intelligence"
 
@@ -44,6 +45,18 @@ export default function RewardsPreview(){
      <h3 className="font-semibold">Event Correlation</h3>
      <p>{historical.correlations.length} temporal relationships; causation not established.</p>
      <p className="text-xs text-slate-400">Archived fixed markers are not a complete semantic diff. No runtime, backend, payment or launch confirmation.</p>
+   </section>}
+   {historical && <section aria-label="Historical pondSOL activity" className="mt-10 space-y-3 rounded-xl border border-slate-600 p-4">
+     <h2 className="text-xl font-semibold">pondSOL / ClearSCAN · Reactivation evidence</h2>
+     <p className="text-sm text-amber-200">HISTORICAL EVIDENCE ONLY · not a live feed · no Launch Score impact.</p>
+     <p>Withdrawal creation is not withdrawal settlement. Queue status was pending in the source snapshot, not a current promise.</p>
+     {clearEvidence.withdrawals.map(item => <article key={item.signature} className="rounded-lg border border-slate-700 p-3 text-sm">
+       <p>Queue #{item.queue} · {item.amount} pondSOL · {item.at} UTC</p>
+       <p>Creation transaction: finalized · queue snapshot: pending · payout: not verified</p>
+       <a className="underline break-all" href={"https://solscan.io/tx/"+item.signature} target="_blank" rel="noreferrer">Solana transaction</a>
+     </article>)}
+     <p>27 December · Refresh BVL reported in community screenshot ({clearEvidence.bvl.displayedTime}, source timezone unknown; {clearEvidence.bvl.signaturePrefix}…{clearEvidence.bvl.signatureSuffix}). Full signature not verified.</p>
+     <p>ClearSCAN queue: <a className="underline" href={clearEvidence.queueSource} target="_blank" rel="noreferrer">source</a>. Pondwater: <a className="underline" href={clearEvidence.pondwaterSource} target="_blank" rel="noreferrer">public route</a> observed; new operations unverified.</p>
    </section>}
  </main>
 }

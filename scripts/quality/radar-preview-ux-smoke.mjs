@@ -123,6 +123,18 @@ await withServer("preview", async () => {
       assert.equal(await historical.getByRole("heading", { name: "Event Correlation", exact: true }).count(), 1)
       assert.equal(await historical.locator("article").count(), 2, "Both archived revision events must be displayed")
       assert.equal(await historical.getByText("OFFLINE HISTORICAL FIXTURE", { exact: false }).count(), 1)
+      const clear = page.getByRole("region", { name: "Historical pondSOL activity" })
+      await clear.waitFor()
+      assert.equal(await clear.getByRole("heading", { name: "pondSOL / ClearSCAN · Reactivation evidence", exact: true }).count(), 1)
+      assert.equal(await clear.locator("article").count(), 2)
+      assert.equal(await clear.getByText("Creation transaction: finalized · queue snapshot: pending · payout: not verified", { exact: true }).count(), 2)
+      assert.equal(await clear.getByText("HISTORICAL EVIDENCE ONLY", { exact: false }).count(), 1)
+      assert.equal(await clear.getByText("Full signature not verified.", { exact: false }).count(), 1)
+      const sourceLinks = clear.getByRole("link", { name: "Solana transaction" })
+      assert.equal(await sourceLinks.count(), 2)
+      for (const link of await sourceLinks.all()) {
+        assert.match(await link.getAttribute("href"), /^https:\/\/solscan\.io\/tx\/[1-9A-HJ-NP-Za-km-z]{64,88}$/)
+      }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, "Preview overflow at " + width + "px")
       await page.screenshot({ path: "artifacts/radar-ux/rewards-preview-" + width + ".png", animations: "disabled", fullPage: true })
       console.log("PASS: Preview fixture, unavailable behavior, historical evidence and layout at " + width + "px")
