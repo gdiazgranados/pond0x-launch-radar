@@ -15,6 +15,8 @@ const PUBLIC_DATA = path.join(__dirname, "..", "public", "data");
 const DAILY_FILE = path.join(PUBLIC_DATA, "historical-daily-summary.json");
 const OUTPUT_FILE = path.join(PUBLIC_DATA, "historical-monthly-summary.json");
 
+const { safeSummaryReplacement } = require("./lib/historical-integrity");
+
 function monthKey(date) {
   return typeof date === "string" && date.length >= 7
     ? date.slice(0, 7)
@@ -155,7 +157,9 @@ async function main() {
   );
 
   for (const month of rebuiltMonths) {
-    merged.set(month.month, month);
+    const prior = merged.get(month.month);
+    if (safeSummaryReplacement(prior, month, "firstDay", "lastDay") && (!prior || month.dayCount >= prior.dayCount)) merged.set(month.month, month);
+    else console.warn(`Preserving prior complete-enough monthly summary: ${month.month}`);
   }
 
   const months = [...merged.values()].sort(

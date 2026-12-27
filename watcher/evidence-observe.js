@@ -2,6 +2,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { publicRevisionMonitor } = require("./lib/miner-version-monitor");
+const { historicalSweepDetail } = require("./lib/historical-sweep-detail");
 const { evaluateEvidence } = require("./lib/evidence-events");
 const { buildDistributorBehavior } = require("./lib/distributor-behavior");
 const { buildMiningIntelligence } = require("./lib/mining-intelligence");
@@ -10,11 +11,12 @@ async function read(file, fallback) {
   catch (error) { if (error.code === "ENOENT") return fallback; throw error; }
 }
 async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now = Date.now(), chainOnly = false } = {}) {
-  const [chain, latest, previous, ledger, recipients, infraReport] = await Promise.all([
+  const [chain, latest, previous, ledger, recipients, infraReport, historicalArchive] = await Promise.all([
     read(path.join(dataDir, "chain-intelligence.json"), {}), read(path.join(dataDir, "latest.json"), {}),
     read(path.join(dataDir, "evidence-state.json"), {}), read(path.join(dataDir, "evidence-ledger.json"), { events: [] }),
     read(path.join(dataDir, "reward-recipients.json"), {}),
-    read(path.join(dataDir, "infrastructure-drift.json"), {})]);
+    read(path.join(dataDir, "infrastructure-drift.json"), {}),
+    chainOnly ? Promise.resolve({}) : read(path.join(dataDir, "historical-evidence-archive.json"), {}).catch(()=>({}))]);
   const infrastructure = {
     schemaVersion: infraReport.schemaVersion || null, checkedAt: infraReport.checkedAt || null, baselineAt: infraReport.baselineAt || null,
     routes: (Array.isArray(infraReport.routes) ? infraReport.routes : []).map(r=>({route:r.route,complete:r.complete,apiEndpoints:Array.isArray(r.apiEndpoints)?r.apiEndpoints:null,socketOrigins:Array.isArray(r.socketOrigins)?r.socketOrigins:null})),
@@ -45,7 +47,8 @@ async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now
     latest: { id: latest.id || null, generatedAt: latest.generatedAt || null,
       featureActivationEvidence: latest.featureActivationEvidence || null,
       snapshotId: latest.snapshotId || null, portalActivity:latest.portalActivity || null, apiResponseDrift:latest.discovery?.apiResponseDrift || null },
-    infrastructure: chainOnly ? null : infrastructure };
+    infrastructure: chainOnly ? null : infrastructure,
+    historicalDetail: chainOnly ? null : historicalSweepDetail({latest,archive:historicalArchive,infra:infraReport}) };
   const sweepId = require("node:crypto").createHash("sha256").update(JSON.stringify([
     chain.alertWindow?.endAt || null, chainOnly ? null : latest.generatedAt || null, chainOnly])).digest("hex").slice(0, 24);
   try { await fs.writeFile(path.join(dataDir, "evidence-sweeps", `${sweepId}.json`), JSON.stringify(sweep, null, 2) + "\n", { flag: "wx" }); }

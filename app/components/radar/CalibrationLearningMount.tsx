@@ -10,6 +10,8 @@ export function CalibrationLearningMount() {
   // Keep the independent statistics route free of the model calibration panel
   // and its extra refresh loop. Existing routes retain their prior behavior.
   if (pathname === "/statistics" || pathname === "/statistics/") return null
+  // Offline replay must never start a live Radar polling loop.
+  if (pathname === "/rewards-preview" || pathname === "/rewards-preview/") return null
   return <CalibrationLearningContent />
 }
 

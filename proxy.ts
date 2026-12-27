@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { privateAuthConfigured } from "./src/auth/owner-policy"
 
 export async function proxy(request: NextRequest) {
+  if (process.env.POND0X_BRANCH_ISOLATED === "1") return new NextResponse(null, {status:404})
   let response = NextResponse.next({ request })
   response.headers.set("Cache-Control", "private, no-store")
 

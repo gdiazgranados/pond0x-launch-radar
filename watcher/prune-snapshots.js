@@ -11,6 +11,8 @@ const {
   selectSnapshotRetention,
 } = require("./lib/snapshot-policy");
 
+const { verifyRecovery, guardCandidates } = require("./lib/historical-integrity");
+
 const ROOT = path.join(__dirname, "..");
 
 const runtimeArg = process.argv.find((arg) =>
@@ -52,6 +54,7 @@ const POLICY_FILE = path.join(
 );
 
 const KEEP_COUNT = 10;
+const RECOVERY_FILE = path.join(DATA_DIR, "historical-recovery-index.json");
 
 async function snapshotIds() {
   if (!(await fs.pathExists(SNAPSHOTS_DIR))) {
@@ -94,6 +97,11 @@ async function main() {
     ),
   ]);
 
+  if(policy?.evaluationStatus!=="READY" || policy?.snapshot?.aligned!==true || !ids.includes(policy?.snapshot?.dataSnapshotId)){
+    console.warn("Prune skipped: no verified current snapshot alignment");
+    return;
+  }
+
   const currentId =
     policy?.snapshot?.dataSnapshotId ||
     ids.at(-1) ||
@@ -119,9 +127,12 @@ async function main() {
     `current=${currentId || "none"} quietBaseline=${selection.newestQuietBaseline || "none"}`
   );
 
-  for (const snapshotId of selection.deleteCandidates) {
-    console.log(`DELETE ${snapshotId}`);
-  }
+  const guarded = guardCandidates({
+    snapshotIds: ids, keep: selection.keep, archiveBySnapshot: selection.archiveBySnapshot,
+    verify: id => verifyRecovery({root: ROOT, snapshotsDir: SNAPSHOTS_DIR, id}),
+  });
+  for (const [id, reason] of Object.entries(guarded.blocked)) console.log(`PROTECT ${id} ${reason}`);
+  for (const id of guarded.deletable) console.log(`VERIFIED_DELETE ${id}`);
 
   if (!APPLY) {
     console.log(
@@ -130,14 +141,21 @@ async function main() {
     return;
   }
 
-  for (const snapshotId of selection.deleteCandidates) {
+  // Record exact recoverability before deleting; never overwrite a prior verified pointer with a failure.
+  const prior = await readJsonOptional(RECOVERY_FILE, {version:1, records:{}});
+  if(prior.version!==1 || !prior.records || typeof prior.records!=="object") throw new Error("Invalid recovery index");
+  const next = {version:1, records:{...prior.records,...guarded.recovered}};
+  const temp = RECOVERY_FILE+".tmp";
+  await fs.writeJson(temp,next,{spaces:2});
+  await fs.rename(temp,RECOVERY_FILE);
+  for (const snapshotId of guarded.deletable) {
     await fs.remove(
       path.join(SNAPSHOTS_DIR, snapshotId)
     );
   }
 
   console.log(
-    `Prune complete. Kept ${selection.keep.size}/${KEEP_COUNT} snapshots.`
+    `Prune complete. Kept ${ids.length-guarded.deletable.length} snapshots; target=${KEEP_COUNT}; protected=${Object.keys(guarded.blocked).length}.`
   );
 }
 

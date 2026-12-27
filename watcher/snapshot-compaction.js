@@ -116,8 +116,8 @@ function buildPlan(rows) {
       action = "ALREADY_COMPACT";
       reason = "redundant_quiet";
     } else {
-      action = "COMPACT_CORE";
-      reason = "redundant_quiet";
+      action = "KEEP_FULL";
+      reason = "AWAIT_VERIFIED_PRUNE";
     }
 
     return {
@@ -130,15 +130,6 @@ function buildPlan(rows) {
           : row.sizeBytes,
     };
   });
-}
-
-async function compactSnapshot(snapshotId) {
-  const dir = path.join(SNAPSHOTS_DIR, snapshotId);
-
-  await Promise.all([
-    fs.remove(path.join(dir, "assets")),
-    fs.remove(path.join(dir, "api")),
-  ]);
 }
 
 function toMiB(bytes) {
@@ -247,11 +238,8 @@ async function main() {
     return;
   }
 
-  for (const row of plan) {
-    if (row.action === "COMPACT_CORE") {
-      await compactSnapshot(row.snapshotId);
-    }
-  }
+  // Destructive compaction is intentionally deferred to exact whole-tree verified pruning.
+  // Preserve byte evidence even when the quiet classification is wrong.
 
   const actualBytes = (
     await Promise.all(

@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next"
 
 function publicOnly(event: BeforeSendEvent): BeforeSendEvent | null {
@@ -22,5 +23,7 @@ function publicOnly(event: BeforeSendEvent): BeforeSendEvent | null {
 }
 
 export function PublicAnalytics() {
+  const pathname = usePathname()
+  if (pathname === "/rewards-preview" || pathname === "/rewards-preview/") return null
   return <Analytics beforeSend={publicOnly} />
 }

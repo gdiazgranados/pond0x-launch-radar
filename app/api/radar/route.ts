@@ -25,6 +25,7 @@ function recipientPriority(recipient: Recipient) { return recipient.frequencyCla
 function compactRecipientLedger(ledger: RecipientLedger | null | undefined) { if (!ledger || !Array.isArray(ledger.recipients)) return ledger || null; const recipients = [...ledger.recipients].sort((left, right) => recipientPriority(right) - recipientPriority(left) || Number(right?.transferCount || 0) - Number(left?.transferCount || 0) || Number(right?.totalWPOND || 0) - Number(left?.totalWPOND || 0) || Date.parse(right?.lastSeenAt || "") - Date.parse(left?.lastSeenAt || "") || String(left?.wallet || "").localeCompare(String(right?.wallet || ""))).slice(0, 10); return { ...ledger, recipients, returnedRecipients: recipients.length, recipientListTruncated: ledger.recipients.length > recipients.length } }
 
 export async function GET() {
+  if (process.env.POND0X_BRANCH_ISOLATED === "1") return new NextResponse(null, { status: 404 })
   try {
     const readAt = Date.now()
     const files = ["latest.json","history.json","heartbeat.json","sentinel-state.json","sentinel-events.json","chain-intelligence.json","chain-baseline.json","reward-recipients.json","system-health.json","telegram-health.json","distributor-intelligence.json","mining-intelligence.json","evidence-ledger.json","alerts-history.json","clear-intelligence.json","infrastructure-drift.json","telegram-delivery-test.json","evidence-delivery-state.json"]

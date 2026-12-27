@@ -15,6 +15,7 @@ const PUBLIC_DATA = path.join(__dirname, "..", "public", "data");
 const ARCHIVE_FILE = path.join(PUBLIC_DATA, "historical-evidence-archive.json");
 const OUTPUT_FILE = path.join(PUBLIC_DATA, "historical-daily-summary.json");
 
+const { safeSummaryReplacement } = require("./lib/historical-integrity");
 const MAX_DAYS = 365;
 
 function dayKey(value) {
@@ -185,7 +186,8 @@ async function main() {
   );
 
   for (const day of rebuiltDays) {
-    merged.set(day.date, day);
+    if (safeSummaryReplacement(merged.get(day.date), day, "firstObservedAt", "lastObservedAt")) merged.set(day.date, day);
+    else console.warn(`Preserving prior complete-enough summary; partial replay: ${day.date}`);
   }
 
   const days = [...merged.values()]

@@ -6,6 +6,7 @@ import type { EvidenceEvent, EvidenceDeliveryState } from "../../types/evidence"
 export const dynamic = "force-dynamic"
 
 export default async function EvidencePage({ params }: { params: Promise<{ id: string }> }) {
+  if (process.env.POND0X_BRANCH_ISOLATED === "1") notFound()
   const { id } = await params
   if (!/^[a-f0-9]{24}$/.test(id)) notFound()
   const base = process.env.NEXT_PUBLIC_RADAR_DATA_BASE || "https://raw.githubusercontent.com/gdiazgranados/pond0x-launch-radar/radar-data/data"
