@@ -37,3 +37,10 @@ test("navigation links dashboard and statistics without prefetching or changing 
   assert.match(read("app/page.tsx"), /<RadarNavigation active="dashboard"/)
   assert.match(read("app/statistics/StatisticsDashboard.tsx"), /<RadarNavigation active="statistics"/)
 })
+
+test("global calibration mount does not render or poll on statistics", () => {
+  const mount = read("app/components/radar/CalibrationLearningMount.tsx")
+  assert.match(mount, /if \(pathname === "\/statistics" \|\| pathname === "\/statistics\/"\) return null/)
+  assert.match(mount, /return <CalibrationLearningContent \/>/)
+  assert.ok(mount.indexOf('return null') < mount.indexOf('function CalibrationLearningContent()'))
+})
