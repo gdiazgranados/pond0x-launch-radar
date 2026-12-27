@@ -3,7 +3,7 @@
 import { useEffect, useState, type ComponentProps } from "react"
 import { SectionTitle } from "./SectionTitle"
 import { SystemHealthPanel } from "./SystemHealthPanel"
-import { formatRelativeMinutes } from "../../lib/date"
+import { formatDate, formatRelativeMinutes } from "../../lib/date"
 
 type HeartbeatTone = {
   label: string
@@ -22,17 +22,6 @@ type HeartbeatPanelProps = {
 }
 
 type SystemHealthProps = ComponentProps<typeof SystemHealthPanel>
-
-function formatMexicoCityDate(value: string | null) {
-  if (!value) return "—"
-
-  const dt = new Date(value)
-  if (Number.isNaN(dt.getTime())) return "—"
-
-  return dt.toLocaleString("es-MX", {
-    timeZone: "America/Mexico_City",
-  })
-}
 
 export function HeartbeatPanel({
   heartbeat,
@@ -112,7 +101,7 @@ export function HeartbeatPanel({
             <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
               Next expected sweep
             </div>
-            <div className="mt-2 text-sm font-medium text-white">{formatMexicoCityDate(nextPollAt)}</div>
+            <div className="mt-2 text-sm font-medium text-white">{formatDate(nextPollAt)}</div>
             <div
               className={`mt-2 text-xs ${
                 isOverdue && !isAwaitingRunner
@@ -133,7 +122,7 @@ export function HeartbeatPanel({
               Last success
             </div>
             <div className="mt-2 text-sm font-medium text-white">
-              {formatMexicoCityDate(previousPollAt)}
+              {formatDate(previousPollAt)}
             </div>
           </div>
 

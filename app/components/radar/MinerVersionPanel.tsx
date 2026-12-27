@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/date"
 type WorkerProfile = {t:number;v:number;i:number;m:number;p:number;l:number;difficulty:number}
 const profileText = (p:WorkerProfile|null|undefined) => p ? ["t="+p.t,"v="+p.v,"i="+p.i,"m="+p.m,"p="+p.p,"l="+p.l,"difficulty="+p.difficulty].join(" · ") : "Not observed"
 type Bundle = {path:string;sha256:string;bytes:number;kind:"miner"|"session-provider";labels:string[];markers:string[];workerProfile?:WorkerProfile|null}
@@ -16,7 +17,7 @@ const markerLabels:Record<string,string> = {
   dln_order_shape:"DLN order shape",legacy_3_1_log:"Legacy 3.1 log",worker_restart:"Worker restart",rig_health:"Rig Health"
 }
 const label = (marker:string) => markerLabels[marker] ?? marker
-const time = (value:string) => new Date(value).toLocaleString()
+const time = (value:string) => formatDate(value)
 export function MinerVersionPanel({report,observedVersion,now}:{report?:MinerVersionMonitor|null;observedVersion?:string|null;now:number|null}) {
   const history=report?.history??[]
   const latest=history.at(-1)

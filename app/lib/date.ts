@@ -9,18 +9,48 @@ function parseValidDate(value?: string | null) {
   return dt
 }
 
-export function formatDate(date?: string | null) {
-  const dt = parseValidDate(date)
-  if (!dt) return "—"
+// Radar and its scheduler use one explicit display zone so readings are comparable.
+export const RADAR_TIME_ZONE = "America/Mexico_City"
+export const RADAR_TIME_LABEL = "CDMX"
 
-  return dt.toLocaleString("es-MX")
+const radarFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: RADAR_TIME_ZONE,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+})
+
+export function radarDateParts(value?: string | null) {
+  const dt = parseValidDate(value)
+  if (!dt) return null
+
+  const parts = Object.fromEntries(radarFormatter.formatToParts(dt).map(part => [part.type, part.value]))
+  return {
+    date: `${parts.day}/${parts.month}/${parts.year}`,
+    time: `${parts.hour}:${parts.minute}:${parts.second}`,
+    iso: dt.toISOString(),
+  }
 }
 
-export function shortTime(date?: string | null) {
-  const dt = parseValidDate(date)
-  if (!dt) return "—"
+export function formatDate(value?: string | null) {
+  const parts = radarDateParts(value)
+  return parts ? `${parts.date} · ${parts.time} ${RADAR_TIME_LABEL}` : "—"
+}
 
-  return dt.toLocaleTimeString("es-MX")
+export function shortTime(value?: string | null) {
+  return radarDateParts(value)?.time ?? "—"
+}
+
+export function snapshotIdDate(snapshotId?: string | null) {
+  if (!snapshotId) return null
+  const compact = snapshotId.match(/^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})(\d{2})$/)
+  if (compact) return `${compact[1]}T${compact[2]}:${compact[3]}:${compact[4]}Z`
+  const full = snapshotId.match(/^\d{4}-\d{2}-\d{2}_\d{6}__(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)$/)
+  return full?.[1] ?? null
 }
 
 export function minutesSince(dateString?: string | null) {

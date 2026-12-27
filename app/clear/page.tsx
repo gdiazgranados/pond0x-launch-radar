@@ -1,5 +1,7 @@
 "use client"
 
+import { formatDate } from "../lib/date"
+
 import EcosystemNavigation from "../../components/ecosystem-navigation"
 import { useRadarData } from "../hooks/useRadarData"
 
@@ -90,7 +92,7 @@ export default function ClearPage() {
                   <div className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-400">Observed issuance evidence</div>
                   <h2 className="mt-1 text-2xl font-semibold">{recentIssuance ? "Recent PAPER issuance detected" : "PAPER issuance mechanism observed"}</h2>
                 </div>
-                <div className="text-xs text-slate-500">Last observation: {clear?.generatedAt ? new Date(clear.generatedAt).toLocaleString() : "—"}</div>
+                <div className="text-xs text-slate-500">Last observation: {clear?.generatedAt ? formatDate(clear.generatedAt) : "—"}</div>
               </div>
 
               <div className="mt-5 rounded-2xl border border-white/10 bg-black/30 p-4">

@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/date"
 type Comparison = { fromAt:string; toAt:string; elapsedMs:number; lowerDelta:number; upperDelta:number; direction:string }
 type AlignedPoint = {at:string;chainAt:string;reportedPeersMin:number;reportedPeersMax:number;recognizedMinerSignals:number;transfers5m:number;transfers1h:number;wpond5m:number;wpond1h:number;skewSeconds:number}
 export type NetworkIntelligence = {
@@ -37,7 +38,7 @@ export function NetworkIntelligencePanel({data,stale}:{data:NetworkIntelligence;
         <p className="text-xs text-slate-400">TRACKED wPOND DISTRIBUTOR</p>
         <p className="mt-1 text-2xl">{value(d.transfers5m)} <span className="text-sm text-slate-400">transfers / 5m</span></p>
         <p className="mt-1 text-xs text-slate-400">{value(d.transfers1h)} transfers / 1h · {human(d.state)}</p>
-        {d.checkedAt && <p className="mt-1 text-xs text-slate-400">{new Date(d.checkedAt).toLocaleString()}</p>}
+        {d.checkedAt && <p className="mt-1 text-xs text-slate-400">{formatDate(d.checkedAt)}</p>}
       </div>
     </div>
     <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -57,9 +58,9 @@ export function NetworkIntelligencePanel({data,stale}:{data:NetworkIntelligence;
     </div>
     <p className="mt-3 text-xs text-slate-400">{data.alignment.interpretation} {c.interpretation}</p>
     {data.alignedHistory.length>0 && <details className="mt-3"><summary className="cursor-pointer text-sm text-cyan-300">Aligned observation history</summary>
-      <div className="mt-2 overflow-x-auto"><table className="min-w-full text-left text-xs">
+      <div role="region" aria-label="Aligned network history" tabIndex={0} className="mt-2 overflow-x-auto"><table className="min-w-full text-left text-xs">
       <thead className="text-slate-400"><tr><th className="py-1 pr-2">Sample</th><th className="pr-2">Reported peers</th><th className="pr-2">Miner signals</th><th className="pr-2">5m transfers</th><th className="pr-2">1h transfers</th><th>Skew</th></tr></thead>
-      <tbody>{[...data.alignedHistory].reverse().slice(0,12).map(p=><tr className="border-t border-white/10" key={p.at}><td className="py-1 pr-2">{new Date(p.at).toLocaleString()}</td><td>{range(p.reportedPeersMin,p.reportedPeersMax)}</td><td>{p.recognizedMinerSignals}</td><td>{p.transfers5m}</td><td>{p.transfers1h}</td><td>{p.skewSeconds}s</td></tr>)}</tbody>
+      <tbody>{[...data.alignedHistory].reverse().slice(0,12).map(p=><tr className="border-t border-white/10" key={p.at}><td className="py-1 pr-2">{formatDate(p.at)}</td><td>{range(p.reportedPeersMin,p.reportedPeersMax)}</td><td>{p.recognizedMinerSignals}</td><td>{p.transfers5m}</td><td>{p.transfers1h}</td><td>{p.skewSeconds}s</td></tr>)}</tbody>
       </table></div></details>}
   </section>
 }
