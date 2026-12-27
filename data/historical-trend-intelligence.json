@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T02:36:57.375Z",
+  "generatedAt": "2026-12-27T03:37:11.023Z",
   "history": {
     "stage": "USABLE",
-    "exactSweepCount": 111,
-    "baselineSweepCount": 110,
+    "exactSweepCount": 112,
+    "baselineSweepCount": 111,
     "thresholds": {
       "preliminary": 24,
       "usable": 72,
@@ -12,67 +12,67 @@
     }
   },
   "current": {
-    "snapshotId": "2026-12-27_023600",
-    "generatedAt": "2026-12-27T02:36:57.061Z",
-    "decisionState": "QUIET"
+    "snapshotId": "2026-12-27_033607",
+    "generatedAt": "2026-12-27T03:37:10.705Z",
+    "decisionState": "STRUCTURAL_CHANGE"
   },
-  "status": "NORMAL",
-  "anomalyScore": 0,
+  "status": "EXTREME",
+  "anomalyScore": 95.4,
   "metrics": {
     "radar": {
-      "current": 0,
-      "historicalAverage": 15.46,
+      "current": 78.5,
+      "historicalAverage": 15.32,
       "historicalMax": 170,
-      "percentile": 34.5,
-      "percentileClass": "LOW",
+      "percentile": 95.5,
+      "percentileClass": "EXTREME",
       "shortTrend": "FLAT"
     },
     "semantic": {
-      "current": 0,
-      "historicalAverage": 1.65,
+      "current": 37,
+      "historicalAverage": 1.64,
       "historicalMax": 43,
-      "percentile": 44.5,
-      "percentileClass": "NORMAL",
-      "shortTrend": "FLAT"
+      "percentile": 99.1,
+      "percentileClass": "EXTREME",
+      "shortTrend": "FALLING"
     },
     "correlation": {
-      "current": 0,
-      "historicalAverage": 8,
+      "current": 35,
+      "historicalAverage": 7.93,
       "historicalMax": 61,
-      "percentile": 35.5,
-      "percentileClass": "NORMAL",
+      "percentile": 96.4,
+      "percentileClass": "EXTREME",
       "shortTrend": "FLAT"
     },
     "evidenceConfidence": {
-      "current": 0,
+      "current": 58,
       "historicalAverage": 1.05,
       "historicalMax": 58,
-      "percentile": 49.1,
-      "percentileClass": "NORMAL",
+      "percentile": 99.1,
+      "percentileClass": "EXTREME",
       "shortTrend": "FLAT"
     },
     "activationTimeline": {
-      "current": 0,
+      "current": 14,
       "historicalAverage": 0.25,
       "historicalMax": 14,
-      "percentile": 49.1,
-      "percentileClass": "NORMAL",
+      "percentile": 99.1,
+      "percentileClass": "EXTREME",
       "shortTrend": "FLAT"
     },
     "decisionStrength": {
-      "current": 0,
-      "historicalAverage": 5.05,
+      "current": 43,
+      "historicalAverage": 5,
       "historicalMax": 44,
-      "percentile": 32.3,
-      "percentileClass": "LOW",
-      "shortTrend": "FLAT"
+      "percentile": 99.1,
+      "percentileClass": "EXTREME",
+      "shortTrend": "FALLING"
     },
     "domainCount": {
-      "current": 0,
+      "current": 1,
       "historicalAverage": 0.02,
       "historicalMax": 1,
-      "percentile": 49.1,
-      "percentileClass": "NORMAL",
+      "percentile": 99.1,
+      "percentileClass": "EXTREME",
       "shortTrend": "FLAT"
     },
     "highConfidenceEvidence": {
@@ -108,15 +108,46 @@
       "shortTrend": "FLAT"
     },
     "freshDiscoveries": {
-      "current": 0,
-      "historicalAverage": 1.57,
+      "current": 1,
+      "historicalAverage": 1.56,
       "historicalMax": 40,
-      "percentile": 37.3,
-      "percentileClass": "NORMAL",
+      "percentile": 75.7,
+      "percentileClass": "ELEVATED",
       "shortTrend": "FLAT"
     }
   },
-  "drivers": [],
+  "drivers": [
+    {
+      "metric": "semantic",
+      "value": 37,
+      "percentile": 99.1,
+      "trend": "FALLING"
+    },
+    {
+      "metric": "evidenceConfidence",
+      "value": 58,
+      "percentile": 99.1,
+      "trend": "FLAT"
+    },
+    {
+      "metric": "activationTimeline",
+      "value": 14,
+      "percentile": 99.1,
+      "trend": "FLAT"
+    },
+    {
+      "metric": "decisionStrength",
+      "value": 43,
+      "percentile": 99.1,
+      "trend": "FALLING"
+    },
+    {
+      "metric": "domainCount",
+      "value": 1,
+      "percentile": 99.1,
+      "trend": "FLAT"
+    }
+  ],
   "methodology": "Score-neutral historical comparison of the latest exact sweep against prior exact sweeps. Percentiles and short trends are descriptive only and do not modify Radar scoring.",
   "caution": "Historical Trend Intelligence must not be interpreted as launch probability, reward probability, causal evidence, or trading advice. Low sample counts remain explicitly classified as learning or preliminary."
 }
