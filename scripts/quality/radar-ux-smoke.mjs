@@ -162,6 +162,28 @@ try {
   await page.getByRole("heading", { name: "Pond0x Launch Radar" }).waitFor()
   assert.equal(await page.getByRole("heading", { name: "Hash Boost Intelligence" }).count(), 0)
   assert.equal(new URL(page.url()).pathname, "/")
+  // Synthetic amount evidence: exact integers, conservative partial zero, stale balance suppression.
+  const rewardsAt = new Date().toISOString()
+  const rewardsClaims = {status:"OBSERVED",scoreNeutral:true,distributor:"AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",checkedAt:rewardsAt,
+    latest:{checkedAt:rewardsAt,startSlot:100,endSlot:110,coverage:"PARTIAL",issues:["UNRESOLVED_INSTRUCTIONS"],reserve:{slot:110,raw:"55944620075000",accountCount:1},deltaRaw:null,counts:{verified:1,outbound:1,external:1,uniqueExternalOwners:1},amounts:{inbound:"0",outbound:"9007199254740993",rewardWallet:"0",external:"9007199254740993",internal:"0"},unresolved:1,decodedReferences:2,flags:["OUTBOUND_OBSERVED"]},history:[],recentTransfers:[],historicalReferences:[],unresolvedReferences:[]}
+  fixture = {...fixture,rewardsClaims}
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({width,height:900})
+    await page.goto(base,{waitUntil:"domcontentloaded"})
+    const panel = page.getByRole("region",{name:"Rewards and Claims Intelligence"})
+    await panel.getByText("55,944,620,075",{exact:false}).waitFor()
+    assert.match(await panel.getByText("Verified inbound",{exact:true}).locator("..").innerText(),/—/)
+    assert.match(await panel.getByText("Verified outbound",{exact:true}).locator("..").innerText(),/9,007,199,254,740\.993/)
+    assert.equal(await panel.getByText("Outbound observed",{exact:true}).count(),1)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true,`rewards layout at ${width}px`)
+    await panel.screenshot({path:`artifacts/radar-ux/rewards-${width}.png`,animations:"disabled"})
+  }
+  fixture={...fixture,rewardsClaims:{...rewardsClaims,status:"STALE"}}
+  await page.reload({waitUntil:"domcontentloaded"})
+  const rewardsPanel=page.getByRole("region",{name:"Rewards and Claims Intelligence"})
+  await rewardsPanel.getByText("STALE / UNAVAILABLE",{exact:true}).waitFor()
+  assert.equal(await rewardsPanel.getByText("55,944,620,075",{exact:false}).count(),0)
+  console.log("PASS: exact Rewards and Claims amount, partial and stale semantics, responsive layout")
   assert.deepEqual(pageErrors, [], "no unhandled browser exceptions")
   console.log("PASS: stale/absent statistics and return to dashboard")
 

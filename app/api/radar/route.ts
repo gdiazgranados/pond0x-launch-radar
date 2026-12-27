@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { radarReadUrl, assessRadarRead, requiresFreshRadarRead } from "../../lib/radar-read-freshness"
+import { projectRewardsClaims } from "../../lib/rewards-claims"
 import { selectCurrentSnapshot } from "../../lib/snapshot-consistency"
 import clearResearchBaseline from "../../../public/data/clear-intelligence.json"
 
@@ -9,7 +10,7 @@ async function loadRemoteJson(file: string, readAt: number) {
     const fresh = requiresFreshRadarRead(file)
     const url = fresh ? radarReadUrl(RADAR_DATA_BASE, file, readAt) : `${RADAR_DATA_BASE}/${file.replace(/^\/+/, "")}`
     const res = await fetch(url, fresh || file === "history.json" ? { cache: "no-store", signal: AbortSignal.timeout(15_000) } : { next: { revalidate: 60 }, signal: AbortSignal.timeout(15_000) })
-    if (["infrastructure-drift.json","telegram-delivery-test.json","evidence-delivery-state.json"].includes(file) && res.status === 404) return null
+    if (["infrastructure-drift.json","telegram-delivery-test.json","evidence-delivery-state.json","cross-chain-reactivation.json"].includes(file) && res.status === 404) return null
     if (!res.ok) throw new Error(`${file} failed (${res.status})`)
     return await res.json()
   } catch (err) { console.error(`Error loading ${file}:`, err); return null }
@@ -27,8 +28,8 @@ function compactRecipientLedger(ledger: RecipientLedger | null | undefined) { if
 export async function GET() {
   try {
     const readAt = Date.now()
-    const files = ["latest.json","history.json","heartbeat.json","sentinel-state.json","sentinel-events.json","chain-intelligence.json","chain-baseline.json","reward-recipients.json","system-health.json","telegram-health.json","distributor-intelligence.json","mining-intelligence.json","evidence-ledger.json","alerts-history.json","clear-intelligence.json","infrastructure-drift.json","telegram-delivery-test.json","evidence-delivery-state.json"]
-    const [latest,history,heartbeat,sentinelState,sentinelEvents,chainIntelligence,chainBaseline,rewardRecipients,systemHealth,telegramHealth,distributorIntelligence,miningIntelligence,evidenceLedger,alertsHistory,clearIntelligence,infrastructureDrift,telegramDeliveryTest,evidenceDeliveryState] = await Promise.all(files.map(file => loadRemoteJson(file, readAt)))
+    const files = ["latest.json","history.json","heartbeat.json","sentinel-state.json","sentinel-events.json","chain-intelligence.json","chain-baseline.json","reward-recipients.json","system-health.json","telegram-health.json","distributor-intelligence.json","mining-intelligence.json","evidence-ledger.json","alerts-history.json","clear-intelligence.json","infrastructure-drift.json","telegram-delivery-test.json","evidence-delivery-state.json","cross-chain-reactivation.json"]
+    const [latest,history,heartbeat,sentinelState,sentinelEvents,chainIntelligence,chainBaseline,rewardRecipients,systemHealth,telegramHealth,distributorIntelligence,miningIntelligence,evidenceLedger,alertsHistory,clearIntelligence,infrastructureDrift,telegramDeliveryTest,evidenceDeliveryState,crossChainReactivation] = await Promise.all(files.map(file => loadRemoteJson(file, readAt)))
     const normalizedLatest = latest ? normalizeRadarItem(latest) : null
     const normalizedHistory = Array.isArray(history) ? history.filter(Boolean).map(normalizeRadarItem) : []
     const { current, consistency } = selectCurrentSnapshot(normalizedLatest, normalizedHistory)
@@ -36,7 +37,7 @@ export async function GET() {
     const compactRecipients = compactRecipientLedger(rewardRecipients || chainIntelligence?.recipientLedger)
     const mergedChainIntelligence = chainIntelligence ? { ...chainIntelligence, recipientLedger: compactRecipients, distributorIntelligence: distributorIntelligence || null } : compactRecipients || distributorIntelligence ? { recipientLedger: compactRecipients, distributorIntelligence: distributorIntelligence || null } : null
     const headers: Record<string,string> = readFreshness.status === "COHERENT" ? { "Cache-Control": "public, max-age=0, must-revalidate", "Vercel-CDN-Cache-Control": "public, s-maxage=60" } : { "Cache-Control": "no-store" }
-    return NextResponse.json({ evidenceLedger, readFreshness, telegramDeliveryTest, evidenceDeliveryState, alerts: Array.isArray(alertsHistory) ? alertsHistory.filter(item => item?.sentAt) : [], latest: current, snapshotConsistency: consistency, infrastructureDrift, history: normalizedHistory, heartbeat, sentinelState, sentinelEvents, chainIntelligence: mergedChainIntelligence, chainBaseline, systemHealth, telegramHealth, miningIntelligence, clearIntelligence: clearIntelligence || clearResearchBaseline, source: "remote-radar-data", fetchedAt: new Date().toISOString() }, { headers })
+    return NextResponse.json({ evidenceLedger, rewardsClaims: projectRewardsClaims(crossChainReactivation, Date.now()), readFreshness, telegramDeliveryTest, evidenceDeliveryState, alerts: Array.isArray(alertsHistory) ? alertsHistory.filter(item => item?.sentAt) : [], latest: current, snapshotConsistency: consistency, infrastructureDrift, history: normalizedHistory, heartbeat, sentinelState, sentinelEvents, chainIntelligence: mergedChainIntelligence, chainBaseline, systemHealth, telegramHealth, miningIntelligence, clearIntelligence: clearIntelligence || clearResearchBaseline, source: "remote-radar-data", fetchedAt: new Date().toISOString() }, { headers })
   } catch (err) {
     console.error("Radar API error:", err)
     return NextResponse.json({ error: "Radar API failed", details: err instanceof Error ? err.message : "unknown" }, { status: 500 })
