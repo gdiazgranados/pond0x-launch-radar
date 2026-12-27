@@ -31,6 +31,6 @@ export function rewardPoolDependency(report: DependencySample | null | undefined
   const complete = Boolean(route?.complete && route.documentStatus === 200 && Array.isArray(route.apiEndpoints))
   const fresh = !staleRead && freshObservation(report?.checkedAt, now)
   const observed = complete && route?.apiEndpoints.includes(DEPENDENCY)
-  const status = !fresh ? "UNAVAILABLE_OR_STALE" : !complete ? "INCOMPLETE" : observed ? "OBSERVED" : "NOT_OBSERVED"
+  const status: "UNAVAILABLE_OR_STALE" | "INCOMPLETE" | "OBSERVED" | "NOT_OBSERVED" = !fresh ? "UNAVAILABLE_OR_STALE" : !complete ? "INCOMPLETE" : observed ? "OBSERVED" : "NOT_OBSERVED"
   return { status, complete, checkedAt: report?.checkedAt ?? null, route: ROUTE, dependency: DEPENDENCY }
 }
