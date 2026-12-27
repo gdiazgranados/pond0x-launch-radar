@@ -6,166 +6,178 @@ import { mkdir } from "node:fs/promises"
 import { setTimeout as delay } from "node:timers/promises"
 import { chromium } from "playwright"
 
-const base = "http://127.0.0.1:3131"
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3131"], { stdio: "inherit" })
-const generatedAt = "2026-12-25T05:36:22.000Z"
-const latest = {
-  id: "2026-12-25_053622",
-  generatedAt,
-  level: "LOW",
-  score: 0,
-  scorePercent: 0,
-  trendDirection: "FLAT",
-  observability: {
-    status: "HEALTHY",
-    navigationOk: true,
-    documentCaptured: true,
-    firstPartyResponseCount: 80,
-    firstPartyApiCount: 7,
-  },
-}
-const history = [latest, ...[4, 3, 2, 1].map(hour => ({
-  ...latest,
-  id: `2026-12-25_0${hour}0309`,
-  generatedAt: `2026-12-25T0${hour}:03:09.000Z`,
-}))]
-let browser
-try {
-  for (let attempt = 0; attempt < 60; attempt++) {
-    if (server.exitCode != null) throw new Error("Next server exited before starting")
-    try {
-      if ((await fetch(base, { signal: AbortSignal.timeout(1000) })).ok) break
-    } catch {}
-    if (attempt === 59) throw new Error("Next server did not start")
-    await delay(500)
-  }
-  browser = await chromium.launch({ headless: true })
-  const context = await browser.newContext({ timezoneId: "Asia/Tokyo" })
-  const page = await context.newPage()
-  const pageErrors = []
-  page.on("pageerror", error => { pageErrors.push(error.message); console.error("BROWSER ERROR:", error.message) })
-  // Deterministic screenshots against the local production build only.
-  await mkdir("artifacts/radar-ux", { recursive: true })
-  await context.route("**/*", route => {
-    const url = new URL(route.request().url())
-    return url.origin === base ? route.continue() : route.abort()
-  })
-  await page.route("**/api/radar*", route => route.fulfill({
-    json: { latest, history, heartbeat: { lastSuccessAt: generatedAt, scheduleMinutes: 60 } },
-  }))
-  for (const width of [320, 390, 768, 1280, 1812]) {
-    await page.setViewportSize({ width, height: 900 })
-    await page.goto(base, { waitUntil: "domcontentloaded" })
-    const stamp = page.locator("header time").first()
-    await stamp.waitFor()
-    assert.equal(await stamp.getAttribute("datetime"), generatedAt)
-    assert.equal(await stamp.locator("span").nth(0).innerText(), "24/12/2026")
-    assert.equal(await stamp.locator("span").nth(1).innerText(), "23:36:22")
-    assert.equal(await stamp.locator("span").nth(2).innerText(), "CDMX")
-    const metrics = await stamp.evaluate(el => {
-      const clock = el.querySelectorAll("span")[1]
-      const header = el.closest("header")
-      return {
-        whiteSpace: getComputedStyle(clock).whiteSpace,
-        clockFits: clock.scrollWidth <= clock.clientWidth + 1,
-        clockInCard: clock.getBoundingClientRect().right <= el.getBoundingClientRect().right + 1,
-        headerFits: header.scrollWidth <= header.clientWidth + 1,
-        documentFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
-      }
-    })
-    assert.deepEqual(metrics, { whiteSpace: "nowrap", clockFits: true, clockInCard: true, headerFits: true, documentFits: true }, `layout at ${width}px`)
-    await page.screenshot({ path: `artifacts/radar-ux/dashboard-${width}.png`, animations: "disabled" })
-    console.log(`PASS: padded timestamp and responsive header at ${width}px`)
-  }
-  const older = page.locator("header details summary")
-  await older.click()
-  assert.equal(await page.locator("header details").getAttribute("open"), "")
-  assert.equal(await page.locator("header details time").count(), 2, "duplicate LIVE/HIST snapshot removed; older readings retained")
-  await page.getByRole("navigation", { name: "Dashboard sections" }).getByRole("link", { name: "Evidence & alerts" }).click()
-  assert.equal(new URL(page.url()).hash, "#evidence")
-  assert.equal(await page.locator("#evidence").count(), 1)
-  console.log("PASS: older readings and section navigation")
-  // Current synthetic observations: deliberately partial feed, uncredited SOL payments.
-  const observedAt = new Date().toISOString()
-  const sample = {
-    ...latest, generatedAt: observedAt,
-    portalActivity: {
-      version: 1, snapshotId: latest.id, scoreNeutral: true, uiState: "LOADED", apiState: "OBSERVED",
-      asOf: observedAt, retentionHours: 24, maxItems: 2400, partial: true,
-      visibleRows: 12, capturedItemCount: 30, rewardsFeedItemCount: 0,
-      telemetryHealth: { state: "PARTIAL", consecutiveSweeps: 1, comparableCounts: false },
-      categories: [{ kind: "rewards", label: "Rewards", reportedCount: 0, available: false }, { kind: "boosts", label: "Boosts", reportedCount: 121, available: true }],
-      categoryDeltas: [{ kind: "boosts", delta: 99 }], newlyObservedCategories: [],
-    },
-    hashBoostIntelligence: {
-      version: 1, scoreNeutral: true, scope: "ONE_OBSERVED_RECIPIENT", status: "PARTIAL",
-      recipient: "4ngqDt821wV2CjxoZLCLcTAPZNt6ZqpswoqyQEztsU36", checkedAt: observedAt,
-      coverage: { signatureRows: 8, unresolved: 1, pages: 1, memoCandidates: 3, detailRequests: 2, errors: 0, invalid: 0 },
-      windows: [{ hours: 1, payments: 0, uniquePayers: 0, sol: 0 }, { hours: 6, payments: 1, uniquePayers: 1, sol: 0.01 }, { hours: 24, payments: 1, uniquePayers: 1, sol: 0.01 }],
-    },
-  }
-  let fixture = {
-    latest: sample, history: [sample], heartbeat: { lastSuccessAt: observedAt, scheduleMinutes: 60 },
-    readFreshness: { status: "COHERENT", issues: [] },
-    infrastructureDrift: {
-      checkedAt: observedAt, baselineAt: observedAt, status: "NO_CHANGE", scope: "Synthetic full route sample",
-      routes: [{ route: "/solana/leaderboard", documentStatus: 200, complete: true, walletGate: false, version: null, apiEndpoints: ["https://www.pond0x.com/api/solana/rewardpool"], socketOrigins: [] }],
-      changes: [], miningCoverage: { state: "UNAVAILABLE", consecutiveSilentSweeps: 0, reasons: [] }, alertCandidates: [],
-    },
-  }
-  await page.unroute("**/api/radar*")
-  await page.route("**/api/radar*", route => route.fulfill({ json: fixture }))
-  const requests = []
-  page.on("request", request => requests.push(request.url()))
-  await page.addInitScript(() => {
-    window.__passportOpen = []
-    window.open = (...args) => { window.__passportOpen.push(args); return null }
-  })
-  for (const width of [320, 390, 768, 1280, 1812]) {
-    await page.setViewportSize({ width, height: 900 })
-    await page.goto(base + "/statistics", { waitUntil: "domcontentloaded" })
-    await page.getByRole("heading", { name: "Public Passport" }).waitFor()
-    assert.equal(await page.getByRole("link", {name:"Ecosystem Statistics"}).getAttribute("aria-current"), "page")
-    assert.equal(await page.getByText("Dependency observed", { exact: true }).count(), 1)
-    assert.equal(await page.getByText("99 vs capture", { exact: false }).count(), 0)
-    const reward = page.getByText("Rewards feed items", { exact: true }).locator("..")
-    assert.match(await reward.innerText(), /—/)
-    const hash = page.getByRole("region", { name: "Observed payment windows" })
-    assert.match(await hash.getByRole("row").nth(1).innerText(), /—/)
-    assert.match(await hash.getByRole("row").nth(2).innerText(), /0\.01/)
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, `statistics layout at ${width}px`)
-    const input = page.getByRole("textbox", { name: "Solana wallet address" })
-    const button = page.getByRole("button", { name: "Open on Pond0x" })
-    assert.equal(await input.inputValue(), "")
-    assert.equal(await button.isEnabled(), false)
-    await input.fill("https://malicious.example")
-    assert.equal(await button.isEnabled(), false)
-    const wallet = "1".repeat(32)
-    await input.fill(wallet)
-    assert.equal(await button.isEnabled(), true)
-    assert.equal(await page.evaluate(() => window.__passportOpen.length), 0)
-    assert.equal(requests.some(url => url.includes(wallet)), false)
-    await button.click()
-    assert.deepEqual(await page.evaluate(() => window.__passportOpen), [["https://www.pond0x.com/account/" + wallet, "_blank", "noopener,noreferrer"]])
-    assert.equal(await input.inputValue(), "")
-    assert.equal(requests.some(url => url.includes(wallet)), false)
-    assert.equal(await page.evaluate(address => JSON.stringify(localStorage).includes(address) || JSON.stringify(sessionStorage).includes(address), wallet), false)
-    await page.screenshot({ path: `artifacts/radar-ux/statistics-${width}.png`, animations: "disabled", fullPage: true })
-    console.log(`PASS: statistics, partial data, no Passport network/storage at ${width}px`)
-  }
-  fixture = { ...fixture, readFreshness: { status: "STALE", issues: [] }, latest: { ...sample, hashBoostIntelligence: undefined } }
-  await page.reload({ waitUntil: "domcontentloaded" })
-  await page.getByRole("heading", { name: "Public Passport" }).waitFor()
-  assert.equal(await page.getByText("Unavailable or stale", { exact: true }).count(), 1)
-  assert.equal(await page.getByText("Awaiting the first finalized payment observation", { exact: false }).count(), 1)
-  await page.getByRole("link", { name: "Dashboard", exact: true }).click()
-  await page.getByRole("heading", { name: "Pond0x Launch Radar" }).waitFor()
-  assert.equal(await page.getByRole("heading", { name: "Hash Boost Intelligence" }).count(), 0)
-  assert.equal(new URL(page.url()).pathname, "/")
-  assert.deepEqual(pageErrors, [], "no unhandled browser exceptions")
-  console.log("PASS: stale/absent statistics and return to dashboard")
+// Choose the suite from the actual branch build configuration, not a test-only
+// flag that could open protected routes. Keep the full dashboard suite intact.
+import { existsSync } from "node:fs"
+import { createRequire } from "node:module"
+import { fileURLToPath } from "node:url"
 
-} finally {
-  await browser?.close()
-  server.kill()
+const configPath = fileURLToPath(new URL("../../next.config.js", import.meta.url))
+const branchConfig = existsSync(configPath) ? createRequire(import.meta.url)(configPath) : null
+if (branchConfig?.env?.POND0X_BRANCH_ISOLATED === "1") {
+  await import("./radar-preview-ux-smoke.mjs")
+} else {
+  const base = "http://127.0.0.1:3131"
+  const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3131"], { stdio: "inherit" })
+  const generatedAt = "2026-12-25T05:36:22.000Z"
+  const latest = {
+    id: "2026-12-25_053622",
+    generatedAt,
+    level: "LOW",
+    score: 0,
+    scorePercent: 0,
+    trendDirection: "FLAT",
+    observability: {
+      status: "HEALTHY",
+      navigationOk: true,
+      documentCaptured: true,
+      firstPartyResponseCount: 80,
+      firstPartyApiCount: 7,
+    },
+  }
+  const history = [latest, ...[4, 3, 2, 1].map(hour => ({
+    ...latest,
+    id: `2026-12-25_0${hour}0309`,
+    generatedAt: `2026-12-25T0${hour}:03:09.000Z`,
+  }))]
+  let browser
+  try {
+    for (let attempt = 0; attempt < 60; attempt++) {
+      if (server.exitCode != null) throw new Error("Next server exited before starting")
+      try {
+        if ((await fetch(base, { signal: AbortSignal.timeout(1000) })).ok) break
+      } catch {}
+      if (attempt === 59) throw new Error("Next server did not start")
+      await delay(500)
+    }
+    browser = await chromium.launch({ headless: true })
+    const context = await browser.newContext({ timezoneId: "Asia/Tokyo" })
+    const page = await context.newPage()
+    const pageErrors = []
+    page.on("pageerror", error => { pageErrors.push(error.message); console.error("BROWSER ERROR:", error.message) })
+    // Deterministic screenshots against the local production build only.
+    await mkdir("artifacts/radar-ux", { recursive: true })
+    await context.route("**/*", route => {
+      const url = new URL(route.request().url())
+      return url.origin === base ? route.continue() : route.abort()
+    })
+    await page.route("**/api/radar*", route => route.fulfill({
+      json: { latest, history, heartbeat: { lastSuccessAt: generatedAt, scheduleMinutes: 60 } },
+    }))
+    for (const width of [320, 390, 768, 1280, 1812]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(base, { waitUntil: "domcontentloaded" })
+      const stamp = page.locator("header time").first()
+      await stamp.waitFor()
+      assert.equal(await stamp.getAttribute("datetime"), generatedAt)
+      assert.equal(await stamp.locator("span").nth(0).innerText(), "24/12/2026")
+      assert.equal(await stamp.locator("span").nth(1).innerText(), "23:36:22")
+      assert.equal(await stamp.locator("span").nth(2).innerText(), "CDMX")
+      const metrics = await stamp.evaluate(el => {
+        const clock = el.querySelectorAll("span")[1]
+        const header = el.closest("header")
+        return {
+          whiteSpace: getComputedStyle(clock).whiteSpace,
+          clockFits: clock.scrollWidth <= clock.clientWidth + 1,
+          clockInCard: clock.getBoundingClientRect().right <= el.getBoundingClientRect().right + 1,
+          headerFits: header.scrollWidth <= header.clientWidth + 1,
+          documentFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+        }
+      })
+      assert.deepEqual(metrics, { whiteSpace: "nowrap", clockFits: true, clockInCard: true, headerFits: true, documentFits: true }, `layout at ${width}px`)
+      await page.screenshot({ path: `artifacts/radar-ux/dashboard-${width}.png`, animations: "disabled" })
+      console.log(`PASS: padded timestamp and responsive header at ${width}px`)
+    }
+    const older = page.locator("header details summary")
+    await older.click()
+    assert.equal(await page.locator("header details").getAttribute("open"), "")
+    assert.equal(await page.locator("header details time").count(), 2, "duplicate LIVE/HIST snapshot removed; older readings retained")
+    await page.getByRole("navigation", { name: "Dashboard sections" }).getByRole("link", { name: "Evidence & alerts" }).click()
+    assert.equal(new URL(page.url()).hash, "#evidence")
+    assert.equal(await page.locator("#evidence").count(), 1)
+    console.log("PASS: older readings and section navigation")
+    // Current synthetic observations: deliberately partial feed, uncredited SOL payments.
+    const observedAt = new Date().toISOString()
+    const sample = {
+      ...latest, generatedAt: observedAt,
+      portalActivity: {
+        version: 1, snapshotId: latest.id, scoreNeutral: true, uiState: "LOADED", apiState: "OBSERVED",
+        asOf: observedAt, retentionHours: 24, maxItems: 2400, partial: true,
+        visibleRows: 12, capturedItemCount: 30, rewardsFeedItemCount: 0,
+        telemetryHealth: { state: "PARTIAL", consecutiveSweeps: 1, comparableCounts: false },
+        categories: [{ kind: "rewards", label: "Rewards", reportedCount: 0, available: false }, { kind: "boosts", label: "Boosts", reportedCount: 121, available: true }],
+        categoryDeltas: [{ kind: "boosts", delta: 99 }], newlyObservedCategories: [],
+      },
+      hashBoostIntelligence: {
+        version: 1, scoreNeutral: true, scope: "ONE_OBSERVED_RECIPIENT", status: "PARTIAL",
+        recipient: "4ngqDt821wV2CjxoZLCLcTAPZNt6ZqpswoqyQEztsU36", checkedAt: observedAt,
+        coverage: { signatureRows: 8, unresolved: 1, pages: 1, memoCandidates: 3, detailRequests: 2, errors: 0, invalid: 0 },
+        windows: [{ hours: 1, payments: 0, uniquePayers: 0, sol: 0 }, { hours: 6, payments: 1, uniquePayers: 1, sol: 0.01 }, { hours: 24, payments: 1, uniquePayers: 1, sol: 0.01 }],
+      },
+    }
+    let fixture = {
+      latest: sample, history: [sample], heartbeat: { lastSuccessAt: observedAt, scheduleMinutes: 60 },
+      readFreshness: { status: "COHERENT", issues: [] },
+      infrastructureDrift: {
+        checkedAt: observedAt, baselineAt: observedAt, status: "NO_CHANGE", scope: "Synthetic full route sample",
+        routes: [{ route: "/solana/leaderboard", documentStatus: 200, complete: true, walletGate: false, version: null, apiEndpoints: ["https://www.pond0x.com/api/solana/rewardpool"], socketOrigins: [] }],
+        changes: [], miningCoverage: { state: "UNAVAILABLE", consecutiveSilentSweeps: 0, reasons: [] }, alertCandidates: [],
+      },
+    }
+    await page.unroute("**/api/radar*")
+    await page.route("**/api/radar*", route => route.fulfill({ json: fixture }))
+    const requests = []
+    page.on("request", request => requests.push(request.url()))
+    await page.addInitScript(() => {
+      window.__passportOpen = []
+      window.open = (...args) => { window.__passportOpen.push(args); return null }
+    })
+    for (const width of [320, 390, 768, 1280, 1812]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(base + "/statistics", { waitUntil: "domcontentloaded" })
+      await page.getByRole("heading", { name: "Public Passport" }).waitFor()
+      assert.equal(await page.getByRole("link", {name:"Ecosystem Statistics"}).getAttribute("aria-current"), "page")
+      assert.equal(await page.getByText("Dependency observed", { exact: true }).count(), 1)
+      assert.equal(await page.getByText("99 vs capture", { exact: false }).count(), 0)
+      const reward = page.getByText("Rewards feed items", { exact: true }).locator("..")
+      assert.match(await reward.innerText(), /—/)
+      const hash = page.getByRole("region", { name: "Observed payment windows" })
+      assert.match(await hash.getByRole("row").nth(1).innerText(), /—/)
+      assert.match(await hash.getByRole("row").nth(2).innerText(), /0\.01/)
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, `statistics layout at ${width}px`)
+      const input = page.getByRole("textbox", { name: "Solana wallet address" })
+      const button = page.getByRole("button", { name: "Open on Pond0x" })
+      assert.equal(await input.inputValue(), "")
+      assert.equal(await button.isEnabled(), false)
+      await input.fill("https://malicious.example")
+      assert.equal(await button.isEnabled(), false)
+      const wallet = "1".repeat(32)
+      await input.fill(wallet)
+      assert.equal(await button.isEnabled(), true)
+      assert.equal(await page.evaluate(() => window.__passportOpen.length), 0)
+      assert.equal(requests.some(url => url.includes(wallet)), false)
+      await button.click()
+      assert.deepEqual(await page.evaluate(() => window.__passportOpen), [["https://www.pond0x.com/account/" + wallet, "_blank", "noopener,noreferrer"]])
+      assert.equal(await input.inputValue(), "")
+      assert.equal(requests.some(url => url.includes(wallet)), false)
+      assert.equal(await page.evaluate(address => JSON.stringify(localStorage).includes(address) || JSON.stringify(sessionStorage).includes(address), wallet), false)
+      await page.screenshot({ path: `artifacts/radar-ux/statistics-${width}.png`, animations: "disabled", fullPage: true })
+      console.log(`PASS: statistics, partial data, no Passport network/storage at ${width}px`)
+    }
+    fixture = { ...fixture, readFreshness: { status: "STALE", issues: [] }, latest: { ...sample, hashBoostIntelligence: undefined } }
+    await page.reload({ waitUntil: "domcontentloaded" })
+    await page.getByRole("heading", { name: "Public Passport" }).waitFor()
+    assert.equal(await page.getByText("Unavailable or stale", { exact: true }).count(), 1)
+    assert.equal(await page.getByText("Awaiting the first finalized payment observation", { exact: false }).count(), 1)
+    await page.getByRole("link", { name: "Dashboard", exact: true }).click()
+    await page.getByRole("heading", { name: "Pond0x Launch Radar" }).waitFor()
+    assert.equal(await page.getByRole("heading", { name: "Hash Boost Intelligence" }).count(), 0)
+    assert.equal(new URL(page.url()).pathname, "/")
+    assert.deepEqual(pageErrors, [], "no unhandled browser exceptions")
+    console.log("PASS: stale/absent statistics and return to dashboard")
+
+  } finally {
+    await browser?.close()
+    server.kill()
+  }
 }
