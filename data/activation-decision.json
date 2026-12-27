@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-27T13:58:11.839Z",
-  "snapshotId": "2026-12-27_135707",
-  "state": "QUIET",
-  "severity": "INFO",
-  "decisionStrength": 0,
+  "checkedAt": "2026-12-27T14:36:13.314Z",
+  "snapshotId": "2026-12-27_143516",
+  "state": "STRUCTURAL_CHANGE",
+  "severity": "LOW",
+  "decisionStrength": 43,
   "scores": {
-    "semanticChange": 0,
-    "correlation": 0,
-    "evidenceConfidence": 0,
-    "activationTimeline": 0
+    "semanticChange": 37,
+    "correlation": 35,
+    "evidenceConfidence": 58,
+    "activationTimeline": 14
   },
   "gates": {
     "activationTransition": false,
     "runtimeEvidence": false,
     "distributionEvidence": false,
-    "domainCount": 0,
+    "domainCount": 1,
     "highConfidenceEvidence": 0
   },
   "thresholds": {
@@ -31,9 +31,20 @@
     "strongSemantic": 60
   },
   "reasons": [
-    "No fresh activation evidence is present in the current decision window."
+    "Material semantic or structural change exists, but runtime and cross-domain confirmation are not yet strong enough.",
+    "Evidence quality remains limited; weak sources are intentionally prevented from driving a stronger decision state."
   ],
-  "strongestEvidence": [],
-  "interpretation": "No fresh decision-grade activation evidence is present.",
+  "strongestEvidence": [
+    {
+      "type": "SEMANTIC_MATERIAL_CHANGE",
+      "domain": "semantic",
+      "subject": "first-party-bundles",
+      "seenAt": "2026-12-27T14:36:12.827Z",
+      "confidence": 58,
+      "sourceClass": "STATIC_BUNDLE_EVIDENCE",
+      "detail": "/api/wallet/link"
+    }
+  ],
+  "interpretation": "Meaningful code/surface change is present without enough runtime confirmation to call it activation.",
   "caution": "Activation Decision is an explainable evidence state, not a probability of launch, causality, claim readiness, or reward eligibility."
 }

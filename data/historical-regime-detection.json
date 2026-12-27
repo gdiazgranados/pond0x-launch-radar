@@ -1,35 +1,67 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T13:58:12.204Z",
-  "regime": "COOLING",
-  "confidence": 65,
-  "candidateRegime": "COOLING",
-  "candidateConfidence": 65,
+  "generatedAt": "2026-12-27T14:36:13.654Z",
+  "regime": "ELEVATED",
+  "confidence": 80,
+  "candidateRegime": "ELEVATED",
+  "candidateConfidence": 80,
   "history": {
     "stage": "USABLE",
-    "exactSweepCount": 124,
+    "exactSweepCount": 125,
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-27_135707",
-    "generatedAt": "2026-12-27T13:58:11.839Z",
-    "decisionState": "QUIET",
-    "activityScore": 0
+    "snapshotId": "2026-12-27_143516",
+    "generatedAt": "2026-12-27T14:36:13.314Z",
+    "decisionState": "STRUCTURAL_CHANGE",
+    "activityScore": 260
   },
   "baseline": {
     "recentWindowSweeps": 6,
     "previousWindowSweeps": 6,
-    "recentSixSweepAverageActivity": 9.5,
-    "previousSixSweepAverageActivity": 68.75
+    "recentSixSweepAverageActivity": 7,
+    "previousSixSweepAverageActivity": 25.33
   },
   "trendContext": {
-    "status": "NORMAL",
-    "anomalyScore": 0,
-    "driverCount": 0,
-    "drivers": []
+    "status": "EXTREME",
+    "anomalyScore": 95.2,
+    "driverCount": 5,
+    "drivers": [
+      {
+        "metric": "semantic",
+        "value": 37,
+        "percentile": 98.8,
+        "trend": "FLAT"
+      },
+      {
+        "metric": "decisionStrength",
+        "value": 43,
+        "percentile": 98.8,
+        "trend": "FALLING"
+      },
+      {
+        "metric": "evidenceConfidence",
+        "value": 58,
+        "percentile": 98.4,
+        "trend": "FALLING"
+      },
+      {
+        "metric": "activationTimeline",
+        "value": 14,
+        "percentile": 98.4,
+        "trend": "FALLING"
+      },
+      {
+        "metric": "domainCount",
+        "value": 1,
+        "percentile": 98.4,
+        "trend": "FLAT"
+      }
+    ]
   },
   "reasons": [
-    "Recent activity has materially declined from the preceding baseline."
+    "Historical anomaly score is 95.2.",
+    "5 high-percentile historical drivers are active."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
