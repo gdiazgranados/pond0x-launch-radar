@@ -1,16 +1,98 @@
 {
   "version": 1,
   "mode": "OBSERVATION_ONLY",
-  "generatedAt": "2026-12-27T09:36:13.720Z",
+  "generatedAt": "2026-12-27T10:35:39.092Z",
   "context": {
     "chainStatus": "NO_NEW_TRANSFERS",
     "webStatus": "NO_NEW_CHANGE",
-    "chainObservedAt": "2026-12-27T09:35:40.326Z",
-    "webObservedAt": "2026-12-27T09:36:12.737Z",
+    "chainObservedAt": "2026-12-27T10:35:04.966Z",
+    "webObservedAt": "2026-12-27T10:35:38.235Z",
     "claimsAvailable": "NOT_CONFIRMED"
   },
   "issues": [],
   "events": [
+    {
+      "id": "abba2ccf0dde232bbe923b8b",
+      "version": 1,
+      "kind": "MINER_REVISION_CHANGED",
+      "observedAt": "2026-12-27T10:35:39.092Z",
+      "interval": {
+        "startAt": "2026-12-27T09:35:58.321Z",
+        "endAt": "2026-12-27T10:35:23.297Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-27T10:35:04.966Z",
+        "webObservedAt": "2026-12-27T10:35:38.235Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "bundle_revision",
+            "target": "Public mining bundle fingerprint (SHA-256)",
+            "before": "032c65de337a72159dd822c4674d7f01d9f14a1d6b007549cc4cd30cc7e2f861",
+            "after": "b2bad13af78566bfd1aeb9a0fc73bdd53a159cd561bc53033af55d3eedd9e937"
+          },
+          {
+            "kind": "bundle_replacement",
+            "target": "Retired vs newly observed bundle fingerprints",
+            "before": 1,
+            "after": 1
+          }
+        ]
+      },
+      "decision": {
+        "eligible": true,
+        "reason": "Comparable complete public xMiner captures changed; static source evidence only, not backend execution or payout",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/abba2ccf0dde232bbe923b8b",
+      "message": "xMiner public revision changed\nInterval: 2026-12-27T09:35:58.321Z — 2026-12-27T10:35:23.297Z\nObserved transitions: 2\nRetired vs newly observed bundle fingerprints: 1 → 1\nComplete public JS fingerprint comparison only; runtime, backend changes and payouts are not confirmed.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/abba2ccf0dde232bbe923b8b"
+    },
+    {
+      "id": "bb50c4133811e9ed5c506900",
+      "version": 1,
+      "kind": "INFRASTRUCTURE_CHANGE",
+      "observedAt": "2026-12-27T10:35:39.092Z",
+      "interval": {
+        "startAt": "2026-12-27T09:35:58.321Z",
+        "endAt": "2026-12-27T10:35:23.297Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-27T10:35:04.966Z",
+        "webObservedAt": "2026-12-27T10:35:38.235Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "api_newly_observed",
+            "target": "/ · https://www.pond0x.com/api/activity",
+            "before": "not observed",
+            "after": "observed"
+          }
+        ]
+      },
+      "decision": {
+        "eligible": false,
+        "reason": "Home feed capture varied while independent same-sweep activity request returned HTTP 200; retained, not alerted",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/bb50c4133811e9ed5c506900",
+      "message": "Observed infrastructure change\nInterval: 2026-12-27T09:35:58.321Z — 2026-12-27T10:35:23.297Z\nObserved transitions: 1\nPublic observations only; capture differences do not prove migration or endpoint shutdown.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/bb50c4133811e9ed5c506900"
+    },
     {
       "id": "a22d21d79cfe53de7f707834",
       "version": 1,
