@@ -1,3 +1,4 @@
+import { RadarTimestamp } from "./RadarTimestamp"
 import type { PortalActivity } from "../../types/radar"
 
 const numberFormat = new Intl.NumberFormat("en-US")
@@ -22,12 +23,14 @@ export function PortalActivityPanel({ activity }: { activity?: PortalActivity | 
         <p className="mt-4 text-sm text-slate-400">Awaiting a captured activity feed in the next sweep.</p>
       ) : (
         <>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {[
               ["Portal UI", uiLabels[activity.uiState]],
               ["Activity API", apiLabels[activity.apiState]],
               ["Visible feed rows", activity.uiState === "LOADED" ? numberFormat.format(activity.visibleRows) : "—"],
-              ["Rewards feed items", activity.rewardsFeedItemCount == null ? "—" : numberFormat.format(activity.rewardsFeedItemCount)],
+              ["Captured API items", activity.capturedItemCount == null ? "—" : numberFormat.format(activity.capturedItemCount)],
+              ["Declared window cap", activity.maxItems == null ? "—" : numberFormat.format(activity.maxItems)],
+              ["Rewards feed items", activity.categories.find(c => c.kind === "rewards")?.available !== true || activity.rewardsFeedItemCount == null ? "—" : numberFormat.format(activity.rewardsFeedItemCount)],
             ].map(([label, value]) => (
               <div key={label} className="min-w-0 rounded-xl border border-white/10 bg-white/[0.025] p-3">
                 <p className="text-xs text-slate-400">{label}</p>
@@ -37,11 +40,11 @@ export function PortalActivityPanel({ activity }: { activity?: PortalActivity | 
           </div>
           {activity.telemetryHealth && <p className="mt-3 text-xs text-amber-200">Telemetry coverage: {activity.telemetryHealth.state.replaceAll("_"," ")} · {activity.telemetryHealth.consecutiveSweeps} consecutive sweep(s). {activity.telemetryHealth.comparableCounts ? "Comparable rolling window" : "Count deltas unavailable"}. Unavailable does not mean zero.</p>}
           {activity.activityOnly && <p className="mt-3 text-xs text-cyan-200">Activity only · no scoring activation evidence in this sweep.</p>}
-          {activity.asOf && <p className="mt-4 text-xs text-slate-400">Feed as of {activity.asOf.replace("T", " ").replace(/\.\d+Z$/, " UTC")}{activity.retentionHours != null ? ` · ${activity.retentionHours}h rolling window` : ""}{activity.partial === true ? " · Partial" : ""}</p>}
+          {activity.asOf && <p className="mt-4 text-xs text-slate-400">Feed as of <RadarTimestamp value={activity.asOf} />{activity.retentionHours != null ? ` · ${activity.retentionHours}h rolling window` : ""}{activity.partial === true ? " · Partial" : activity.partial === false ? " · Complete reported window" : " · Coverage unknown"}</p>}
           {activity.categories.length > 0 && (
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
               {activity.categories.map(category => {
-                const delta = activity.categoryDeltas.find(item => item.kind === category.kind)?.delta
+                const delta = activity.partial === false && activity.telemetryHealth?.comparableCounts === true ? activity.categoryDeltas.find(item => item.kind === category.kind)?.delta : undefined
                 return (
                   <div key={category.kind} className="rounded-xl border border-white/10 p-3">
                     <p className="text-xs font-medium text-slate-300">{category.label || category.kind}</p>

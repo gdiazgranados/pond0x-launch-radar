@@ -1,11 +1,12 @@
 "use client"
 
 import EcosystemNavigation from "../components/ecosystem-navigation"
-import Link from "next/link"
+import { RadarNavigation } from "./components/radar/RadarNavigation"
 import { IndicatorHelp } from "./components/radar/IndicatorHelp"
 import { useEffect, useMemo, useState } from "react"
 import { useRadarData } from "./hooks/useRadarData"
-import { formatDate } from "./lib/date"
+import { formatDate, snapshotIdDate } from "./lib/date"
+import { RadarTimestamp } from "./components/radar/RadarTimestamp"
 import type { RadarData } from "./types/radar"
 import { SectionTitle } from "./components/radar/SectionTitle"
 import { MetricCard } from "./components/radar/MetricCard"
@@ -17,9 +18,7 @@ import { TrendGraph } from "./components/radar/TrendGraph"
 import { SentinelPanel } from "./components/radar/SentinelPanel"
 import { ChainIntelligencePanel } from "./components/radar/ChainIntelligencePanel"
 import { InfrastructureDriftPanel } from "./components/radar/InfrastructureDriftPanel"
-import { PortalActivityPanel } from "./components/radar/PortalActivityPanel"
 import { FeatureActivationPanel } from "./components/radar/FeatureActivationPanel"
-import { MiningIntelligencePanel } from "./components/radar/MiningIntelligencePanel"
 
 import { EvidencePanel } from "./components/radar/EvidencePanel"
 import {
@@ -43,39 +42,26 @@ type RadarPattern =
       reasons?: string[]
     }
 
-function formatSnapshotId(snapshotId?: string | null) {
-  if (!snapshotId) return "..."
+function SnapshotTimestamp({ snapshotId, generatedAt }: { snapshotId?: string | null; generatedAt?: string | null }) {
+  const date = snapshotIdDate(snapshotId) || generatedAt
+  if (date) return <RadarTimestamp value={date} stacked />
+  return <span className="text-sm [overflow-wrap:anywhere]">{snapshotId || "—"}</span>
+}
 
-  const compactMatch = snapshotId.match(
-    /^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})(\d{2})$/
-  )
-
-  if (compactMatch) {
-    const [, datePart, hh, mm, ss] = compactMatch
-    const utcIso = `${datePart}T${hh}:${mm}:${ss}Z`
-
-    return (
-      <div className="space-y-1">
-        <div className="break-words">{formatDate(utcIso)}</div>
+function SignalTapeCard({ item }: { item: { id: string; time?: string; level: string; signalType: string; probability: string; label: string } }) {
+  return (
+    <div className="min-w-0 rounded-xl border border-white/10 bg-[#05080c] px-3 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-slate-300"><RadarTimestamp value={item.time} /></span>
+        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">{item.label}</span>
       </div>
-    )
-  }
-
-  const fullMatch = snapshotId.match(
-    /^(\d{4}-\d{2}-\d{2})_(\d{6})__(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)$/
-  )
-
-  if (fullMatch) {
-    const [, , , iso] = fullMatch
-
-    return (
-      <div className="space-y-1">
-        <div className="break-words">{formatDate(iso)}</div>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <span className={`font-semibold ${getTickerTone(item.level)}`}>{item.level}</span>
+        <span className="min-w-0 text-cyan-300 [overflow-wrap:anywhere]">{item.signalType}</span>
+        <span className="text-slate-400">{item.probability}</span>
       </div>
-    )
-  }
-
-  return <div className="break-all">{snapshotId}</div>
+    </div>
+  )
 }
 
 function TrendBadge({
@@ -207,7 +193,6 @@ export default function Home() {
     heartbeatData,
     chainIntelligence,
     chainBaseline,
-    miningIntelligence,
     readFreshness,
     evidenceLedger,
     telegramDeliveryTest,
@@ -533,7 +518,8 @@ export default function Home() {
       ? [
           {
             id: `latest-${current.id ?? "current"}`,
-            time: formatDate(current.generatedAt),
+            time: current.generatedAt,
+            snapshotKey: `${current.id}-${current.generatedAt}`,
             level: current.level || "LOW",
             signalType: getSignalType(current),
             probability: getLaunchProbability(current),
@@ -544,7 +530,8 @@ export default function Home() {
 
     const historyItems = tapeHistory.map((item) => ({
       id: `history-${item.id}-${item.generatedAt}`,
-      time: formatDate(item.generatedAt),
+      time: item.generatedAt,
+      snapshotKey: `${item.id}-${item.generatedAt}`,
       level: item.level || "LOW",
       signalType: getSignalType(item),
       probability: probabilityFromLevel(item.level),
@@ -554,7 +541,7 @@ export default function Home() {
     // Legacy sends (including tests) belong only in the historical archive.
     const merged = [...latestItem, ...historyItems]
 
-    const unique = Array.from(new Map(merged.map((item) => [item.id, item])).values())
+    const unique = merged.filter((item, index) => merged.findIndex(candidate => candidate.snapshotKey === item.snapshotKey) === index)
 
     return unique.slice(0, 10)
   }, [current, tapeHistory])
@@ -566,7 +553,7 @@ export default function Home() {
       <main className="min-h-screen bg-[#020406] text-white">
         <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 2xl:px-10">
           <div className="animate-pulse space-y-4">
-            <div className="h-10 w-72 rounded bg-white/10" />
+            <div className="h-10 w-full max-w-72 rounded bg-white/10" />
             <div className="h-24 w-full rounded bg-white/5" />
             <div className="h-72 w-full rounded bg-white/5" />
             <div className="h-56 w-full rounded bg-white/5" />
@@ -578,7 +565,7 @@ export default function Home() {
 
   return (
     <main
-      className={`min-h-screen overflow-x-hidden text-white transition-colors duration-500 ${priorityMode.mainBg}`}
+      className={`radar-dashboard min-h-screen overflow-x-hidden text-white transition-colors duration-500 ${priorityMode.mainBg}`}
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 lg:px-8 2xl:px-10">
         {isElevated && (
@@ -615,11 +602,10 @@ export default function Home() {
         )}
 
         <header
-          className={`mb-5 rounded-3xl border p-5 transition-all duration-500 ${priorityMode.headerClass}`}
+          className={`mb-5 rounded-3xl border p-3 sm:p-5 transition-all duration-500 ${priorityMode.headerClass}`}
         >
-          <nav aria-label="Radar navigation" className="mb-5 flex gap-3"><Link href="/" aria-current="page" className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-200">Dashboard</Link><Link href="/guide" className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-cyan-400">Guía / Q&amp;A</Link></nav>
-          <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
-            <div>
+          <RadarNavigation active="dashboard" />
+          <div className="min-w-0">
               <div className="text-[11px] font-semibold uppercase tracking-[0.32em] text-cyan-400">
                 Pond0x Signal Terminal
               </div>
@@ -653,12 +639,17 @@ export default function Home() {
               </p>
 
               <EcosystemNavigation current="radar" site="radar" />
+              <nav aria-label="Dashboard sections" className="mt-2 flex flex-wrap gap-2">
+                {[["evidence", "Evidence & alerts"], ["health", "Health"], ["portal", "Portal / miner"], ["activation", "Activation"], ["chain", "On-chain"], ["history", "History"]].map(([id, label]) => (
+                  <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200">{label}</a>
+                ))}
+              </nav>
 
-              <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+              <div className="mt-4 grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
                 <MetricCard
                   label="Snapshot"
-                  value={formatSnapshotId(current?.id)}
-                  valueClassName="font-mono text-lg sm:text-xl text-white leading-tight break-all"
+                  value={<SnapshotTimestamp snapshotId={current?.id} generatedAt={current?.generatedAt} />}
+                  valueClassName="font-mono text-base sm:text-xl text-white leading-tight tracking-normal"
                 />
                 <MetricCard
                   label="Score"
@@ -669,7 +660,7 @@ export default function Home() {
                 <MetricCard
                   label="Signal Type"
                   value={signalType}
-                  valueClassName="text-cyan-300 text-[clamp(1.75rem,3vw,3rem)] leading-tight"
+                  valueClassName="text-cyan-300 text-lg sm:text-2xl leading-tight [overflow-wrap:anywhere]"
                 />
                 <MetricCard
                   label="Legacy heuristic signal"
@@ -691,14 +682,14 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1.4fr)_minmax(0,0.85fr)] [&>*]:min-w-0">
               <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
-                <div className="text-[11px] uppercase tracking-[0.26em] text-slate-500">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400">
                   Terminal State
                 </div>
                 <div className="mt-3 flex items-center gap-3">
-                  <span className={`h-3 w-3 rounded-full ${palette.dot}`} />
-                  <div className={`text-2xl font-semibold ${palette.text}`}>{palette.label}</div>
+                  <span className={`h-3 w-3 shrink-0 rounded-full ${palette.dot}`} />
+                  <div className={`min-w-0 text-2xl font-semibold [overflow-wrap:anywhere] ${palette.text}`}>{palette.label}</div>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-400">
                   <span className={`rounded-full border px-2 py-0.5 text-xs ${palette.badge}`}>
@@ -710,13 +701,13 @@ export default function Home() {
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
-                <div className="text-[11px] uppercase tracking-[0.26em] text-slate-500">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400">
                   Observability
                 </div>
 
                 <div className="mt-3 flex items-center gap-3">
                   <span
-                    className={`h-3 w-3 rounded-full ${
+                    className={`h-3 w-3 shrink-0 rounded-full ${
                       current?.observability?.status === "HEALTHY"
                         ? "bg-emerald-400"
                         : current?.observability?.status === "DEGRADED"
@@ -728,7 +719,7 @@ export default function Home() {
                   />
 
                   <div
-                    className={`text-2xl font-semibold ${
+                    className={`min-w-0 text-2xl font-semibold [overflow-wrap:anywhere] ${
                       current?.observability?.status === "HEALTHY"
                         ? "text-emerald-400"
                         : current?.observability?.status === "DEGRADED"
@@ -787,17 +778,17 @@ export default function Home() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
-              <div className="text-[11px] uppercase tracking-[0.26em] text-slate-500">
+              <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400">
                 Radar Trust
               </div>
 
               <div className="mt-3 flex items-center gap-3">
                 <span
-                  className={`h-3 w-3 rounded-full ${radarTrust.dot}`}
+                  className={`h-3 w-3 shrink-0 rounded-full ${radarTrust.dot}`}
                 />
 
                 <div
-                  className={`text-2xl font-semibold ${radarTrust.text}`}
+                  className={`min-w-0 text-2xl font-semibold [overflow-wrap:anywhere] ${radarTrust.text}`}
                 >
                   {radarTrust.label}
                 </div>
@@ -836,9 +827,9 @@ export default function Home() {
                 <div className="text-[11px] uppercase tracking-[0.24em] text-orange-300">
                   Activation heuristic
                 </div>
-                <div className="mt-2 flex items-center justify-between gap-4">
+                <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <div className="text-2xl font-bold text-white">{activationProbability}%</div>
-                  <div className="text-right text-xs text-slate-400">
+                  <div className="text-xs text-slate-400">
                     heuristic score, not a calibrated probability
                   </div>
                 </div>
@@ -850,52 +841,40 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-black/20 p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">
                 Signal Tape
               </div>
-              <div className="text-[11px] uppercase tracking-[0.22em] text-slate-600">
+              <div className="text-[11px] uppercase tracking-[0.16em] text-slate-400">
                 compact live feed
               </div>
             </div>
 
-            <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
-              {tickerItems.length > 0 ? (
-                tickerItems.map((item, index) => (
-                  <div
-                    key={`${item.id}-${index}`}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#05080c] px-3 py-3 text-xs"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-slate-500">{item.time}</div>
-                      <div className={`mt-1 font-semibold ${getTickerTone(item.level)}`}>
-                        {item.level}
-                      </div>
+            {tickerItems.length > 0 ? (
+              <>
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {tickerItems.slice(0, 3).map(item => <SignalTapeCard key={item.id} item={item} />)}
+                </div>
+                {tickerItems.length > 3 && (
+                  <details className="mt-3">
+                    <summary className="w-fit cursor-pointer rounded-md py-2 text-sm font-medium text-cyan-300">Show {tickerItems.length - 3} older readings</summary>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {tickerItems.slice(3).map(item => <SignalTapeCard key={item.id} item={item} />)}
                     </div>
-
-                    <div className="min-w-0 flex-1 text-right">
-                      <div className="truncate text-cyan-300">{item.signalType}</div>
-                      <div className="mt-1 text-slate-400">{item.probability}</div>
-                    </div>
-
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
-                      {item.label}
-                    </span>
-                  </div>
-                ))
-              ) : (
-                <div className="text-sm text-slate-500">No tape items yet.</div>
-              )}
-            </div>
+                  </details>
+                )}
+              </>
+            ) : <div className="text-sm text-slate-400">No tape items yet.</div>}
           </div>
         </header>
 
-        <EvidencePanel freshness={readFreshness} ledger={evidenceLedger} delivery={evidenceDeliveryState} test={telegramDeliveryTest} />
+        <div id="evidence" className="mb-5 min-w-0 scroll-mt-4">
+          <EvidencePanel freshness={readFreshness} ledger={evidenceLedger} delivery={evidenceDeliveryState} test={telegramDeliveryTest} />
+        </div>
 
-        <section className="mb-5 grid gap-4 xl:grid-cols-[1.1fr_0.9fr]">
+        <section id="health" aria-label="Monitoring health" className="mb-5 grid min-w-0 scroll-mt-4 gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] [&>*]:min-w-0">
           <HeartbeatPanel
             heartbeat={heartbeat}
             nextPollAt={nextPollAt}
@@ -907,8 +886,8 @@ export default function Home() {
           <CheckInTape
             items={checkInHistory.map((item) => ({
               id: `${item.id}-${item.generatedAt}`,
-              time: formatDate(item.generatedAt),
-              full: formatDate(item.generatedAt),
+              time: item.generatedAt,
+              full: item.generatedAt,
               status: item.observability?.status || "UNKNOWN",
             }))}
           />
@@ -1016,11 +995,8 @@ export default function Home() {
             <p className="mt-2 text-xs text-slate-400">Radar Score is normalized activity intensity ({Number(current?.rawScore ?? current?.score ?? 0).toFixed(2)} raw points), not a probability of launch or claim activation.</p>
           </div>
 
-          <InfrastructureDriftPanel report={infrastructureDrift} now={now} />
-          <PortalActivityPanel activity={current?.portalActivity} />
-          <FeatureActivationPanel
-            data={current}
-          />
+          <div id="portal" className="min-w-0 scroll-mt-4"><InfrastructureDriftPanel report={infrastructureDrift} now={now} /></div>
+          <div id="activation" className="min-w-0 scroll-mt-4"><FeatureActivationPanel data={current} /></div>
 
           <div className="rounded-3xl border border-white/10 bg-[#05070a] p-4 sm:p-5">
             <SectionTitle
@@ -1050,7 +1026,7 @@ export default function Home() {
                       className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="font-mono text-sm text-amber-200">
+                        <div className="min-w-0 font-mono text-sm text-amber-200 [overflow-wrap:anywhere]">
                           {drift.route || "Unknown API route"}
                         </div>
 
@@ -1376,7 +1352,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="min-w-0">
+          <div id="history" className="min-w-0 scroll-mt-4">
             <HistoryPanel history={recentHistory} />
           </div>
 
@@ -1463,13 +1439,13 @@ export default function Home() {
             <RecentAlerts alerts={alerts} />
           </div>
 
-          <div className="min-w-0">
+          <div id="chain" className="min-w-0 scroll-mt-4">
+            {!chainIntelligence && <section className="mb-5 rounded-2xl border border-white/10 bg-[#05070a] p-4"><h2 className="text-lg font-semibold">On-chain intelligence</h2><p className="mt-2 text-sm text-slate-400">Awaiting chain coverage. Missing data does not mean zero activity.</p></section>}
             <ChainIntelligencePanel
               chain={chainIntelligence}
               baseline={chainBaseline}
             />
 
-            <MiningIntelligencePanel mining={miningIntelligence} />
           </div>
 
           <div className="min-w-0">

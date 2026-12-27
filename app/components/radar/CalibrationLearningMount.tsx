@@ -1,10 +1,19 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import type { RadarData } from "../../types/radar"
 import { CalibrationLearningPanel } from "./CalibrationLearningPanel"
 
 export function CalibrationLearningMount() {
+  const pathname = usePathname()
+  // Keep the independent statistics route free of the model calibration panel
+  // and its extra refresh loop. Existing routes retain their prior behavior.
+  if (pathname === "/statistics" || pathname === "/statistics/") return null
+  return <CalibrationLearningContent />
+}
+
+function CalibrationLearningContent() {
   const [data, setData] = useState<RadarData | null>(null)
 
   useEffect(() => {

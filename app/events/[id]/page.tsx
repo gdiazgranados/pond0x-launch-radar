@@ -1,3 +1,4 @@
+import { RadarTimestamp } from "../../components/radar/RadarTimestamp"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { EvidenceEvent, EvidenceDeliveryState } from "../../types/evidence"
@@ -19,15 +20,17 @@ export default async function EvidencePage({ params }: { params: Promise<{ id: s
     <div className="mx-auto max-w-5xl">
       <Link href="/" className="text-cyan-300">← Pond0x Radar</Link>
       <h1 className="mt-6 text-2xl font-semibold text-white">{event.kind.replaceAll("_", " ")}</h1>
-      <p className="mt-2 text-sm text-slate-400">Event {event.id} · {event.observedAt}</p>
-      <p className="mt-4 text-amber-200">Delivery: {record?.status || "Not confirmed"}{record?.level ? " · "+record.level : ""}{record?.sentAt ? " · "+record.sentAt : ""}</p>
+      <p className="mt-2 text-sm text-slate-400">Event <span className="[overflow-wrap:anywhere]">{event.id}</span> · <RadarTimestamp value={event.observedAt} /></p>
+      <p className="mt-1 text-xs text-slate-400">Original UTC: {event.observedAt}</p>
+      <p className="mt-1 text-xs text-slate-400">Interval (UTC): {event.interval.startAt} — {event.interval.endAt}</p>
+      <p className="mt-4 text-amber-200">Delivery: {record?.status || "Not confirmed"}{record?.level ? " · "+record.level : ""}{record?.sentAt ? <> · <RadarTimestamp value={record.sentAt} /> <span className="text-xs text-slate-400">({record.sentAt} UTC)</span></> : ""}</p>
       <p className="mt-2">{event.decision.eligible ? "Eligible" : "Below notification threshold"}: {event.decision.reason}</p>
       <p className="mt-2 text-sm text-slate-400">This record describes its original interval. It does not assert current claim availability.</p>
       <h2 className="mt-8 text-lg font-semibold">Message preview</h2>
       <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-white/5 p-5 text-sm">{record?.message || event.message}</pre>
       <h2 className="mt-8 text-lg font-semibold">Supporting evidence</h2>
       {event.evidence.transfers?.map(transfer => <article key={transfer.id} className="mt-3 rounded-xl border border-white/10 p-4 text-sm">
-        <p className="text-cyan-200">{transfer.kind} · {transfer.occurredAt}</p>
+        <p className="text-cyan-200">{transfer.kind} · <RadarTimestamp value={transfer.occurredAt} /> <span className="text-xs text-slate-400">({transfer.occurredAt} UTC)</span></p>
         <p className="mt-2 break-all">From: {transfer.from}</p><p className="break-all">To: {transfer.to}</p>
         <p className="mt-2 break-all">Amount: {transfer.amount} · Mint: {transfer.mint}</p>
         <a className="mt-3 inline-block break-all text-cyan-300" href={`https://solscan.io/tx/${encodeURIComponent(transfer.signature)}`} target="_blank" rel="noopener noreferrer">Transaction: {transfer.signature}</a>

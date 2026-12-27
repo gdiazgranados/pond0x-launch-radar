@@ -349,7 +349,20 @@ export type PortalActivity = {
   rewardsFeedItemCount: number | null
 }
 
+export type HashBoostIntelligence = {
+  version: 1
+  scoreNeutral: true
+  scope: "ONE_OBSERVED_RECIPIENT"
+  status: "RECIPIENT_WINDOW_SCANNED" | "PARTIAL" | "UNAVAILABLE" | "STALE"
+  recipient: string
+  checkedAt: string
+  coverage: {pages: number; signatureRows: number; memoCandidates: number; detailRequests: number; unresolved: number; errors: number; invalid: number; windowBoundaryReached: boolean; cacheTruncated: boolean}
+  windows: {hours: number; payments: number; uniquePayers: number; lamports: string; sol: number}[]
+  interpretation: string
+}
+
 export type RadarData = {
+  hashBoostIntelligence?: HashBoostIntelligence | null
   portalActivity?: PortalActivity | null
   buildCalibration?: {mode: string; rawChangedFileCount: number; firstPartyScriptChanges: number; scoringMovementPct: number; rawMovementPct: number; novelKeywords: string[]; excludedKeywordCount: number; interpretation: string}
   id: string

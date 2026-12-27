@@ -867,6 +867,15 @@ const oldApiData = oldApiFile
 
   const snapshotId = path.basename(newDir);
   const generatedAt = new Date().toISOString();
+  // Read-only statistics. Never passed to any scoring, activation or alert detector.
+  const hashBoostState = await readJsonSafe(path.join(publicDir, "hashboost-intelligence.json"), null);
+  const hashBoostReport = hashBoostState?.report;
+  const hashBoostRun = process.env.GITHUB_RUN_ID && process.env.GITHUB_RUN_ATTEMPT
+    ? process.env.GITHUB_RUN_ID + "-" + process.env.GITHUB_RUN_ATTEMPT : null;
+  const hashBoostIntelligence = hashBoostReport?.version === 1 && hashBoostReport.scoreNeutral === true &&
+    hashBoostReport.scope === "ONE_OBSERVED_RECIPIENT" && Array.isArray(hashBoostReport.windows)
+    ? { ...hashBoostReport, status: hashBoostRun && hashBoostRun !== hashBoostReport.runId ? "STALE" : hashBoostReport.status }
+    : null;
   const normalizedPatterns = ensureArray(radarScore.patterns).map(normalizePatternEntry);
   const rawScore = round(weightedRawScore);
   const scorePercent = normalizeScoreToPercent(rawScore);
@@ -981,6 +990,7 @@ const oldApiData = oldApiFile
       backendSignalCount: uniqueBackendSignals.length,
     },
     featureActivationEvidence,
+    hashBoostIntelligence,
     advancedSignals,
 
     evidenceCorrelation,

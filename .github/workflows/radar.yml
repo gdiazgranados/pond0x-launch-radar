@@ -100,6 +100,12 @@ jobs:
         run: node watcher/chain-intelligence.js
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Observe finalized Hash Boost payments (statistics only)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node watcher/hashboost-intelligence.js
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
       - name: Observe public infrastructure drift
         continue-on-error: true
         timeout-minutes: 3
@@ -301,3 +307,4 @@ jobs:
             fi
           fi
           cd "$GITHUB_WORKSPACE"
+

@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/date"
 import { IndicatorHelp } from "./IndicatorHelp"
 import { SectionTitle } from "./SectionTitle"
 import type { SystemHealth, TelegramHealth } from "../../types/radar"
@@ -39,16 +40,6 @@ function tone(status?: string) {
     text: "text-slate-300",
     badge: "border-white/10 bg-white/5 text-slate-300",
   }
-}
-
-function formatDate(value?: string | null) {
-  if (!value) return "—"
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return "—"
-
-  return date.toLocaleString("es-MX", {
-    timeZone: "America/Mexico_City",
-  })
 }
 
 export function SystemHealthPanel({
