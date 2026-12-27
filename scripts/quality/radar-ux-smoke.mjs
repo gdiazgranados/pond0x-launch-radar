@@ -42,6 +42,8 @@ try {
   browser = await chromium.launch({ headless: true })
   const context = await browser.newContext({ timezoneId: "Asia/Tokyo" })
   const page = await context.newPage()
+  const pageErrors = []
+  page.on("pageerror", error => { pageErrors.push(error.message); console.error("BROWSER ERROR:", error.message) })
   // Deterministic screenshots against the local production build only.
   await mkdir("artifacts/radar-ux", { recursive: true })
   await context.route("**/*", route => {
@@ -105,7 +107,11 @@ try {
   let fixture = {
     latest: sample, history: [sample], heartbeat: { lastSuccessAt: observedAt, scheduleMinutes: 60 },
     readFreshness: { status: "COHERENT", issues: [] },
-    infrastructureDrift: { checkedAt: observedAt, routes: [{ route: "/solana/leaderboard", documentStatus: 200, complete: true, apiEndpoints: ["https://www.pond0x.com/api/solana/rewardpool"] }] },
+    infrastructureDrift: {
+      checkedAt: observedAt, baselineAt: observedAt, status: "NO_CHANGE", scope: "Synthetic full route sample",
+      routes: [{ route: "/solana/leaderboard", documentStatus: 200, complete: true, walletGate: false, version: null, apiEndpoints: ["https://www.pond0x.com/api/solana/rewardpool"], socketOrigins: [] }],
+      changes: [], miningCoverage: { state: "UNAVAILABLE", consecutiveSilentSweeps: 0, reasons: [] }, alertCandidates: [],
+    },
   }
   await page.unroute("**/api/radar*")
   await page.route("**/api/radar*", route => route.fulfill({ json: fixture }))
@@ -155,6 +161,8 @@ try {
   await page.getByRole("link", { name: "Dashboard", exact: true }).click()
   await page.getByRole("heading", { name: "Pond0x Launch Radar" }).waitFor()
   assert.equal(await page.getByRole("heading", { name: "Hash Boost Intelligence" }).count(), 0)
+  assert.equal(new URL(page.url()).pathname, "/")
+  assert.deepEqual(pageErrors, [], "no unhandled browser exceptions")
   console.log("PASS: stale/absent statistics and return to dashboard")
 
 } finally {
