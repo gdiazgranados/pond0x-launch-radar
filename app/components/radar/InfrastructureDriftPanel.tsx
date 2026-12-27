@@ -1,3 +1,4 @@
+import { RewardsIntelligencePanel, type RewardsIntelligence } from "./RewardsIntelligencePanel"
 import { formatDate } from "../../lib/date"
 import { MiningSessionLifecyclePanel, type MiningSessionLifecycle } from "./MiningSessionLifecyclePanel"
 import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
@@ -14,6 +15,7 @@ export type InfrastructureReport = {
   runtimeConvergence?: {scoreImpact: number; state: string; claimingFrames: number|null; runningClaimGroups: number|null; maxPoolSize: number|null; skewSeconds: number|null; orderMatchState: string; settlementState: string; distributionState: string; trackedTransfers5m: number|null; interpretation: string}
   blockengineCapture?: BlockengineCapture
   minerVersionMonitor?: MinerVersionMonitor
+  rewardsIntelligence?: RewardsIntelligence | null
   checkedAt: string
   status: string
   baselineAt: string | null
@@ -51,6 +53,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
         <div className="rounded-xl border border-white/10 p-3"><p className="text-xs text-slate-400">MINING COVERAGE</p><p className="mt-1 text-sm font-semibold">{report.miningCoverage.state}</p></div>
         <div className="rounded-xl border border-white/10 p-3"><p className="text-xs text-slate-400">CONSECUTIVE SILENT SWEEPS</p><p className="mt-1 text-2xl">{report.miningCoverage.consecutiveSilentSweeps}</p></div>
       </div>
+      <RewardsIntelligencePanel data={report.rewardsIntelligence} stale={!!stale}/>
       <MinerVersionPanel report={report.minerVersionMonitor} observedVersion={report.routes.find(r=>r.route==="/mining")?.version} now={now}/>
       <div className="mt-4 rounded-xl border border-white/10 p-3">
         <p className="text-xs text-slate-400">PONDSTREAM REPORTED PEERS (NOT MINERS)</p>
