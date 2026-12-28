@@ -1,5 +1,90 @@
 [
   {
+    "url": "https://www.pond0x.com/api/version",
+    "sourceHost": "www.pond0x.com",
+    "sourceClass": "FIRST_PARTY",
+    "method": "GET",
+    "status": 200,
+    "contentType": "application/json",
+    "file": "api/api_version.json",
+    "sha256": "1de368553c8468f0c9666b6d6240e2b879179dcc312619dc48b933e9352755c6",
+    "size": 27,
+    "isApiLike": true,
+    "apiObservation": {
+      "version": 2,
+      "responseClass": "HTTP_SUCCESS",
+      "rpcMethod": null,
+      "requestFingerprint": null
+    },
+    "endpointHints": [],
+    "backendSignals": [],
+    "schemaPaths": [
+      "buildId"
+    ],
+    "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
+    "bodyPreview": "{\"buildId\":\"1798388300043\"}"
+  },
+  {
+    "url": "https://www.pond0x.com/api/rewards/feed",
+    "sourceHost": "www.pond0x.com",
+    "sourceClass": "FIRST_PARTY",
+    "method": "GET",
+    "status": 200,
+    "contentType": "application/json",
+    "file": "api/api_rewards_feed.json",
+    "sha256": "e7519e6459905f6455fb949e6b4d16e82bad63c21a729771f113cec0033cf2ae",
+    "size": 14,
+    "isApiLike": true,
+    "apiObservation": {
+      "version": 2,
+      "responseClass": "HTTP_SUCCESS",
+      "rpcMethod": null,
+      "requestFingerprint": null
+    },
+    "endpointHints": [
+      "/api/rewards",
+      "rewards"
+    ],
+    "backendSignals": [
+      "rewards_array"
+    ],
+    "schemaPaths": [
+      "rewards",
+      "rewards[]",
+      "rewards[]:EMPTY_ARRAY"
+    ],
+    "schemaFingerprint": "6b0c26f18f3156518d69a8e6d6252f254375d9bbfbf2ed05227e475e86476402",
+    "bodyPreview": "{\"rewards\":[]}"
+  },
+  {
+    "url": "https://www.pond0x.com/api/auth/session",
+    "sourceHost": "www.pond0x.com",
+    "sourceClass": "FIRST_PARTY",
+    "method": "GET",
+    "status": 200,
+    "contentType": "application/json",
+    "file": "api/api_auth_session.json",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "size": 2,
+    "isApiLike": true,
+    "apiObservation": {
+      "version": 2,
+      "responseClass": "HTTP_SUCCESS",
+      "rpcMethod": null,
+      "requestFingerprint": null
+    },
+    "endpointHints": [
+      "/api/auth",
+      "auth"
+    ],
+    "backendSignals": [],
+    "schemaPaths": [
+      "ROOT:EMPTY_OBJECT"
+    ],
+    "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
+    "bodyPreview": "{}"
+  },
+  {
     "url": "https://www.pond0x.com/api/max/search?q=&verified=false&network=all",
     "sourceHost": "www.pond0x.com",
     "sourceClass": "FIRST_PARTY",
@@ -7,8 +92,8 @@
     "status": 200,
     "contentType": "application/json",
     "file": "api/api_max_search.json",
-    "sha256": "ce2c2784a657b218335663eb66ff7e2587e9a473f1b358de7eb653c33861956b",
-    "size": 3124,
+    "sha256": "97ef2f0f087f51ef90aa7170644cdfc1c36ee86bec186258e902a4797fe0d487",
+    "size": 3116,
     "isApiLike": true,
     "apiObservation": {
       "version": 2,
@@ -58,92 +143,7 @@
       "wallets[]:EMPTY_ARRAY"
     ],
     "schemaFingerprint": "f21c063c4bba639c1ad993dbe6045f2d3d7dc17f52d5d7dc39a69b8e14d59193",
-    "bodyPreview": "{\"query\":\"\",\"network\":\"all\",\"availability\":{\"tokens\":true,\"markets\":true,\"wallets\":false},\"tokens\":[{\"address\":\"3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq\",\"symbol\":\"wPOND\",\"name\":\"POND COIN - WARPED\",\"network\":\"solana\",\"verified\":false,\"price\":6.491e-8,\"marketCap\":1803222,\"volume24h\":52063.18,\"liquidity\":21536.22,\"change24h\":38.4,\"icon\":\"/api/max/tokens/501/3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq/image?v=2397436668c4\"},{\"address\":\"Ep83qXdvJbofEgpPqphGRq4eMnpjBVUGPYz32QyrWaaC\",\"symbol\":\"pondSOL\",\"name\":\"pondSOL\",\"network\":\"solana\",\"verified\":false,\"price\":102.23,\"marketCap\":44566,\"volume24h\":1115.55,\"liquidity\":1290.84,\"change24h\":0.27,\"icon\":\"/api/max/tokens/501/Ep83qXdvJbofEgpPqphGRq4eMnpjBVUGPYz32QyrWaaC/image?v=165d73e0f788\"},{\"address\":\"So11111111111111111111111111111111111111112\",\"symbol\":\"SOL\",\"name\":\"Wrapped SOL\",\"network\":\"solana\",\"verified\":false,\"price\":59.61,\"marketCap\":null,\"volume24h\":22052792.19,\"liquidity\":15783045.59,\"change24h\":-0.6,\"icon\":\"/api/max/tokens/501/So11111111111111111111111111111111111111112/image?v=5ec3b8d4e7e6\"},{\"address\":\"A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS\",\"symbol\":\"ZEC\",\"name\":\"Zcash\",\"network\":\"solana\",\"verified\":false,\"price\":8"
-  },
-  {
-    "url": "https://www.pond0x.com/api/version",
-    "sourceHost": "www.pond0x.com",
-    "sourceClass": "FIRST_PARTY",
-    "method": "GET",
-    "status": 200,
-    "contentType": "application/json",
-    "file": "api/api_version.json",
-    "sha256": "1de368553c8468f0c9666b6d6240e2b879179dcc312619dc48b933e9352755c6",
-    "size": 27,
-    "isApiLike": true,
-    "apiObservation": {
-      "version": 2,
-      "responseClass": "HTTP_SUCCESS",
-      "rpcMethod": null,
-      "requestFingerprint": null
-    },
-    "endpointHints": [],
-    "backendSignals": [],
-    "schemaPaths": [
-      "buildId"
-    ],
-    "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
-    "bodyPreview": "{\"buildId\":\"1798388300043\"}"
-  },
-  {
-    "url": "https://www.pond0x.com/api/auth/session",
-    "sourceHost": "www.pond0x.com",
-    "sourceClass": "FIRST_PARTY",
-    "method": "GET",
-    "status": 200,
-    "contentType": "application/json",
-    "file": "api/api_auth_session.json",
-    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "size": 2,
-    "isApiLike": true,
-    "apiObservation": {
-      "version": 2,
-      "responseClass": "HTTP_SUCCESS",
-      "rpcMethod": null,
-      "requestFingerprint": null
-    },
-    "endpointHints": [
-      "/api/auth",
-      "auth"
-    ],
-    "backendSignals": [],
-    "schemaPaths": [
-      "ROOT:EMPTY_OBJECT"
-    ],
-    "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
-    "bodyPreview": "{}"
-  },
-  {
-    "url": "https://www.pond0x.com/api/rewards/feed",
-    "sourceHost": "www.pond0x.com",
-    "sourceClass": "FIRST_PARTY",
-    "method": "GET",
-    "status": 200,
-    "contentType": "application/json",
-    "file": "api/api_rewards_feed.json",
-    "sha256": "e7519e6459905f6455fb949e6b4d16e82bad63c21a729771f113cec0033cf2ae",
-    "size": 14,
-    "isApiLike": true,
-    "apiObservation": {
-      "version": 2,
-      "responseClass": "HTTP_SUCCESS",
-      "rpcMethod": null,
-      "requestFingerprint": null
-    },
-    "endpointHints": [
-      "/api/rewards",
-      "rewards"
-    ],
-    "backendSignals": [
-      "rewards_array"
-    ],
-    "schemaPaths": [
-      "rewards",
-      "rewards[]",
-      "rewards[]:EMPTY_ARRAY"
-    ],
-    "schemaFingerprint": "6b0c26f18f3156518d69a8e6d6252f254375d9bbfbf2ed05227e475e86476402",
-    "bodyPreview": "{\"rewards\":[]}"
+    "bodyPreview": "{\"query\":\"\",\"network\":\"all\",\"availability\":{\"tokens\":true,\"markets\":true,\"wallets\":false},\"tokens\":[{\"address\":\"3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq\",\"symbol\":\"wPOND\",\"name\":\"POND COIN - WARPED\",\"network\":\"solana\",\"verified\":false,\"price\":6.437e-8,\"marketCap\":1788109,\"volume24h\":53083.78,\"liquidity\":22439.1,\"change24h\":39.75,\"icon\":\"/api/max/tokens/501/3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq/image?v=2397436668c4\"},{\"address\":\"Ep83qXdvJbofEgpPqphGRq4eMnpjBVUGPYz32QyrWaaC\",\"symbol\":\"pondSOL\",\"name\":\"pondSOL\",\"network\":\"solana\",\"verified\":false,\"price\":101.75,\"marketCap\":44356,\"volume24h\":1174.69,\"liquidity\":1284.48,\"change24h\":-0.2,\"icon\":\"/api/max/tokens/501/Ep83qXdvJbofEgpPqphGRq4eMnpjBVUGPYz32QyrWaaC/image?v=165d73e0f788\"},{\"address\":\"So11111111111111111111111111111111111111112\",\"symbol\":\"SOL\",\"name\":\"Wrapped SOL\",\"network\":\"solana\",\"verified\":false,\"price\":59.58,\"marketCap\":null,\"volume24h\":23739436.16,\"liquidity\":15758371.9,\"change24h\":-0.72,\"icon\":\"/api/max/tokens/501/So11111111111111111111111111111111111111112/image?v=5ec3b8d4e7e6\"},{\"address\":\"A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS\",\"symbol\":\"ZEC\",\"name\":\"Zcash\",\"network\":\"solana\",\"verified\":false,\"price\":7"
   },
   {
     "url": "https://www.pond0x.com/api/promotions",
@@ -198,44 +198,6 @@
     "bodyPreview": "{\"message\":\"ok\"}"
   },
   {
-    "url": "https://www.pond0x.com/api/solana/rpc",
-    "sourceHost": "www.pond0x.com",
-    "sourceClass": "FIRST_PARTY",
-    "method": "POST",
-    "status": 200,
-    "contentType": "application/json",
-    "file": "api/api_solana_rpc.json",
-    "sha256": "5f0ea2f07d959821102e8f224555c5153458f8893265bd44925c73ccc94bc7fa",
-    "size": 674,
-    "isApiLike": true,
-    "apiObservation": {
-      "version": 2,
-      "responseClass": "RPC_RESULT",
-      "rpcMethod": "getAccountInfo",
-      "requestFingerprint": "7b15c9bf0d27c3e3e28953212c700bb362e5eefb43cd4da576a421dcdb4e9aba"
-    },
-    "endpointHints": [],
-    "backendSignals": [],
-    "schemaPaths": [
-      "id",
-      "jsonrpc",
-      "result",
-      "result.context",
-      "result.context.apiVersion",
-      "result.context.slot",
-      "result.value",
-      "result.value.data",
-      "result.value.data[]",
-      "result.value.executable",
-      "result.value.lamports",
-      "result.value.owner",
-      "result.value.rentEpoch",
-      "result.value.space"
-    ],
-    "schemaFingerprint": "fa0ce10236b79fd0163c41b88a67c49b3d24ee7446e447b8a5a1216665a21316",
-    "bodyPreview": "{\"jsonrpc\":\"2.0\",\"id\":\"4fc9faeb-df27-4bc9-8ec0-fee3873f166c\",\"result\":{\"context\":{\"slot\":486775866,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":{\"data\":[\"CbjMRedS/JoiPqLq29KQi6Zg+yfsxx5hm6h3no2aFBwpHA2fTlJ3CCL38SH1EGLu0cNkEoegMR+ORxAhpibROJZntI4YRlS9CRC/YDNRwYAw6jRQXOQnJb1AQOPF1iHn/NbNdkQahvsTyKfuJZIyjyKLho26gT+pebQuu7vKglfrLndvaTOETiv+ZJyAifUSDrwL2vYDd31z+jVOCaoOR5cZPnSIP36gKDQ9AgAAAABesYkHAAAAADAKt7gYAAAAAAAAAAAAAADPF/5GAAAAAAAAAAAAAAAA/wCk9Yxn22Q7wTR0FtY+AAAAT6z4E3kBAAAZAAAAAAAAAP//////////////////////////////////////////\",\"base64\"],\"executable\":false,\"lamports\":129177630,\"owner\":\"DErbKDS1DrFxaz91Yh52BzrSAzHXoqzJ4e5eo5stWzk7\",\"rentEpoch\":18446744073709551615,\"space\":282}}}"
-  },
-  {
     "url": "https://datapi.jup.ag/v1/assets/search?query=3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq",
     "sourceHost": "datapi.jup.ag",
     "sourceClass": "THIRD_PARTY",
@@ -243,8 +205,8 @@
     "status": 200,
     "contentType": "application/json",
     "file": "api/v1_assets_search.json",
-    "sha256": "1fc6b4542547c0d2c1893cce8476640f5b65a8880722ff3736b71c796b83727e",
-    "size": 3018,
+    "sha256": "e3dd6f58d492c59caee0afd4d4290584f244a5b0657d1c25ef2c3b64ea8b6ff4",
+    "size": 2964,
     "isApiLike": true,
     "apiObservation": {
       "version": 2,
@@ -295,7 +257,6 @@
       "[].stats1h",
       "[].stats1h.buyOrganicVolume",
       "[].stats1h.buyVolume",
-      "[].stats1h.holderChange",
       "[].stats1h.liquidityChange",
       "[].stats1h.numBuys",
       "[].stats1h.numNetBuyers",
@@ -366,8 +327,8 @@
       "[].updatedAt",
       "[].usdPrice"
     ],
-    "schemaFingerprint": "0958edbc0407992037db567d58b5a43401050b1cce993a09af6b58c6ed529bbc",
-    "bodyPreview": "[{\"id\":\"3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq\",\"name\":\"POND COIN - WARPED\",\"symbol\":\"wPOND\",\"icon\":\"https://static.datapi.jup.ag/token-icons/5117c442167209003fe7ed27cb796a578e09294650789f492aafa45dbc3b0f5b.webp\",\"decimals\":3,\"dev\":\"9z9H5dA6AejJ1LpXbyENhXog3jfpjVFdDEFbuymHjFSL\",\"circSupply\":27774697418739.965,\"totalSupply\":27774697418739.965,\"tokenProgram\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"mintAuthority\":\"HNL7DHnNgC84j95fpUJ3W1WmiPrbKRT6M1YBQs74cYN3\",\"firstPool\":{\"id\":\"5ivUGM7rsJSpJ26G9hTawPt5tbpUQpW4hds2mmdN6mjP\",\"createdAt\":\"2024-10-09T02:26:06Z\"},\"holderCount\":6570,\"audit\":{\"freezeAuthorityDisabled\":true,\"topHoldersPercentage\":28.135269634197037,\"devMints\":112,\"botHoldersCount\":48,\"botHoldersPercentage\":0.5574220687387553,\"devFundedAt\":\"2023-11-13T12:26:43Z\",\"bundlerStats\":{\"totalBundles\":69,\"totalNativeVol\":68.553096,\"holdingPct\":0.361,\"holdingPctATH\":1.98}},\"organicScore\":81.01800178308574,\"organicScoreLabel\":\"high\",\"ctLikes\":20,\"smartCtLikes\":6,\"isVerified\":true,\"tags\":[\"verified\",\"meme\",\"birdeye-trending\",\"community\"],\"createdAt\":\"2024-09-26T03:20:16Z\",\"uiFormat\":\"meme\",\"fdv\":1783594.6006351279,\"mcap\":1783594.6006351279,\"usdPrice\":6.421652678137593e-8,\"pri"
+    "schemaFingerprint": "33f8fa283f6fb62cf2d561b7e30fa6d495cb79d46b7689c17c4559e634250fe9",
+    "bodyPreview": "[{\"id\":\"3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq\",\"name\":\"POND COIN - WARPED\",\"symbol\":\"wPOND\",\"icon\":\"https://static.datapi.jup.ag/token-icons/5117c442167209003fe7ed27cb796a578e09294650789f492aafa45dbc3b0f5b.webp\",\"decimals\":3,\"dev\":\"9z9H5dA6AejJ1LpXbyENhXog3jfpjVFdDEFbuymHjFSL\",\"circSupply\":27774697418739.965,\"totalSupply\":27774697418739.965,\"tokenProgram\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"mintAuthority\":\"HNL7DHnNgC84j95fpUJ3W1WmiPrbKRT6M1YBQs74cYN3\",\"firstPool\":{\"id\":\"5ivUGM7rsJSpJ26G9hTawPt5tbpUQpW4hds2mmdN6mjP\",\"createdAt\":\"2024-10-09T02:26:06Z\"},\"holderCount\":6569,\"audit\":{\"freezeAuthorityDisabled\":true,\"topHoldersPercentage\":28.135269634197037,\"devMints\":112,\"botHoldersCount\":48,\"botHoldersPercentage\":0.5604748657661279,\"devFundedAt\":\"2023-11-13T12:26:43Z\",\"bundlerStats\":{\"totalBundles\":69,\"totalNativeVol\":68.553096,\"holdingPct\":0.361,\"holdingPctATH\":1.98}},\"organicScore\":80.0975511201807,\"organicScoreLabel\":\"high\",\"ctLikes\":20,\"smartCtLikes\":6,\"isVerified\":true,\"tags\":[\"birdeye-trending\",\"community\",\"verified\",\"meme\"],\"createdAt\":\"2024-09-26T03:20:16Z\",\"uiFormat\":\"meme\",\"fdv\":1788786.545763908,\"mcap\":1788786.545763908,\"usdPrice\":6.440345753531016e-8,\"priceB"
   },
   {
     "url": "https://datapi.jup.ag/v1/assets/search?query=So11111111111111111111111111111111111111112",
@@ -377,8 +338,8 @@
     "status": 200,
     "contentType": "application/json",
     "file": "api/v1_assets_search.json",
-    "sha256": "dd4e85f35f5853987abf0c893b31e87d4f203131eed6e28f41023ffac1ef574d",
-    "size": 2796,
+    "sha256": "71cd31b89bcdb9f8c994df184316874038d6dc6d97456cb1caa4b331ca9733fd",
+    "size": 2794,
     "isApiLike": true,
     "apiObservation": {
       "version": 2,
@@ -493,35 +454,7 @@
       "[].usdPrice"
     ],
     "schemaFingerprint": "4a3dcb4da0930d0bcb174872728d95336af39f36d1dbd8521ed15374bed0b3ef",
-    "bodyPreview": "[{\"id\":\"So11111111111111111111111111111111111111112\",\"name\":\"Wrapped SOL\",\"symbol\":\"SOL\",\"icon\":\"https://static.datapi.jup.ag/token-icons/79a96c7b893fd899512411dd07a8adf6f9e26dd135989f51d46ddb50f0b8bb6c.webp\",\"decimals\":9,\"circSupply\":596691503.4252088,\"totalSupply\":639977790.3371037,\"tokenProgram\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"firstPool\":{\"id\":\"58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2\",\"createdAt\":\"2021-03-29T10:05:48Z\"},\"holderCount\":3820662,\"audit\":{\"mintAuthorityDisabled\":true,\"freezeAuthorityDisabled\":true,\"topHoldersPercentage\":0.5757054348534926,\"devMints\":1,\"botHoldersCount\":13992,\"botHoldersPercentage\":0.0015365275533377977,\"iconReused\":true},\"apy\":{\"jupEarn\":3.6032261144603783},\"organicScore\":99.01327612314033,\"organicScoreLabel\":\"high\",\"ctLikes\":5109,\"smartCtLikes\":596,\"isVerified\":true,\"tags\":[\"community\",\"moonshot-verified\",\"strict\",\"verified\",\"major\"],\"createdAt\":\"2024-06-05T08:55:25.527Z\",\"fdv\":38197219563.257965,\"mcap\":35613667711.58995,\"usdPrice\":59.68522680003919,\"priceBlockId\":486775862,\"liquidity\":673854524.537476,\"stats1m\":{\"priceChange\":0.15371731310398493,\"buyVolume\":957378.6479181378,\"sellVolume\":993423.6635899757,\"numBuys\":10996,\"numSel"
-  },
-  {
-    "url": "https://datapi.jup.ag/v1/shield?mints=So11111111111111111111111111111111111111112&isJupiter=true",
-    "sourceHost": "datapi.jup.ag",
-    "sourceClass": "THIRD_PARTY",
-    "method": "GET",
-    "status": 200,
-    "contentType": "application/json",
-    "file": "api/v1_shield.json",
-    "sha256": "1920378d782f10a87dd86ee315cc2c956b5d9266d62220d536758d6d78ddec25",
-    "size": 63,
-    "isApiLike": true,
-    "apiObservation": {
-      "version": 2,
-      "responseClass": "HTTP_SUCCESS",
-      "rpcMethod": null,
-      "requestFingerprint": null
-    },
-    "endpointHints": [],
-    "backendSignals": [],
-    "schemaPaths": [
-      "warnings",
-      "warnings.So11111111111111111111111111111111111111112",
-      "warnings.So11111111111111111111111111111111111111112[]",
-      "warnings.So11111111111111111111111111111111111111112[]:EMPTY_ARRAY"
-    ],
-    "schemaFingerprint": "c14b6d0af3efa62ed1ee7822adc9f97fc62c8cc304c2708181e0b6cc6217d3a2",
-    "bodyPreview": "{\"warnings\":{\"So11111111111111111111111111111111111111112\":[]}}"
+    "bodyPreview": "[{\"id\":\"So11111111111111111111111111111111111111112\",\"name\":\"Wrapped SOL\",\"symbol\":\"SOL\",\"icon\":\"https://static.datapi.jup.ag/token-icons/79a96c7b893fd899512411dd07a8adf6f9e26dd135989f51d46ddb50f0b8bb6c.webp\",\"decimals\":9,\"circSupply\":596691477.8059525,\"totalSupply\":639977764.7837813,\"tokenProgram\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"firstPool\":{\"id\":\"58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2\",\"createdAt\":\"2021-03-29T10:05:48Z\"},\"holderCount\":3820662,\"audit\":{\"mintAuthorityDisabled\":true,\"freezeAuthorityDisabled\":true,\"topHoldersPercentage\":0.5757054578405202,\"devMints\":1,\"botHoldersCount\":13984,\"botHoldersPercentage\":0.0015273061344667689,\"iconReused\":true},\"apy\":{\"jupEarn\":3.6032261144603783},\"organicScore\":99.02166679395827,\"organicScoreLabel\":\"high\",\"ctLikes\":5109,\"smartCtLikes\":596,\"isVerified\":true,\"tags\":[\"verified\",\"major\",\"community\",\"moonshot-verified\",\"strict\"],\"createdAt\":\"2024-06-05T08:55:25.527Z\",\"fdv\":38117676342.49244,\"mcap\":35539504462.338806,\"usdPrice\":59.560938582562514,\"priceBlockId\":486798652,\"liquidity\":672557001.5610697,\"stats1m\":{\"priceChange\":0.03785713835727183,\"buyVolume\":473574.5570085422,\"sellVolume\":473695.67714339204,\"numBuys\":8495,\"numS"
   },
   {
     "url": "https://datapi.jup.ag/v1/shield?mints=3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq&isJupiter=true",
@@ -552,6 +485,72 @@
     "bodyPreview": "{\"warnings\":{\"3JgFwoYV74f6LwWjQWnr3YDPFnmBdwQfNyubv99jqUoq\":[]}}"
   },
   {
+    "url": "https://datapi.jup.ag/v1/shield?mints=So11111111111111111111111111111111111111112&isJupiter=true",
+    "sourceHost": "datapi.jup.ag",
+    "sourceClass": "THIRD_PARTY",
+    "method": "GET",
+    "status": 200,
+    "contentType": "application/json",
+    "file": "api/v1_shield.json",
+    "sha256": "1920378d782f10a87dd86ee315cc2c956b5d9266d62220d536758d6d78ddec25",
+    "size": 63,
+    "isApiLike": true,
+    "apiObservation": {
+      "version": 2,
+      "responseClass": "HTTP_SUCCESS",
+      "rpcMethod": null,
+      "requestFingerprint": null
+    },
+    "endpointHints": [],
+    "backendSignals": [],
+    "schemaPaths": [
+      "warnings",
+      "warnings.So11111111111111111111111111111111111111112",
+      "warnings.So11111111111111111111111111111111111111112[]",
+      "warnings.So11111111111111111111111111111111111111112[]:EMPTY_ARRAY"
+    ],
+    "schemaFingerprint": "c14b6d0af3efa62ed1ee7822adc9f97fc62c8cc304c2708181e0b6cc6217d3a2",
+    "bodyPreview": "{\"warnings\":{\"So11111111111111111111111111111111111111112\":[]}}"
+  },
+  {
+    "url": "https://www.pond0x.com/api/solana/rpc",
+    "sourceHost": "www.pond0x.com",
+    "sourceClass": "FIRST_PARTY",
+    "method": "POST",
+    "status": 200,
+    "contentType": "application/json",
+    "file": "api/api_solana_rpc.json",
+    "sha256": "ea05b99ae3c1e65891461de700661ef96be26a32b08c60471f659a8751c59b79",
+    "size": 674,
+    "isApiLike": true,
+    "apiObservation": {
+      "version": 2,
+      "responseClass": "RPC_RESULT",
+      "rpcMethod": "getAccountInfo",
+      "requestFingerprint": "7b15c9bf0d27c3e3e28953212c700bb362e5eefb43cd4da576a421dcdb4e9aba"
+    },
+    "endpointHints": [],
+    "backendSignals": [],
+    "schemaPaths": [
+      "id",
+      "jsonrpc",
+      "result",
+      "result.context",
+      "result.context.apiVersion",
+      "result.context.slot",
+      "result.value",
+      "result.value.data",
+      "result.value.data[]",
+      "result.value.executable",
+      "result.value.lamports",
+      "result.value.owner",
+      "result.value.rentEpoch",
+      "result.value.space"
+    ],
+    "schemaFingerprint": "fa0ce10236b79fd0163c41b88a67c49b3d24ee7446e447b8a5a1216665a21316",
+    "bodyPreview": "{\"jsonrpc\":\"2.0\",\"id\":\"876bd4ca-e572-485b-83ee-45ae9cf745ce\",\"result\":{\"context\":{\"slot\":486798684,\"apiVersion\":\"4.5.0-rc.1\"},\"value\":{\"data\":[\"CbjMRedS/JoiPqLq29KQi6Zg+yfsxx5hm6h3no2aFBwpHA2fTlJ3CCL38SH1EGLu0cNkEoegMR+ORxAhpibROJZntI4YRlS9CRC/YDNRwYAw6jRQXOQnJb1AQOPF1iHn/NbNdkQahvsTyKfuJZIyjyKLho26gT+pebQuu7vKglfrLndvaTOETiv+ZJyAifUSDrwL2vYDd31z+jVOCaoOR5cZPnSIP36gKDQ9AgAAAABesYkHAAAAADAKt7gYAAAAAAAAAAAAAADPF/5GAAAAAAAAAAAAAAAA/wCk9Yxn22Q7wTR0FtY+AAAAT6z4E3kBAAAZAAAAAAAAAP//////////////////////////////////////////\",\"base64\"],\"executable\":false,\"lamports\":129177630,\"owner\":\"DErbKDS1DrFxaz91Yh52BzrSAzHXoqzJ4e5eo5stWzk7\",\"rentEpoch\":18446744073709551615,\"space\":282}}}"
+  },
+  {
     "url": "https://www.pond0x.com/api/activity?limit=30",
     "sourceHost": "www.pond0x.com",
     "sourceClass": "FIRST_PARTY",
@@ -559,8 +558,8 @@
     "status": 200,
     "contentType": "application/json",
     "file": "api/api_activity.json",
-    "sha256": "001175d6c085563005d6e15e3d9a6d14291450b40f7daff9cbd8ea851ceb1a92",
-    "size": 17066,
+    "sha256": "f3a684d0277ae18b3c5d08db2079271ab0285c4e9e420513abddf95f32e958ac",
+    "size": 16696,
     "isApiLike": true,
     "apiObservation": {
       "version": 2,
@@ -572,8 +571,7 @@
       "claim",
       "rewards",
       "wallet",
-      "account",
-      "auth"
+      "account"
     ],
     "backendSignals": [
       "rewards_array"
@@ -618,6 +616,6 @@
       "window.to"
     ],
     "schemaFingerprint": "141dd9c78b8b7110acd25b12e38c86b0becbdaeb90c6b06220488a9e10d77ecc",
-    "bodyPreview": "{\"version\":1,\"asOf\":\"2026-12-27T23:13:19.253Z\",\"refreshAfterMs\":10000,\"window\":{\"from\":\"2026-12-26T23:13:33.241Z\",\"to\":\"2026-12-27T23:13:33.241Z\",\"retentionHours\":24,\"maxItems\":2800},\"partial\":true,\"categories\":[{\"kind\":\"swaps\",\"label\":\"Swaps\",\"count\":200,\"available\":true},{\"kind\":\"mining\",\"label\":\"Mining\",\"count\":200,\"available\":true},{\"kind\":\"claims\",\"label\":\"Claims\",\"count\":0,\"available\":true},{\"kind\":\"rewards\",\"label\":\"Rewards\",\"count\":0,\"available\":false},{\"kind\":\"pro\",\"label\":\"Pro\",\"count\":19,\"available\":true},{\"kind\":\"boosts\",\"label\":\"Boosts\",\"count\":181,\"available\":true}],\"items\":[{\"id\":\"75559f113a17ed516f0d8229ecbce6f397b997555f1767b0e1d4da40d884c4b9\",\"kind\":\"mining\",\"kindLabel\":\"Mining\",\"title\":\"Started a mining session\",\"occurredAt\":\"2026-12-27T23:13:12.403Z\",\"wallet\":\"6VAD25T6dSQTXhNeXVWHXq7AKnFrQrGc5gsBE5sNQBT5\",\"accountHref\":\"/account/6VAD25T6dSQTXhNeXVWHXq7AKnFrQrGc5gsBE5sNQBT5\",\"network\":\"Solana\",\"transaction\":null,\"amount\":null,\"detail\":null,\"feature\":null,\"count\":1,\"profile\":{\"name\":null,\"handle\":\"Kettle\",\"avatar\":\"https://pbs.twimg.com/profile_images/1768975249922469888/4yrZcezk_normal.jpg\",\"pro\":true,\"diamond\":true}},{\"id\":\"63b50ed4171ae42083170e44197d0b82802390"
+    "bodyPreview": "{\"version\":1,\"asOf\":\"2026-12-28T00:35:38.000Z\",\"refreshAfterMs\":10000,\"window\":{\"from\":\"2026-12-27T00:35:51.446Z\",\"to\":\"2026-12-28T00:35:51.446Z\",\"retentionHours\":24,\"maxItems\":2800},\"partial\":true,\"categories\":[{\"kind\":\"swaps\",\"label\":\"Swaps\",\"count\":200,\"available\":true},{\"kind\":\"mining\",\"label\":\"Mining\",\"count\":200,\"available\":true},{\"kind\":\"claims\",\"label\":\"Claims\",\"count\":0,\"available\":true},{\"kind\":\"rewards\",\"label\":\"Rewards\",\"count\":0,\"available\":false},{\"kind\":\"pro\",\"label\":\"Pro\",\"count\":16,\"available\":true},{\"kind\":\"boosts\",\"label\":\"Boosts\",\"count\":184,\"available\":true}],\"items\":[{\"id\":\"ef84414285d59b3057b51c9d231dce5de5bb7372ffa83dd14590bb78e35bd526\",\"kind\":\"mining\",\"kindLabel\":\"Mining\",\"title\":\"Started a mining session\",\"occurredAt\":\"2026-12-28T00:35:28.332Z\",\"wallet\":\"6UXm7p6KDW9yrjgdtkdn5dfsXjLjitkCLz9hqX6H5B9r\",\"accountHref\":\"/account/6UXm7p6KDW9yrjgdtkdn5dfsXjLjitkCLz9hqX6H5B9r\",\"network\":\"Solana\",\"transaction\":null,\"amount\":null,\"detail\":null,\"feature\":null,\"count\":2,\"profile\":{\"name\":null,\"handle\":\"P0NDWAT3RC0L0UR\",\"avatar\":\"https://pbs.twimg.com/profile_images/1829438063074021377/HLhip21x_normal.jpg\",\"pro\":true,\"diamond\":false}},{\"id\":\"d4e64bb2b0d8aba2c2f5523d1d31"
   }
 ]
