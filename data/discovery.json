@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-28T03:15:16.788Z",
+  "checkedAt": "2026-12-28T12:22:44.356Z",
   "detectorVersion": 2,
   "capturedApiRoutes": [
-    "/api/max/search",
     "/api/version",
+    "/api/max/search",
     "/api/auth/session",
     "/api/promotions",
     "/api/solana/rpc"
@@ -15,22 +15,22 @@
     "/api/promotions",
     "/api/solana/rpc"
   ],
-  "sourceSnapshotId": "2026-12-28_031455",
-  "snapshotDir": "2026-12-28_031455",
-  "newUnknownChange": false,
-  "keyFunctionCandidate": null,
+  "sourceSnapshotId": "2026-12-28_122225",
+  "snapshotDir": "2026-12-28_122225",
+  "newUnknownChange": true,
+  "keyFunctionCandidate": "api:/api/badges/status",
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-28_031455",
+    "snapshotId": "2026-12-28_122225",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-28T03:14:52.387Z",
+    "asOf": "2026-12-28T12:22:13.082Z",
     "retentionHours": 24,
-    "maxItems": 3200,
-    "partial": true,
+    "maxItems": 3400,
+    "partial": false,
     "categoryBaselineEstablished": true,
     "knownCategoryKinds": [
       "boosts",
@@ -52,55 +52,52 @@
       {
         "kind": "mining",
         "label": "Mining",
-        "reportedCount": 202,
+        "reportedCount": 157,
         "available": true
       },
       {
         "kind": "claims",
         "label": "Claims",
-        "reportedCount": 0,
+        "reportedCount": 4,
         "available": true
       },
       {
         "kind": "rewards",
         "label": "Rewards",
         "reportedCount": 0,
-        "available": false
+        "available": true
       },
       {
         "kind": "pro",
         "label": "Pro",
-        "reportedCount": 47,
+        "reportedCount": 37,
         "available": true
       },
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 151,
+        "reportedCount": 98,
         "available": true
       }
     ],
     "categoryDeltas": [],
     "telemetryHealth": {
-      "state": "PARTIAL",
-      "consecutiveSweeps": 100,
+      "state": "COMPLETE",
+      "consecutiveSweeps": 1,
       "comparableCounts": false,
-      "unavailableCategories": [
-        "rewards"
-      ],
+      "unavailableCategories": [],
       "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
     },
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "mining": 8,
-      "swaps": 2,
-      "boosts": 2
+      "mining": 10,
+      "swaps": 2
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 10,
+      "dynamicAccountLinksExcluded": 11,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
@@ -108,7 +105,9 @@
   },
   "newLabels": [],
   "newRoutes": [],
-  "newApiRoutes": [],
+  "newApiRoutes": [
+    "/api/badges/status"
+  ],
   "newKeywords": [],
   "criticalKeywords": [],
   "observedLabels": [
@@ -143,8 +142,8 @@
     "/solana/spare"
   ],
   "liveApiRoutes": [
-    "/api/max/search",
     "/api/version",
+    "/api/max/search",
     "/api/auth/session",
     "/api/promotions",
     "/api/solana/rpc"
@@ -159,6 +158,7 @@
     "/api/aqua/poolvault/v1/access",
     "/api/aqua/uniswap/tokens",
     "/api/auth/signin",
+    "/api/badges/status",
     "/api/broadcast",
     "/api/chat",
     "/api/chat/health",
@@ -193,6 +193,7 @@
     "/api/aqua/poolvault/v1/access",
     "/api/aqua/uniswap/tokens",
     "/api/auth/signin",
+    "/api/badges/status",
     "/api/broadcast",
     "/api/chat",
     "/api/chat/health",
@@ -223,6 +224,7 @@
     "/api/aqua/poolvault/v1/access",
     "/api/aqua/uniswap/tokens",
     "/api/auth/signin",
+    "/api/badges/status",
     "/api/broadcast",
     "/api/chat",
     "/api/chat/health",
@@ -251,6 +253,20 @@
     "/api/auth/session"
   ],
   "observedApiSchemas": {
+    "/api/version": {
+      "apiObservation": {
+        "version": 2,
+        "responseClass": "HTTP_SUCCESS",
+        "rpcMethod": null,
+        "requestFingerprint": null
+      },
+      "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
+      "schemaPaths": [
+        "buildId"
+      ],
+      "size": 27,
+      "status": 200
+    },
     "/api/max/search": {
       "apiObservation": {
         "version": 2,
@@ -296,21 +312,7 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3030,
-      "status": 200
-    },
-    "/api/version": {
-      "apiObservation": {
-        "version": 2,
-        "responseClass": "HTTP_SUCCESS",
-        "rpcMethod": null,
-        "requestFingerprint": null
-      },
-      "schemaFingerprint": "afb74bdaa0d230ecc9dcfd4f70f632a369f194037173b709990f58b85ea07037",
-      "schemaPaths": [
-        "buildId"
-      ],
-      "size": 27,
+      "size": 2880,
       "status": 200
     },
     "/api/auth/session": {
@@ -373,7 +375,7 @@
   },
   "apiResponseDrift": {
     "scoreNeutral": true,
-    "previousSnapshotId": "2026-12-28_023435",
+    "previousSnapshotId": "2026-12-28_031455",
     "detected": false,
     "changedRouteCount": 0,
     "changedRoutes": []
@@ -411,11 +413,11 @@
     "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-28_023435",
+    "previousSnapshotId": "2026-12-28_031455",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
-      "apiRoutes": 0,
+      "apiRoutes": 1,
       "liveApiRoutes": 0,
       "keywords": 0,
       "criticalKeywords": 0
@@ -423,7 +425,7 @@
     "observedCounts": {
       "labels": 18,
       "routes": 9,
-      "apiRoutes": 33,
+      "apiRoutes": 34,
       "keywords": 12,
       "criticalKeywords": 16
     }
