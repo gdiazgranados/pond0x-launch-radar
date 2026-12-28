@@ -1,16 +1,66 @@
 {
   "version": 1,
   "mode": "OBSERVATION_ONLY",
-  "generatedAt": "2026-12-28T01:37:12.750Z",
+  "generatedAt": "2026-12-28T02:35:37.892Z",
   "context": {
     "chainStatus": "NO_NEW_TRANSFERS",
     "webStatus": "NO_NEW_CHANGE",
-    "chainObservedAt": "2026-12-28T01:36:37.586Z",
-    "webObservedAt": "2026-12-28T01:37:11.657Z",
+    "chainObservedAt": "2026-12-28T02:35:03.705Z",
+    "webObservedAt": "2026-12-28T02:35:36.950Z",
     "claimsAvailable": "NOT_CONFIRMED"
   },
   "issues": [],
   "events": [
+    {
+      "id": "431bb496d4b5d1117ffc861f",
+      "version": 1,
+      "kind": "INFRASTRUCTURE_CHANGE",
+      "observedAt": "2026-12-28T02:35:37.892Z",
+      "interval": {
+        "startAt": "2026-12-28T00:36:40.922Z",
+        "endAt": "2026-12-28T02:35:22.042Z"
+      },
+      "context": {
+        "chainStatus": "NO_NEW_TRANSFERS",
+        "webStatus": "NO_NEW_CHANGE",
+        "chainObservedAt": "2026-12-28T02:35:03.705Z",
+        "webObservedAt": "2026-12-28T02:35:36.950Z",
+        "claimsAvailable": "NOT_CONFIRMED"
+      },
+      "evidence": {
+        "changes": [
+          {
+            "kind": "api_newly_observed",
+            "target": "/solana/leaderboard · https://www.pond0x.com/api/solana/rewardpool",
+            "before": "not observed",
+            "after": "observed"
+          }
+        ],
+        "dependencyGroups": [
+          {
+            "kind": "api_newly_observed",
+            "endpoint": "https://www.pond0x.com/api/solana/rewardpool",
+            "routes": [
+              "/solana/leaderboard"
+            ]
+          }
+        ],
+        "affectedRoutes": [
+          "/solana/leaderboard"
+        ]
+      },
+      "decision": {
+        "eligible": true,
+        "reason": "Comparable public capture changed; not proof of migration, shutdown, claims, or launch",
+        "ruleVersion": "evidence-v1"
+      },
+      "delivery": {
+        "status": "OBSERVATION_ONLY",
+        "sentAt": null
+      },
+      "detailPath": "/events/431bb496d4b5d1117ffc861f",
+      "message": "Observed infrastructure change\nInterval: 2026-12-28T00:36:40.922Z — 2026-12-28T02:35:22.042Z\nUnique dependency transitions: 1; affected routes: 1; raw observations: 1\nPublic observations only; capture differences do not prove migration or endpoint shutdown.\nWeb: NO_NEW_CHANGE\nClaims available: NOT CONFIRMED\nEvidence: https://pond0x-launch-radar.vercel.app/events/431bb496d4b5d1117ffc861f"
+    },
     {
       "id": "9d6b4f00b8f0c803a1249745",
       "version": 1,
