@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T04:55:31.755Z",
+  "updatedAt": "2026-12-29T13:40:21.068Z",
   "capacity": 720,
-  "entryCount": 144,
+  "entryCount": 145,
   "firstObservedAt": "2026-12-23T03:36:16.384Z",
-  "lastObservedAt": "2026-12-29T04:55:31.693Z",
-  "exactSweepCount": 144,
-  "latestSnapshotId": "2026-12-29_045436",
+  "lastObservedAt": "2026-12-29T13:40:21.015Z",
+  "exactSweepCount": 145,
+  "latestSnapshotId": "2026-12-29_133919",
   "entries": [
     {
       "id": "2026-12-23_033519__2026-12-23T03:36:16.384Z",
@@ -41974,6 +41974,373 @@
         },
         "interpretation": "Reported rolling-window counters and visible feed rows, not unique users, confirmed payments, executable functions or launch evidence.",
         "activityOnly": true
+      },
+      "onchain": {
+        "available": true,
+        "fresh": true,
+        "movement": false,
+        "newExternalTransfers": 0,
+        "newExternalRecipients": 0,
+        "recipientLedger": {
+          "totalRecipients": 4,
+          "totalTransfers": 4,
+          "totalWPOND": 2317920000,
+          "newTransfersThisSweep": 0,
+          "newRecipientsThisSweep": 0,
+          "lastObservedAt": "2026-12-28T12:06:42.000Z"
+        },
+        "chainSummary": {
+          "checkedAt": null,
+          "status": "LIVE"
+        }
+      },
+      "provenance": {
+        "mode": "EXACT_SWEEP_ARCHIVE",
+        "sourceFiles": [
+          "latest.json",
+          "activation-timeline.json",
+          "activation-decision.json",
+          "chain-intelligence.json",
+          "reward-recipients.json",
+          "route-api-intelligence.json"
+        ],
+        "note": "This row preserves the decision inputs and observed evidence available during this exact sweep. It is suitable for future replay/calibration without reconstructing missing historical state."
+      }
+    },
+    {
+      "id": "2026-12-29_133919__2026-12-29T13:40:21.015Z",
+      "snapshotId": "2026-12-29_133919",
+      "generatedAt": "2026-12-29T13:40:21.015Z",
+      "scores": {
+        "radar": 48.25,
+        "semantic": 46,
+        "correlation": 37,
+        "evidenceConfidence": 58,
+        "activationTimeline": 14,
+        "decisionStrength": 45
+      },
+      "states": {
+        "decision": "STRUCTURAL_CHANGE",
+        "decisionSeverity": "LOW",
+        "activationTimeline": "OBSERVED_ACTIVITY",
+        "featureActivation": "BUNDLE_SURFACE_DRIFT",
+        "correlation": "MULTI_SURFACE",
+        "onchain": "QUIET"
+      },
+      "gates": {
+        "activationTransition": false,
+        "runtimeEvidence": false,
+        "distributionEvidence": false,
+        "domainCount": 1,
+        "highConfidenceEvidence": 0
+      },
+      "evidence": {
+        "recentDomains": [
+          "semantic"
+        ],
+        "recentEvents": [
+          {
+            "type": "SEMANTIC_MATERIAL_CHANGE",
+            "domain": "semantic",
+            "subject": "first-party-bundles",
+            "seenAt": "2026-12-29T13:40:20.602Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          }
+        ],
+        "strongestEvidence": [
+          {
+            "type": "SEMANTIC_MATERIAL_CHANGE",
+            "domain": "semantic",
+            "subject": "first-party-bundles",
+            "seenAt": "2026-12-29T13:40:20.602Z",
+            "status": null,
+            "confidence": 58,
+            "sourceClass": "STATIC_BUNDLE_EVIDENCE"
+          }
+        ],
+        "newTimelineEvents": [
+          {
+            "type": "SEMANTIC_MATERIAL_CHANGE",
+            "domain": "semantic",
+            "subject": "first-party-bundles",
+            "seenAt": "2026-12-29T13:40:20.602Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          }
+        ],
+        "semanticHighValueEvidence": [
+          "api:/api/invite",
+          "api:/api/pro/extra"
+        ],
+        "semanticReasons": [
+          "0 changed, 5 added, 5 removed bundles.",
+          "2 new API route(s) observed in first-party bundles."
+        ],
+        "correlationDomains": {
+          "api": true,
+          "backend": false,
+          "semantic": true,
+          "webSurface": true,
+          "onchain": false,
+          "distributor": false,
+          "recipients": false
+        },
+        "temporalSequence": [
+          "api",
+          "semantic",
+          "webSurface"
+        ]
+      },
+      "surfaces": {
+        "dormantToLive": [],
+        "liveToDormant": [],
+        "freshDiscoveries": [
+          {
+            "key": "API:/api/invite",
+            "observationVersion": 2,
+            "responseClass": null,
+            "kind": "API",
+            "route": "/api/invite",
+            "firstSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 404,
+            "live": false,
+            "exists": false,
+            "probed": true,
+            "probeMethod": "HEAD",
+            "probeReason": "HEAD_REACHABILITY_ONLY",
+            "transition": "FIRST_OBSERVED",
+            "lastLiveAt": null,
+            "liveTransitions": 0
+          },
+          {
+            "key": "API:/api/pro/extra",
+            "observationVersion": 2,
+            "responseClass": null,
+            "kind": "API",
+            "route": "/api/pro/extra",
+            "firstSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 200,
+            "live": false,
+            "exists": true,
+            "probed": true,
+            "probeMethod": "HEAD",
+            "probeReason": "HEAD_REACHABILITY_ONLY",
+            "transition": "FIRST_OBSERVED",
+            "lastLiveAt": null,
+            "liveTransitions": 0
+          }
+        ],
+        "liveApiRoutes": [
+          {
+            "key": "API:/api/auth/session",
+            "observationVersion": 2,
+            "responseClass": "HTTP_SUCCESS",
+            "kind": "API",
+            "route": "/api/auth/session",
+            "firstSeenAt": "2026-12-24T00:36:35.951Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 200,
+            "live": true,
+            "exists": true,
+            "probed": false,
+            "probeMethod": "GET",
+            "probeReason": "HTTP_SUCCESS",
+            "transition": "API_SUCCESS_OBSERVED",
+            "lastLiveAt": "2026-12-29T13:39:37.705Z",
+            "liveTransitions": 0
+          },
+          {
+            "key": "API:/api/max/search",
+            "observationVersion": 2,
+            "responseClass": "HTTP_SUCCESS",
+            "kind": "API",
+            "route": "/api/max/search",
+            "firstSeenAt": "2026-12-24T16:35:30.202Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 200,
+            "live": true,
+            "exists": true,
+            "probed": false,
+            "probeMethod": "GET",
+            "probeReason": "HTTP_SUCCESS",
+            "transition": "API_SUCCESS_OBSERVED",
+            "lastLiveAt": "2026-12-29T13:39:37.705Z",
+            "liveTransitions": 0
+          },
+          {
+            "key": "API:/api/promotions",
+            "observationVersion": 2,
+            "responseClass": "HTTP_SUCCESS",
+            "kind": "API",
+            "route": "/api/promotions",
+            "firstSeenAt": "2026-12-24T16:35:30.202Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 200,
+            "live": true,
+            "exists": true,
+            "probed": false,
+            "probeMethod": "GET",
+            "probeReason": "HTTP_SUCCESS",
+            "transition": "API_SUCCESS_OBSERVED",
+            "lastLiveAt": "2026-12-29T13:39:37.705Z",
+            "liveTransitions": 0
+          },
+          {
+            "key": "API:/api/solana/rpc",
+            "observationVersion": 2,
+            "responseClass": "RPC_RESULT",
+            "kind": "API",
+            "route": "/api/solana/rpc",
+            "firstSeenAt": "2026-12-24T16:35:30.202Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 200,
+            "live": true,
+            "exists": true,
+            "probed": false,
+            "probeMethod": "POST",
+            "probeReason": "RPC_RESULT",
+            "transition": "API_SUCCESS_OBSERVED",
+            "lastLiveAt": "2026-12-29T13:39:37.705Z",
+            "liveTransitions": 0
+          },
+          {
+            "key": "API:/api/version",
+            "observationVersion": 2,
+            "responseClass": "HTTP_SUCCESS",
+            "kind": "API",
+            "route": "/api/version",
+            "firstSeenAt": "2026-12-24T16:35:30.202Z",
+            "lastSeenAt": "2026-12-29T13:39:37.705Z",
+            "lastSnapshotId": "2026-12-29_133919",
+            "lastStatus": 200,
+            "live": true,
+            "exists": true,
+            "probed": false,
+            "probeMethod": "GET",
+            "probeReason": "HTTP_SUCCESS",
+            "transition": "API_SUCCESS_OBSERVED",
+            "lastLiveAt": "2026-12-29T13:39:37.705Z",
+            "liveTransitions": 0
+          }
+        ],
+        "unlockedFlags": [],
+        "activatedRoutes": []
+      },
+      "buildCalibration": {
+        "version": 1,
+        "mode": "NO_NOVEL_VOCABULARY",
+        "rawChangedFileCount": 6,
+        "firstPartyScriptChanges": 5,
+        "scoringFiles": [
+          "_next_static_chunks_15519-d89133e4562d72d8.js",
+          "_next_static_chunks_62763-64b6d4503bb9fb61.js",
+          "_next_static_chunks_app_(pond)_layout-e75014cce6ad6b8e.js",
+          "_next_static_chunks_app_layout-0938a6f15d8ee46f.js",
+          "_next_static_chunks_webpack-8a4dd4fb5c0b91e1.js"
+        ],
+        "scoringMovementPct": 6.325,
+        "novelKeywords": [],
+        "excludedKeywordCount": 30,
+        "interpretation": "Raw deployment movement is retained; only comparable first-party script vocabulary deltas may contribute activation strings. Semantic flag and route evidence is independent.",
+        "snapshotId": "2026-12-29_133919",
+        "rawMovementPct": 7.59
+      },
+      "portalActivity": {
+        "version": 1,
+        "snapshotId": "2026-12-29_133919",
+        "scoreNeutral": true,
+        "uiState": "LOADED",
+        "apiState": "OBSERVED",
+        "httpStatus": 200,
+        "apiVersion": 1,
+        "asOf": "2026-12-29T13:39:14.234Z",
+        "retentionHours": 24,
+        "maxItems": 3800,
+        "partial": false,
+        "categoryBaselineEstablished": true,
+        "knownCategoryKinds": [
+          "boosts",
+          "claims",
+          "mining",
+          "pro",
+          "rewards",
+          "swaps",
+          "votes"
+        ],
+        "newlyObservedCategories": [],
+        "categories": [
+          {
+            "kind": "swaps",
+            "label": "Swaps",
+            "reportedCount": 200,
+            "available": true
+          },
+          {
+            "kind": "mining",
+            "label": "Mining",
+            "reportedCount": 200,
+            "available": true
+          },
+          {
+            "kind": "claims",
+            "label": "Claims",
+            "reportedCount": 0,
+            "available": true
+          },
+          {
+            "kind": "rewards",
+            "label": "Rewards",
+            "reportedCount": 0,
+            "available": true
+          },
+          {
+            "kind": "pro",
+            "label": "Pro",
+            "reportedCount": 11,
+            "available": true
+          },
+          {
+            "kind": "boosts",
+            "label": "Boosts",
+            "reportedCount": 109,
+            "available": true
+          }
+        ],
+        "categoryDeltas": [],
+        "telemetryHealth": {
+          "state": "COMPLETE",
+          "consecutiveSweeps": 1,
+          "comparableCounts": false,
+          "unavailableCategories": [],
+          "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
+        },
+        "capturedItemCount": 30,
+        "visibleRows": 12,
+        "visibleKinds": {
+          "swaps": 1,
+          "mining": 10,
+          "boosts": 1
+        },
+        "rewardsFeedItemCount": 0,
+        "noiseControls": {
+          "feedMarkupExcluded": true,
+          "dynamicAccountLinksExcluded": 12,
+          "activityApiExcluded": true,
+          "rewardsFeedApiExcluded": true
+        },
+        "interpretation": "Reported rolling-window counters and visible feed rows, not unique users, confirmed payments, executable functions or launch evidence.",
+        "activityOnly": false
       },
       "onchain": {
         "available": true,

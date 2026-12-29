@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T04:54:54.859Z",
+  "checkedAt": "2026-12-29T13:39:37.640Z",
   "detectorVersion": 2,
   "capturedApiRoutes": [
     "/api/version",
@@ -15,21 +15,21 @@
     "/api/promotions",
     "/api/solana/rpc"
   ],
-  "sourceSnapshotId": "2026-12-29_045436",
-  "snapshotDir": "2026-12-29_045436",
-  "newUnknownChange": false,
-  "keyFunctionCandidate": null,
+  "sourceSnapshotId": "2026-12-29_133919",
+  "snapshotDir": "2026-12-29_133919",
+  "newUnknownChange": true,
+  "keyFunctionCandidate": "api:/api/invite",
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-29_045436",
+    "snapshotId": "2026-12-29_133919",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-29T04:54:32.524Z",
+    "asOf": "2026-12-29T13:39:14.234Z",
     "retentionHours": 24,
-    "maxItems": 3400,
+    "maxItems": 3800,
     "partial": false,
     "categoryBaselineEstablished": true,
     "knownCategoryKinds": [
@@ -58,7 +58,7 @@
       {
         "kind": "claims",
         "label": "Claims",
-        "reportedCount": 4,
+        "reportedCount": 0,
         "available": true
       },
       {
@@ -70,59 +70,35 @@
       {
         "kind": "pro",
         "label": "Pro",
-        "reportedCount": 16,
+        "reportedCount": 11,
         "available": true
       },
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 133,
+        "reportedCount": 109,
         "available": true
       }
     ],
-    "categoryDeltas": [
-      {
-        "kind": "swaps",
-        "delta": 0
-      },
-      {
-        "kind": "mining",
-        "delta": 0
-      },
-      {
-        "kind": "claims",
-        "delta": 0
-      },
-      {
-        "kind": "rewards",
-        "delta": 0
-      },
-      {
-        "kind": "pro",
-        "delta": 0
-      },
-      {
-        "kind": "boosts",
-        "delta": 0
-      }
-    ],
+    "categoryDeltas": [],
     "telemetryHealth": {
       "state": "COMPLETE",
-      "consecutiveSweeps": 2,
-      "comparableCounts": true,
+      "consecutiveSweeps": 1,
+      "comparableCounts": false,
       "unavailableCategories": [],
       "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
     },
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
+      "swaps": 1,
       "mining": 10,
-      "swaps": 2
+      "boosts": 1
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 11,
+      "dynamicAccountLinksExcluded": 12,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
@@ -130,7 +106,10 @@
   },
   "newLabels": [],
   "newRoutes": [],
-  "newApiRoutes": [],
+  "newApiRoutes": [
+    "/api/invite",
+    "/api/pro/extra"
+  ],
   "newKeywords": [],
   "criticalKeywords": [],
   "observedLabels": [
@@ -192,11 +171,13 @@
     "/api/geoff/tx",
     "/api/geoff/tx/send",
     "/api/geoff/upload",
+    "/api/invite",
     "/api/max",
     "/api/max/search",
     "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
     "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
     "/api/media",
+    "/api/pro/extra",
     "/api/promotions",
     "/api/proxy-audio",
     "/api/solana/luck",
@@ -227,10 +208,12 @@
     "/api/geoff/tx",
     "/api/geoff/tx/send",
     "/api/geoff/upload",
+    "/api/invite",
     "/api/max",
     "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
     "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
     "/api/media",
+    "/api/pro/extra",
     "/api/proxy-audio",
     "/api/solana/luck",
     "/api/solana/mining/session",
@@ -258,11 +241,13 @@
     "/api/geoff/tx",
     "/api/geoff/tx/send",
     "/api/geoff/upload",
+    "/api/invite",
     "/api/max",
     "/api/max/search",
     "/api/max/tokens/501/a7bdiyds5gjqgftxf17pprhtdkpkkrqbktr27dxvqxas/image",
     "/api/max/tokens/501/so11111111111111111111111111111111111111112/image",
     "/api/media",
+    "/api/pro/extra",
     "/api/promotions",
     "/api/proxy-audio",
     "/api/solana/luck",
@@ -349,7 +334,7 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3031,
+      "size": 3030,
       "status": 200
     },
     "/api/promotions": {
@@ -398,7 +383,7 @@
   },
   "apiResponseDrift": {
     "scoreNeutral": true,
-    "previousSnapshotId": "2026-12-29_042612",
+    "previousSnapshotId": "2026-12-29_045436",
     "detected": false,
     "changedRouteCount": 0,
     "changedRoutes": []
@@ -436,11 +421,11 @@
     "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-29_042612",
+    "previousSnapshotId": "2026-12-29_045436",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
-      "apiRoutes": 0,
+      "apiRoutes": 2,
       "liveApiRoutes": 0,
       "keywords": 0,
       "criticalKeywords": 0
@@ -448,7 +433,7 @@
     "observedCounts": {
       "labels": 18,
       "routes": 9,
-      "apiRoutes": 34,
+      "apiRoutes": 36,
       "keywords": 12,
       "criticalKeywords": 16
     }
