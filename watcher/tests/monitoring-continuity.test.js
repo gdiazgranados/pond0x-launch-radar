@@ -11,3 +11,15 @@ test("invalid cadence falls back to 60 minutes",()=>{for(const interval of [0,-1
 test("older, missing failed or future heartbeat cannot overwrite verified success",()=>{const current=heartbeat(120);for(const incoming of [null,heartbeat(180),heartbeat(-1),heartbeat(0,"running")])assert.equal(select(current,incoming,now),current)})
 test("a new valid publication clears current gap",()=>{const current=heartbeat(300),next=heartbeat(2);assert.equal(select(current,next,now),next);assert.equal(assess(select(current,next,now),now).estimatedUnobservedIntervals,0)})
 test("future poisoned cached state can recover",()=>{const next=heartbeat(1);assert.equal(select(heartbeat(-500),next,now),next)})
+
+const { displayedSnapshotLabel: label } = require("../../app/lib/monitoring-continuity.ts")
+const stamp = age => new Date(now-age*60_000).toISOString()
+test("live badge requires a fresh successful publication and matching snapshot",()=>{
+  assert.equal(label(stamp(2),heartbeat(1),now,"CONSISTENT"),"LIVE")
+  assert.equal(label(stamp(120),heartbeat(1),now,"CONSISTENT"),"STALE")
+  assert.equal(label(stamp(2),heartbeat(120),now,"CONSISTENT"),"STALE")
+  assert.equal(label(stamp(76),heartbeat(75),now,"CONSISTENT"),"LAGGING")
+})
+test("live badge rejects future, unknown, mismatched and unpublished snapshots",()=>{
+  for (const tuple of [[stamp(-1),heartbeat(0),now,"CONSISTENT"], [stamp(1),heartbeat(2),now,"CONSISTENT"], [stamp(2),heartbeat(1,"running"),now,"CONSISTENT"], [stamp(2),null,now,"CONSISTENT"], [stamp(2),heartbeat(1),now,"HISTORY_FALLBACK"], [stamp(2),heartbeat(1),now,undefined], [stamp(2),heartbeat(1),NaN,"CONSISTENT"]]) assert.equal(label(...tuple),"UNVERIFIED")
+})

@@ -6,7 +6,7 @@ import { IndicatorHelp } from "./components/radar/IndicatorHelp"
 import { useEffect, useMemo, useState } from "react"
 import { useRadarData } from "./hooks/useRadarData"
 import { formatDate, snapshotIdDate } from "./lib/date"
-import { assessMonitoringContinuity } from "./lib/monitoring-continuity"
+import { assessMonitoringContinuity, displayedSnapshotLabel } from "./lib/monitoring-continuity"
 import { RadarTimestamp } from "./components/radar/RadarTimestamp"
 import type { RadarData } from "./types/radar"
 import { SectionTitle } from "./components/radar/SectionTitle"
@@ -255,6 +255,7 @@ export default function Home() {
   const heartbeat = continuity.heartbeat
 
   const snapshotFreshness = getHeartbeatStatus(current?.generatedAt, heartbeatData?.scheduleMinutes || 60)
+  const displayedLabel = displayedSnapshotLabel(current?.generatedAt, heartbeatData, now ?? Number.NaN, snapshotConsistency?.status)
 
   const radarTrust = useMemo(() => {
   const heartbeatState = heartbeat.label
@@ -501,7 +502,7 @@ export default function Home() {
             level: current.level || "LOW",
             signalType: getSignalType(current),
             probability: getLaunchProbability(current),
-            label: "LIVE",
+            label: displayedLabel,
           },
         ]
       : []
@@ -522,7 +523,7 @@ export default function Home() {
     const unique = merged.filter((item, index) => merged.findIndex(candidate => candidate.snapshotKey === item.snapshotKey) === index)
 
     return unique.slice(0, 10)
-  }, [current, tapeHistory])
+  }, [current, tapeHistory, displayedLabel])
 
   const breakdown = current?.breakdown
 
@@ -826,7 +827,7 @@ export default function Home() {
                 Signal Tape
               </div>
               <div className="text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                compact live feed
+                {displayedLabel === "LIVE" ? "compact live feed" : "latest recorded readings"}
               </div>
             </div>
 
@@ -928,7 +929,7 @@ export default function Home() {
               subtitle="Core radar metrics"
               right={
                 <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
-                  LIVE SNAPSHOT
+                  {displayedLabel} SNAPSHOT
                 </span>
               }
             />
