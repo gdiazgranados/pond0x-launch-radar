@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T19:02:05.691Z",
-  "snapshotId": "2026-12-29_190105",
-  "state": "QUIET",
-  "severity": "INFO",
-  "decisionStrength": 0,
+  "checkedAt": "2026-12-29T20:01:36.337Z",
+  "snapshotId": "2026-12-29_200032",
+  "state": "WATCH",
+  "severity": "LOW",
+  "decisionStrength": 34,
   "scores": {
-    "semanticChange": 0,
-    "correlation": 0,
-    "evidenceConfidence": 0,
-    "activationTimeline": 0
+    "semanticChange": 28,
+    "correlation": 20,
+    "evidenceConfidence": 58,
+    "activationTimeline": 14
   },
   "gates": {
     "activationTransition": false,
     "runtimeEvidence": false,
     "distributionEvidence": false,
-    "domainCount": 0,
+    "domainCount": 1,
     "highConfidenceEvidence": 0
   },
   "thresholds": {
@@ -31,9 +31,20 @@
     "strongSemantic": 60
   },
   "reasons": [
-    "No fresh activation evidence is present in the current decision window."
+    "Fresh evidence exists, but it does not yet satisfy runtime-activation or multi-domain convergence gates.",
+    "Evidence quality remains limited; weak sources are intentionally prevented from driving a stronger decision state."
   ],
-  "strongestEvidence": [],
-  "interpretation": "No fresh decision-grade activation evidence is present.",
+  "strongestEvidence": [
+    {
+      "type": "SEMANTIC_MATERIAL_CHANGE",
+      "domain": "semantic",
+      "subject": "first-party-bundles",
+      "seenAt": "2026-12-29T20:01:35.831Z",
+      "confidence": 58,
+      "sourceClass": "STATIC_BUNDLE_EVIDENCE",
+      "detail": "/api/friends/status"
+    }
+  ],
+  "interpretation": "There is fresh evidence worth watching, but promotion gates are not satisfied.",
   "caution": "Activation Decision is an explainable evidence state, not a probability of launch, causality, claim readiness, or reward eligibility."
 }
