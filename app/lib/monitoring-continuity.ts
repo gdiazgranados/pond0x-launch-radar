@@ -31,3 +31,15 @@ export function assessMonitoringContinuity(heartbeat: Heartbeat | null | undefin
   const status = elapsed > FRESH_LIMIT ? "STALE" : elapsed > (scheduleMinutes + 15)*MINUTE ? "LAGGING" : "FRESH"
   return {heartbeat:tones[status],lastSuccessAt,nextExpectedAt:new Date(ms+scheduleMinutes*MINUTE).toISOString(),ageMinutes:Math.floor(elapsed/MINUTE),estimatedUnobservedIntervals:status==="STALE"?Math.floor(elapsed/(scheduleMinutes*MINUTE)):0,scheduleMinutes}
 }
+
+// Do not label a snapshot LIVE unless both it and its successful publication
+// are current and consistent. A badge cannot establish monitoring coverage.
+export function displayedSnapshotLabel(generatedAt: unknown, heartbeat: Heartbeat | null | undefined, now: number, consistency: string | undefined) {
+  const publication = assessMonitoringContinuity(heartbeat, now)
+  const snapshot = assessMonitoringContinuity({status:"success", lastSuccessAt:generatedAt, scheduleMinutes:publication.scheduleMinutes}, now)
+  if (snapshot.heartbeat.label === "STALE" || publication.heartbeat.label === "STALE") return "STALE"
+  if (snapshot.heartbeat.label === "UNKNOWN" || publication.heartbeat.label === "UNKNOWN") return "UNVERIFIED"
+  if (consistency !== "CONSISTENT" || Date.parse(snapshot.lastSuccessAt!) > Date.parse(publication.lastSuccessAt!)) return "UNVERIFIED"
+  if (snapshot.heartbeat.label === "LAGGING" || publication.heartbeat.label === "LAGGING") return "LAGGING"
+  return "LIVE"
+}

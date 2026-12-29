@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       trigger_source:
-        description: "Scheduler or operator that started this sweep"
+        description: "guarded-dispatch or external-cron (automatic); explicitly enter manual to force one operator recovery"
         required: false
-        default: "manual"
+        default: "guarded-dispatch"
         type: string
 
 concurrency:
@@ -26,7 +26,30 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - name: Check automatic sweep continuity
+        id: sweep_gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_SOURCE: ${{ inputs.trigger_source }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Non-main sweep blocked"
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$TRIGGER_SOURCE" == "manual" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Explicit operator recovery"
+            exit 0
+          fi
+          # The workflow-level concurrency lock is held before checking the latest
+          # published success. If GitHub cannot verify the file, fail closed.
+          heartbeat="$RUNNER_TEMP/radar-recovery-heartbeat.json"
+          gh api "repos/$GITHUB_REPOSITORY/contents/data/heartbeat.json?ref=radar-data" --jq '.content' | base64 --decode > "$heartbeat"
+          node watcher/sweep-recovery-gate.js "$heartbeat"
       - name: Setup Node
+        if: steps.sweep_gate.outputs.run == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -35,21 +58,26 @@ jobs:
             package-lock.json
             watcher/package-lock.json
       - name: Install dependencies
+        if: steps.sweep_gate.outputs.run == 'true'
         run: |
           npm ci
           npm ci --prefix watcher
       - name: Cache Playwright browsers
+        if: steps.sweep_gate.outputs.run == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json', 'watcher/package-lock.json') }}
       - name: Install Playwright
+        if: steps.sweep_gate.outputs.run == 'true'
         run: npx playwright install chromium
       - name: Prepare workspace
+        if: steps.sweep_gate.outputs.run == 'true'
         run: |
           mkdir -p public/data
           mkdir -p snapshots
       - name: Restore previous state from radar-data
+        if: steps.sweep_gate.outputs.run == 'true'
         run: |
           git fetch origin radar-data || true
           if git ls-remote --exit-code --heads origin radar-data; then
@@ -64,6 +92,7 @@ jobs:
             echo "No previous state"
           fi
       - name: Write heartbeat start
+        if: steps.sweep_gate.outputs.run == 'true'
         env:
           RADAR_TRIGGER_SOURCE: ${{ github.event_name == 'schedule' && 'github-schedule' || inputs.trigger_source || 'manual' }}
           RADAR_EVENT_NAME: ${{ github.event_name }}
@@ -77,86 +106,116 @@ jobs:
           fs.mkdirSync("public/data", { recursive: true }); fs.writeFileSync("public/data/heartbeat.json", JSON.stringify(data, null, 2)); console.log(`Heartbeat started: ${now}`);
           '
       - name: Run sentinel
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/sentinel.js
       - name: Run capture
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/capture.js
       - name: Observe swap surface
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 2
         run: node watcher/swap-surface-observation.js public/data/swap-observation.json
       - name: Observe token markets
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 2
         run: node watcher/token-market-observer.js
       - name: Build token market trends
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 1
         run: node watcher/token-market-trends.js
       - name: Run discovery
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/discovery.js
       - name: Run route and API discovery v2
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/route-api-discovery.js
       - name: Run chain intelligence
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/chain-intelligence.js
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
       - name: Observe finalized Hash Boost payments (statistics only)
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 2
         run: node watcher/hashboost-intelligence.js
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
       - name: Observe public infrastructure drift
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 3
         run: node watcher/infrastructure-drift.js
       - name: Build Clear Intelligence
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         run: node watcher/clear-intelligence.js
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
       - name: Build cross-chain ecosystem snapshot
+        if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 1
         run: node watcher/ecosystem-snapshot.js
       - name: Probe Telegram health
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/telegram-health.js
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Build activation timeline v2
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/activation-timeline.js
       - name: Run radar
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/radar.js
       - name: Build activation decision v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/activation-decision.js
       - name: Archive exact sweep evidence v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/historical-evidence-archive.js
       - name: Build historical daily summary v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/historical-daily-summary.js
       - name: Build historical monthly summary v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/historical-monthly-summary.js
       - name: Build historical trend intelligence v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/historical-trend-intelligence.js
       - name: Build historical regime detection v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/historical-regime-detection.js
       - name: Run historical replay and calibration v3
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/historical-replay.js
       - name: Auto-label ground truth and correlate pre-event evidence v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/ground-truth-auto-label.js
       - name: Run pre-event signature intelligence v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/pre-event-signature-intelligence.js
       - name: Run calibration learning v1
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/calibration-learning.js
       - name: Evaluate snapshot retention policy
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/snapshot-retention-policy.js
       - name: Compact redundant quiet snapshots
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/snapshot-compaction.js --production --apply
       - name: Prune old snapshots
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/prune-snapshots.js --production --apply
       - name: Evaluate shared evidence (observation only)
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/evidence-observe.js
       - name: Write heartbeat success
+        if: steps.sweep_gate.outputs.run == 'true'
         env:
           RADAR_TRIGGER_SOURCE: ${{ github.event_name == 'schedule' && 'github-schedule' || inputs.trigger_source || 'manual' }}
           RADAR_EVENT_NAME: ${{ github.event_name }}
@@ -170,8 +229,10 @@ jobs:
           fs.writeFileSync("public/data/heartbeat.json", JSON.stringify(data, null, 2)); console.log(`Heartbeat success written: ${now}`);
           '
       - name: Build end-to-end system health
+        if: steps.sweep_gate.outputs.run == 'true'
         run: node watcher/system-health.js
       - name: Verify heartbeat before publish
+        if: steps.sweep_gate.outputs.run == 'true'
         run: |
           node -e '
           const fs = require("fs"); const heartbeat = JSON.parse(fs.readFileSync("public/data/heartbeat.json", "utf8")); const latest = JSON.parse(fs.readFileSync("public/data/latest.json", "utf8"));
@@ -182,12 +243,14 @@ jobs:
           console.log(`Heartbeat verified: ${heartbeat.lastSuccessAt}`); console.log(`Latest verified: ${latest.generatedAt}`);
           '
       - name: Prepare publish bundle
+        if: steps.sweep_gate.outputs.run == 'true'
         run: |
           rm -rf .publish
           mkdir -p .publish/data .publish/snapshots
           rsync -a public/data/ .publish/data/
           if [ -d snapshots ]; then rsync -a --delete snapshots/ .publish/snapshots/; fi
       - name: Verify heartbeat publish bundle
+        if: steps.sweep_gate.outputs.run == 'true'
         run: |
           node -e '
           const fs = require("fs"); const source = JSON.parse(fs.readFileSync("public/data/heartbeat.json", "utf8")); const bundled = JSON.parse(fs.readFileSync(".publish/data/heartbeat.json", "utf8"));
@@ -195,6 +258,7 @@ jobs:
           if (bundled.status !== "success") throw new Error(`Bundled heartbeat status is not success: ${bundled.status}`); console.log(`Publish heartbeat verified: ${bundled.lastSuccessAt}`);
           '
       - name: Publish to radar-data branch
+        if: steps.sweep_gate.outputs.run == 'true'
         id: publish_radar
         run: |
           git fetch origin radar-data || true
@@ -233,7 +297,7 @@ jobs:
 
       - name: Observe and reserve cross-chain activity
         id: cross_chain
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        if: ${{ steps.sweep_gate.outputs.run == 'true' && !cancelled() && github.ref == 'refs/heads/main' }}
         timeout-minutes: 4
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
@@ -252,7 +316,7 @@ jobs:
           git push origin HEAD:radar-data
       - name: Deliver reserved cross-chain evidence
         id: cross_chain_delivery
-        if: ${{ !cancelled() && steps.cross_chain.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        if: ${{ steps.sweep_gate.outputs.run == 'true' && !cancelled() && steps.cross_chain.outcome == 'success' && github.ref == 'refs/heads/main' }}
         timeout-minutes: 2
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -271,7 +335,7 @@ jobs:
 
       - name: Reserve general evidence alerts
         id: general_reservation
-        if: ${{ !cancelled() && steps.publish_radar.outcome == 'success' && steps.cross_chain_delivery.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        if: ${{ steps.sweep_gate.outputs.run == 'true' && !cancelled() && steps.publish_radar.outcome == 'success' && steps.cross_chain_delivery.outcome == 'success' && github.ref == 'refs/heads/main' }}
         timeout-minutes: 3
         run: |
           set -euo pipefail
@@ -289,7 +353,7 @@ jobs:
             git push origin HEAD:radar-data
           fi
       - name: Deliver reserved general evidence alerts
-        if: ${{ !cancelled() && steps.general_reservation.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        if: ${{ steps.sweep_gate.outputs.run == 'true' && !cancelled() && steps.general_reservation.outcome == 'success' && github.ref == 'refs/heads/main' }}
         timeout-minutes: 3
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
