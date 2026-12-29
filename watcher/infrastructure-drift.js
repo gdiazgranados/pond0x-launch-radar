@@ -4,6 +4,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { PUBLIC_ROUTES, summarizeRoute, buildReport, normalizeFlatPeerTraffic } = require("./lib/infrastructure-drift");
 
+const { buildRewardsIntelligence } = require("./lib/rewards-intelligence");
 const { normalizeValidProgress } = require("./lib/public-mining-progress");
 const { buildRuntimeConvergence } = require("./lib/runtime-convergence");
 const { captureBlockengine } = require("./lib/blockengine-capture");
@@ -58,7 +59,8 @@ async function observeObservatory() {
       observedMinerSignals: data.observedMinerSignals, generatedAt: data.generatedAt,
       visibility: typeof data.visibility === "string" ? data.visibility : null,
       flatPeerTraffic: normalizeFlatPeerTraffic(data.diagnostics?.flatPeerTraffic),
-      validProgress: normalizeValidProgress(data.diagnostics?.validProgress) };
+      validProgress: normalizeValidProgress(data.diagnostics?.validProgress),
+      rewardsIntelligence: buildRewardsIntelligence(data) };
   } catch { return null; }
 }
 
@@ -83,6 +85,7 @@ async function main() {
   let chain = null;
   try { chain = JSON.parse(await fs.readFile(CHAIN_PATH, "utf8")); } catch {}
   const report = buildReport({ routes, previous, observatory, chain });
+  report.rewardsIntelligence = observatory?.rewardsIntelligence ?? null;
   report.blockengineCapture = await captureBlockengine(previous?.blockengineCapture);
   report.runtimeConvergence = buildRuntimeConvergence(report);
   report.minerVersionMonitor = buildMinerVersionMonitor({route:routes.find(r=>r.route==="/mining"), capture:minerCapture, previous:previous?.minerVersionMonitor, checkedAt:report.checkedAt});
