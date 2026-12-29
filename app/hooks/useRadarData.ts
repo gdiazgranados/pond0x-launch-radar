@@ -14,6 +14,7 @@ import type {
   TelegramHealth,
 } from "../types/radar"
 
+import { selectPublishedHeartbeat } from "../lib/monitoring-continuity"
 import type { RewardsClaimsView } from "../lib/rewards-claims"
 import type { RadarReadFreshness } from "../lib/radar-read-freshness"
 import type { EvidenceLedger, TelegramDeliveryTest, EvidenceDeliveryState } from "../types/evidence"
@@ -260,23 +261,9 @@ export function useRadarData() {
     setSnapshotConsistency(json.snapshotConsistency || null)
     setData(normalizedData)
     setHistory(normalizedHistory)
-    setHeartbeatData((currentHeartbeat) => {
-      if (!normalizedHeartbeat) return currentHeartbeat
-
-      const incomingTime = getSafeTime(
-        normalizedHeartbeat.lastSuccessAt ||
-          normalizedHeartbeat.lastRunAt
-      )
-
-      const currentTime = getSafeTime(
-        currentHeartbeat?.lastSuccessAt ||
-          currentHeartbeat?.lastRunAt
-      )
-
-      return incomingTime >= currentTime
-        ? normalizedHeartbeat
-        : currentHeartbeat
-    })
+    setHeartbeatData((currentHeartbeat) =>
+      selectPublishedHeartbeat(currentHeartbeat, normalizedHeartbeat, Date.now())
+    )
     setAlerts(normalizedAlerts)
     setSentinelEvents(
       [...rawSentinelEvents].sort((a, b) => {
