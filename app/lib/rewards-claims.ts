@@ -80,3 +80,17 @@ export function formatWPOND(value:string|null|undefined):string {
  const n=BigInt(value),abs=n<BigInt(0)?-n:n,whole=(abs/BigInt(1000)).toLocaleString("en-US"),fraction=(abs%BigInt(1000)).toString().padStart(3,"0").replace(/0+$/,"")
  return `${n<BigInt(0)?"−":""}${whole}${fraction?"."+fraction:""}`
 }
+
+// Historical coverage is not a continuous ledger. Show intervals individually;
+// never sum overlapping windows or treat missing/partial observations as zero.
+export function rewardCoverageHistory(view: RewardsClaimsView | null, limit = 6): DistributorSweep[] {
+ if(!view?.latest)return []
+ const latest=view.latest, byTime=new Map<string,DistributorSweep>(), conflicting=new Set<string>()
+ for(const row of [...view.history,latest]){
+  if(Date.parse(row.checkedAt)>Date.parse(latest.checkedAt))continue
+  const prior=byTime.get(row.checkedAt)
+  if(prior&&JSON.stringify(prior)!==JSON.stringify(row))conflicting.add(row.checkedAt)
+  else byTime.set(row.checkedAt,row)
+ }
+ return [...byTime.values()].filter(row=>!conflicting.has(row.checkedAt)).sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)).slice(0,Math.min(48,Math.max(0,limit)))
+}

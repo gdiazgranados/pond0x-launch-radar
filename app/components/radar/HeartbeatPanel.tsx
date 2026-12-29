@@ -19,6 +19,7 @@ type HeartbeatPanelProps = {
   nextSweepCountdown: string | null
   source?: string | null
   freshnessDate?: string
+  estimatedUnobservedIntervals: number | null
 }
 
 type SystemHealthProps = ComponentProps<typeof SystemHealthPanel>
@@ -30,6 +31,7 @@ export function HeartbeatPanel({
   nextSweepCountdown,
   source,
   freshnessDate,
+  estimatedUnobservedIntervals,
 }: HeartbeatPanelProps) {
   const [systemHealth, setSystemHealth] = useState<SystemHealthProps["systemHealth"]>(null)
   const [telegramHealth, setTelegramHealth] = useState<SystemHealthProps["telegramHealth"]>(null)
@@ -91,11 +93,18 @@ export function HeartbeatPanel({
               : heartbeat.label === "LAGGING"
                 ? "delayed sweep"
                 : heartbeat.label === "STALE"
-                  ? "active monitor"
+                  ? "publication overdue"
                   : "no signal"}
           </span>
         </div>
 
+        {heartbeat.label === "STALE" && (
+          <p className="mt-3 text-xs text-amber-200" role="status">
+            No newer successful publication observed. Approximate elapsed sweep intervals: {estimatedUnobservedIntervals ?? "unknown"}.
+            Coverage gap, not a confirmed count of failed jobs or evidence of zero activity.
+          </p>
+        )}
+        {heartbeat.label === "UNKNOWN" && <p className="mt-3 text-xs text-slate-400">No valid published success timestamp available.</p>}
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-white/10 bg-black/20 p-4">
             <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
@@ -136,7 +145,7 @@ export function HeartbeatPanel({
           <div className="rounded-xl border border-white/10 bg-black/20 p-4">
             <div className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Source</div>
             <div className="mt-2 break-words text-sm font-medium text-cyan-300">
-              {source || "external-cron"}
+              {source || "unknown"}
             </div>
           </div>
         </div>

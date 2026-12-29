@@ -6,6 +6,7 @@ import { IndicatorHelp } from "./components/radar/IndicatorHelp"
 import { useEffect, useMemo, useState } from "react"
 import { useRadarData } from "./hooks/useRadarData"
 import { formatDate, snapshotIdDate } from "./lib/date"
+import { assessMonitoringContinuity } from "./lib/monitoring-continuity"
 import { RadarTimestamp } from "./components/radar/RadarTimestamp"
 import type { RadarData } from "./types/radar"
 import { SectionTitle } from "./components/radar/SectionTitle"
@@ -249,21 +250,9 @@ export default function Home() {
 
   const narrative = useMemo(() => buildNarrative(current), [current])
 
-  const effectiveFreshnessDate = useMemo(() => {
-    const hb = heartbeatData?.lastSuccessAt || heartbeatData?.lastRunAt
-    const hist = cleanHistory?.[0]?.generatedAt
-
-    const hbTs = hb ? new Date(hb).getTime() : 0
-    const histTs = hist ? new Date(hist).getTime() : 0
-
-    if (!hbTs && !histTs) return undefined
-    return new Date(Math.max(hbTs, histTs)).toISOString()
-  }, [heartbeatData?.lastSuccessAt, heartbeatData?.lastRunAt, cleanHistory])
-
-  const heartbeat = getHeartbeatStatus(
-    effectiveFreshnessDate,
-    heartbeatData?.scheduleMinutes || 5
-  )
+  const continuity = assessMonitoringContinuity(heartbeatData, now ?? Number.NaN)
+  const effectiveFreshnessDate = continuity.lastSuccessAt ?? undefined
+  const heartbeat = continuity.heartbeat
 
   const snapshotFreshness = getHeartbeatStatus(current?.generatedAt, heartbeatData?.scheduleMinutes || 60)
 
@@ -380,21 +369,8 @@ export default function Home() {
   chainIntelligence?.chainObservability?.status,
 ])
 
-  const previousPollAt = useMemo(() => {
-    if (!effectiveFreshnessDate) return null
-    const dt = new Date(effectiveFreshnessDate)
-    return Number.isNaN(dt.getTime()) ? null : dt.toISOString()
-  }, [effectiveFreshnessDate])
-
-  const nextPollAt = useMemo(() => {
-    const scheduleMinutes = Number(heartbeatData?.scheduleMinutes ?? 5)
-    if (!effectiveFreshnessDate) return null
-
-    const dt = new Date(effectiveFreshnessDate)
-    if (Number.isNaN(dt.getTime())) return null
-
-    return new Date(dt.getTime() + scheduleMinutes * 60 * 1000).toISOString()
-  }, [effectiveFreshnessDate, heartbeatData?.scheduleMinutes])
+  const previousPollAt = continuity.lastSuccessAt
+  const nextPollAt = continuity.nextExpectedAt
 
   const nextSweepCountdown = useMemo(() => {
     if (!nextPollAt || now === null) return null
@@ -884,6 +860,7 @@ export default function Home() {
             nextSweepCountdown={nextSweepCountdown}
             source={heartbeatData?.source}
             freshnessDate={effectiveFreshnessDate}
+            estimatedUnobservedIntervals={continuity.estimatedUnobservedIntervals}
           />
           <CheckInTape
             items={checkInHistory.map((item) => ({
