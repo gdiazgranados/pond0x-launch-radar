@@ -1103,7 +1103,26 @@ const rewardTxs = rewardResult.transactions;
       ),
   };
 
+  // Opt-in offline/isolated experiment only. The production workflow does not
+  // set this flag. Reuse the already retrieved pages and prior snapshot.
+  let rewardPrecursor;
+  if (process.env.REWARD_PRECURSOR_EXPERIMENT === '1') {
+    try {
+      let previous = null;
+      try { previous = (await fs.readJson(outputFile)).rewardPrecursor; } catch {}
+      rewardPrecursor = require('./lib/reward-precursor').buildRewardPrecursor({
+        transactions: distTxs,
+        previous,
+        checkedAt: generatedAt,
+        coverageComplete: distResult.coverage?.coverageComplete === true,
+      });
+    } catch {
+      rewardPrecursor = {version:1, scoreNeutral:true, status:'EXPERIMENT_UNAVAILABLE', checkedAt:generatedAt};
+    }
+  }
+
   const output = {
+    ...(rewardPrecursor ? {rewardPrecursor} : {}),
     generatedAt,
     version:'1.3.0',
     status:'LIVE',
