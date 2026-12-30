@@ -165,7 +165,9 @@ export type ClearIntelligence = {
     portalObservation?: { input?: string; output?: string }
   }
   activity?: {
-    issuanceEvents?: unknown[]
+    issuanceObserved?: boolean
+    issuanceEvents?: Array<{ signature?: string; timestamp?: string; paperAmount?: number; ccpuAmount?: number }>
+    issuanceSample?: { method: string; coverage: string; fetched: number; pageLimit: number; observed: number; shown: number } | null
   }
   capabilities?: Array<{ id: string; label?: string; state?: string }>
   evidence?: Array<{ type?: string; label?: string; source?: string; url: string }>
