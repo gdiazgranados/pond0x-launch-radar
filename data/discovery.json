@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-30T01:01:23.982Z",
+  "checkedAt": "2026-12-30T02:00:25.958Z",
   "detectorVersion": 2,
   "capturedApiRoutes": [
     "/api/version",
-    "/api/auth/session",
-    "/api/max/search",
     "/api/promotions",
+    "/api/max/search",
+    "/api/auth/session",
     "/api/solana/rpc"
   ],
   "knownCapturedApiRoutes": [
@@ -15,19 +15,19 @@
     "/api/promotions",
     "/api/solana/rpc"
   ],
-  "sourceSnapshotId": "2026-12-30_010104",
-  "snapshotDir": "2026-12-30_010104",
+  "sourceSnapshotId": "2026-12-30_020007",
+  "snapshotDir": "2026-12-30_020007",
   "newUnknownChange": false,
   "keyFunctionCandidate": null,
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-30_010104",
+    "snapshotId": "2026-12-30_020007",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-30T01:00:53.489Z",
+    "asOf": "2026-12-30T02:00:04.975Z",
     "retentionHours": 24,
     "maxItems": 3800,
     "partial": false,
@@ -76,7 +76,7 @@
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 137,
+        "reportedCount": 154,
         "available": true
       }
     ],
@@ -103,12 +103,12 @@
       },
       {
         "kind": "boosts",
-        "delta": 13
+        "delta": 17
       }
     ],
     "telemetryHealth": {
       "state": "COMPLETE",
-      "consecutiveSweeps": 12,
+      "consecutiveSweeps": 13,
       "comparableCounts": true,
       "unavailableCategories": [],
       "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
@@ -116,8 +116,8 @@
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "boosts": 2,
-      "mining": 10
+      "mining": 10,
+      "boosts": 2
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
@@ -166,9 +166,9 @@
   ],
   "liveApiRoutes": [
     "/api/version",
-    "/api/auth/session",
-    "/api/max/search",
     "/api/promotions",
+    "/api/max/search",
+    "/api/auth/session",
     "/api/solana/rpc"
   ],
   "newLiveApiRoutes": [],
@@ -296,18 +296,20 @@
       "size": 27,
       "status": 200
     },
-    "/api/auth/session": {
+    "/api/promotions": {
       "apiObservation": {
         "version": 2,
         "responseClass": "HTTP_SUCCESS",
         "rpcMethod": null,
         "requestFingerprint": null
       },
-      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
+      "schemaFingerprint": "db541b0454a97350449d75a46808ba5887f6b2180e4e0d2c10961b5cb1598f95",
       "schemaPaths": [
-        "ROOT:EMPTY_OBJECT"
+        "promotions",
+        "promotions[]",
+        "promotions[]:EMPTY_ARRAY"
       ],
-      "size": 2,
+      "size": 17,
       "status": 200
     },
     "/api/max/search": {
@@ -355,23 +357,21 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 2957,
+      "size": 2964,
       "status": 200
     },
-    "/api/promotions": {
+    "/api/auth/session": {
       "apiObservation": {
         "version": 2,
         "responseClass": "HTTP_SUCCESS",
         "rpcMethod": null,
         "requestFingerprint": null
       },
-      "schemaFingerprint": "db541b0454a97350449d75a46808ba5887f6b2180e4e0d2c10961b5cb1598f95",
+      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
       "schemaPaths": [
-        "promotions",
-        "promotions[]",
-        "promotions[]:EMPTY_ARRAY"
+        "ROOT:EMPTY_OBJECT"
       ],
-      "size": 17,
+      "size": 2,
       "status": 200
     },
     "/api/solana/rpc": {
@@ -404,7 +404,7 @@
   },
   "apiResponseDrift": {
     "scoreNeutral": true,
-    "previousSnapshotId": "2026-12-30_000029",
+    "previousSnapshotId": "2026-12-30_010104",
     "detected": false,
     "changedRouteCount": 0,
     "changedRoutes": []
@@ -442,7 +442,7 @@
     "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-30_000029",
+    "previousSnapshotId": "2026-12-30_010104",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
