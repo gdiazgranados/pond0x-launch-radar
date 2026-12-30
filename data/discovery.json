@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-30T13:59:58.149Z",
+  "checkedAt": "2026-12-30T14:59:55.594Z",
   "detectorVersion": 2,
   "capturedApiRoutes": [
-    "/api/auth/session",
     "/api/version",
-    "/api/promotions",
+    "/api/auth/session",
     "/api/max/search",
+    "/api/promotions",
     "/api/solana/rpc"
   ],
   "knownCapturedApiRoutes": [
@@ -15,19 +15,19 @@
     "/api/promotions",
     "/api/solana/rpc"
   ],
-  "sourceSnapshotId": "2026-12-30_135938",
-  "snapshotDir": "2026-12-30_135938",
+  "sourceSnapshotId": "2026-12-30_145936",
+  "snapshotDir": "2026-12-30_145936",
   "newUnknownChange": false,
   "keyFunctionCandidate": null,
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-30_135938",
+    "snapshotId": "2026-12-30_145936",
     "scoreNeutral": true,
     "uiState": "LOADED",
     "apiState": "OBSERVED",
     "httpStatus": 200,
     "apiVersion": 1,
-    "asOf": "2026-12-30T13:59:33.558Z",
+    "asOf": "2026-12-30T14:59:24.201Z",
     "retentionHours": 24,
     "maxItems": 4000,
     "partial": false,
@@ -70,13 +70,13 @@
       {
         "kind": "pro",
         "label": "Pro",
-        "reportedCount": 6,
+        "reportedCount": 8,
         "available": true
       },
       {
         "kind": "boosts",
         "label": "Boosts",
-        "reportedCount": 153,
+        "reportedCount": 161,
         "available": true
       }
     ],
@@ -99,16 +99,16 @@
       },
       {
         "kind": "pro",
-        "delta": 0
+        "delta": 2
       },
       {
         "kind": "boosts",
-        "delta": 10
+        "delta": 8
       }
     ],
     "telemetryHealth": {
       "state": "COMPLETE",
-      "consecutiveSweeps": 25,
+      "consecutiveSweeps": 26,
       "comparableCounts": true,
       "unavailableCategories": [],
       "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
@@ -116,13 +116,14 @@
     "capturedItemCount": 30,
     "visibleRows": 12,
     "visibleKinds": {
-      "boosts": 2,
-      "mining": 10
+      "pro": 1,
+      "mining": 10,
+      "swaps": 1
     },
     "rewardsFeedItemCount": 0,
     "noiseControls": {
       "feedMarkupExcluded": true,
-      "dynamicAccountLinksExcluded": 11,
+      "dynamicAccountLinksExcluded": 12,
       "activityApiExcluded": true,
       "rewardsFeedApiExcluded": true
     },
@@ -165,10 +166,10 @@
     "/solana/spare"
   ],
   "liveApiRoutes": [
-    "/api/auth/session",
     "/api/version",
-    "/api/promotions",
+    "/api/auth/session",
     "/api/max/search",
+    "/api/promotions",
     "/api/solana/rpc"
   ],
   "newLiveApiRoutes": [],
@@ -282,20 +283,6 @@
     "/api/auth/session"
   ],
   "observedApiSchemas": {
-    "/api/auth/session": {
-      "apiObservation": {
-        "version": 2,
-        "responseClass": "HTTP_SUCCESS",
-        "rpcMethod": null,
-        "requestFingerprint": null
-      },
-      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
-      "schemaPaths": [
-        "ROOT:EMPTY_OBJECT"
-      ],
-      "size": 2,
-      "status": 200
-    },
     "/api/version": {
       "apiObservation": {
         "version": 2,
@@ -310,20 +297,18 @@
       "size": 27,
       "status": 200
     },
-    "/api/promotions": {
+    "/api/auth/session": {
       "apiObservation": {
         "version": 2,
         "responseClass": "HTTP_SUCCESS",
         "rpcMethod": null,
         "requestFingerprint": null
       },
-      "schemaFingerprint": "db541b0454a97350449d75a46808ba5887f6b2180e4e0d2c10961b5cb1598f95",
+      "schemaFingerprint": "8fea01e1c363a1f4270e487d656ce760aea198c8d8919aa00d35488220949998",
       "schemaPaths": [
-        "promotions",
-        "promotions[]",
-        "promotions[]:EMPTY_ARRAY"
+        "ROOT:EMPTY_OBJECT"
       ],
-      "size": 17,
+      "size": 2,
       "status": 200
     },
     "/api/max/search": {
@@ -371,7 +356,23 @@
         "wallets[]",
         "wallets[]:EMPTY_ARRAY"
       ],
-      "size": 3026,
+      "size": 3034,
+      "status": 200
+    },
+    "/api/promotions": {
+      "apiObservation": {
+        "version": 2,
+        "responseClass": "HTTP_SUCCESS",
+        "rpcMethod": null,
+        "requestFingerprint": null
+      },
+      "schemaFingerprint": "db541b0454a97350449d75a46808ba5887f6b2180e4e0d2c10961b5cb1598f95",
+      "schemaPaths": [
+        "promotions",
+        "promotions[]",
+        "promotions[]:EMPTY_ARRAY"
+      ],
+      "size": 17,
       "status": 200
     },
     "/api/solana/rpc": {
@@ -404,7 +405,7 @@
   },
   "apiResponseDrift": {
     "scoreNeutral": true,
-    "previousSnapshotId": "2026-12-30_130116",
+    "previousSnapshotId": "2026-12-30_135938",
     "detected": false,
     "changedRouteCount": 0,
     "changedRoutes": []
@@ -442,7 +443,7 @@
     "portal"
   ],
   "diagnostics": {
-    "previousSnapshotId": "2026-12-30_130116",
+    "previousSnapshotId": "2026-12-30_135938",
     "freshCounts": {
       "labels": 0,
       "routes": 0,
