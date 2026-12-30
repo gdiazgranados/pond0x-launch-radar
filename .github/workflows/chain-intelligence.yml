@@ -35,6 +35,7 @@ jobs:
         run: node watcher/chain-intelligence.js
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          REWARD_PRECURSOR_EXPERIMENT: '1'
       - name: Build Clear Intelligence
         continue-on-error: true
         run: node watcher/clear-intelligence.js
