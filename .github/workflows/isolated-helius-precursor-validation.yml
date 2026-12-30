@@ -1,0 +1,86 @@
+name: Isolated Helius precursor native validation
+
+on:
+  push:
+    branches:
+      - experiment/helius-precursor-native-gate-20261230
+    paths:
+      - .github/workflows/isolated-helius-precursor-validation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: helius-precursor-native-readonly-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/experiment/helius-precursor-native-gate-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Replay one native finalized Helius address-history page
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          "use strict";
+          const assert = require("node:assert/strict");
+          const {buildRewardPrecursor,decode,constants} = require("./watcher/lib/reward-precursor");
+          const expected = [
+            ["kDN5k6VuHtPKecjtYQE48NJeyzDyguLhKDqD7AeC4Y4gQv4LWyhAXzLCZVdQHgyeBtHHBy6FahCsd6SnNopwR4W",486989696,1798459478,"TRANSFER","757100000000"],
+            ["LWhqEPPxpCDyxVDLW9X7Jd9ULoGN8XVW6TWHzbnzN4xeJMzGL7Kih19fu2JM2J4JW8bWz19o1RarqSrdCsUSti1",486989729,1798459485,"TRANSFER","487520000000"],
+            ["3giZgQjByAa3MNvg1Ms1RxFYBfMjwGv8sqre35MPCgRiovMDPKBZsGnfpg6m3cQayv8BcpqFK7cgtAWsXRYdgc7C",486989985,1798459540,"CREATE",null],
+            ["34qYqCmRFBgmvubAyS97iLkJedLRHLYLX4nsAsaE7t7SaY5eCoR4a9NnKRSLwPZPryy99aRNdvJHK99tiqtHfUgW",486990032,1798459550,"TRANSFER","563900000000"],
+            ["52w68bmqTTGN8koz2gEevUfA4gEpGma8LwtiXtwNSQk9Tv3Z6PiJPmMTuyt38L2jzu7k46Hzhyws37uPYkMsjVan",486990268,1798459602,"TRANSFER","509400000000"],
+            ["kFLfc9qxau6HzkwR9D8zmV1J36zpyk1KsVpus2LS4nnnqY8P7GgKydkBAhREckCVPTYV2ktfcyRY6mSi4t2Z6Eo",486990305,1798459609,"CREATE",null]
+          ];
+          const anchor = "4iCpvM9fnybot9SUnjqYB3Mxs1JGEUsa1m7XbR9LN5AS2QKqdm69pe151zWNpiCxWtQu5HsR8qGmotczVFjEyVu1";
+          async function run() {
+            if (!process.env.HELIUS_API_KEY) {console.log("GATE=BLOCKED_NO_EXISTING_SECRET");process.exitCode=1;return;}
+            const params = new URLSearchParams({"api-key":process.env.HELIUS_API_KEY,limit:"12","before-signature":anchor,commitment:"finalized"});
+            const url = "https://api.helius.xyz/v0/addresses/"+constants.DISTRIBUTOR+"/transactions?"+params.toString();
+            let res;
+            try {res=await fetch(url,{headers:{accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});}
+            catch {console.log("GATE=BLOCKED_NETWORK");process.exitCode=1;return;}
+            if(!res.ok){console.log("GATE=BLOCKED_HTTP_"+res.status);process.exitCode=1;return;}
+            let page;
+            try { page=await res.json(); } catch {console.log("GATE=BLOCKED_INVALID_JSON");process.exitCode=1;return;}
+            if(!Array.isArray(page)||page.length>12){console.log("GATE=BLOCKED_UNEXPECTED_PAGE");process.exitCode=1;return;}
+            console.log("NATIVE_PAGE_ROWS="+page.length);
+            const sample=[];
+            let failures=0;
+            for(const [signature,slot,timestamp,kind,amount] of expected){
+              const rows=page.filter(x=>x?.signature===signature);
+              if(rows.length!==1){console.log("EVIDENCE "+signature.slice(0,12)+" MISSING_OR_DUPLICATE");failures++;continue;}
+              const tx=rows[0],event=decode(tx);
+              const ok=event?.kind===kind&&event.slot===slot&&event.timestamp===timestamp&&(kind==="CREATE"||event.amountRaw===amount);
+              console.log("EVIDENCE "+JSON.stringify({signature,expected:kind,decoded:event?.kind??null,ok,feePayerMatches:tx.feePayer===constants.DISTRIBUTOR,transactionErrorNull:tx.transactionError===null,slot:tx.slot,timestamp:tx.timestamp,instructions:Array.isArray(tx.instructions)?tx.instructions.map(i=>({programId:i.programId,data:typeof i.data==="string"?i.data.slice(0,25):null,innerCount:Array.isArray(i.innerInstructions)?i.innerInstructions.length:null})):null,transferCount:Array.isArray(tx.tokenTransfers)?tx.tokenTransfers.length:null}));
+              if(!ok)failures++;
+              sample.push(tx);
+            }
+            if(failures){console.log("GATE=FAIL_NATIVE_SCHEMA_OR_COVERAGE "+failures);process.exitCode=1;return;}
+            const args={transactions:sample,checkedAt:"2026-12-28T12:07:00.000Z",coverageComplete:false};
+            const result=buildRewardPrecursor(args);
+            const transfers=result.events.filter(e=>e.kind==="TRANSFER");
+            const rawTotal=transfers.reduce((n,e)=>n+BigInt(e.amountRaw),0n).toString();
+            assert.equal(transfers.length,4);
+            assert.equal(rawTotal,"2317920000000");
+            assert.equal(result.matched,1);
+            assert.equal(result.prepared,1);
+            assert.equal(result.correlations.find(r=>r.state==="TRANSFER_CONFIRMED").delaySeconds,10);
+            assert.equal(result.correlations.find(r=>r.state==="PREPARED").creation.tokenAccount,"HNJXYCA6MwaTVDVHEerAwfgdAGa4HECMK2gj1GYv2pij");
+            assert.deepEqual(buildRewardPrecursor({...args,transactions:[...sample,...sample],previous:result}),result);
+            assert.equal(result.scoreNeutral,true);
+            assert.equal(result.coverage,"PARTIAL");
+            assert.equal(result.distributionState,"DISTRIBUTING_OBSERVED");
+            console.log("NATIVE_RESULT "+JSON.stringify({transfers:4,totalWpond:"2317920000",matched:1,delaySeconds:10,prepared:1,duplicateReplay:"PASS",scoreNeutral:true,coverage:result.coverage}));
+            console.log("GATE=PASS_NATIVE_HELIUS_HISTORY");
+          }
+          run().catch(()=>{console.log("GATE=FAIL_RUNTIME_OR_ASSERTION");process.exitCode=1;});
+          NODE
