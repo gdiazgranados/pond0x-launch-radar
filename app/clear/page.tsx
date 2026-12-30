@@ -53,7 +53,7 @@ function FlowNode({ title, detail, tone = "cyan" }: { title: string; detail: str
 }
 
 export default function ClearPage() {
-  const { clearIntelligence: clear, loading } = useRadarData()
+  const { clearIntelligence: clear, loading, error, readFreshness } = useRadarData()
   const capabilities = Array.isArray(clear?.capabilities) ? clear.capabilities : []
   const evidence = Array.isArray(clear?.evidence) ? clear.evidence : []
   const paper = clear?.tokens?.paper || {}
@@ -62,7 +62,17 @@ export default function ClearPage() {
   const routes = clear?.routes || {}
   const portal = routes.portalObservation || {}
   const issuanceEvents = Array.isArray(clear?.activity?.issuanceEvents) ? clear.activity.issuanceEvents : []
-  const recentIssuance = issuanceEvents.length > 0
+  const sample = clear?.activity?.issuanceSample
+  const verifiedSample = sample?.method === "SPL_MINT_INSTRUCTIONS_V1" && sample.coverage === "BOUNDED_SAMPLE"
+  const age = Date.parse(readFreshness?.checkedAt || "") - Date.parse(clear?.generatedAt || "")
+  const fresh = !error && Number.isFinite(age) && age >= -120_000 && age <= 90 * 60_000
+  const recentIssuance = verifiedSample && fresh && sample.observed > 0
+  const issuanceCount = verifiedSample ? sample.observed : "—"
+  const issuanceNote = verifiedSample
+    ? `${fresh ? "Latest" : "Historical"} sample: ${sample.fetched}/${sample.pageLimit} transactions; ${sample.shown} shown`
+    : "Corrected accounting not yet available"
+  const safeEvents = verifiedSample ? issuanceEvents.filter(event =>
+    typeof event?.signature === "string" && /^[1-9A-HJ-NP-Za-km-z]{87,88}$/.test(event.signature)) : []
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#020406] text-white">
@@ -72,7 +82,7 @@ export default function ClearPage() {
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Clear Intelligence</h1>
             <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-200">
-              {stateLabel(clear?.status || "INITIALIZING")}
+              {!clear ? (loading ? "INITIALIZING" : "UNAVAILABLE") : fresh ? "RECENT SNAPSHOT" : "HISTORICAL SNAPSHOT"}
             </span>
             <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">SCORE-NEUTRAL</span>
           </div>
@@ -90,7 +100,7 @@ export default function ClearPage() {
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-400">Observed issuance evidence</div>
-                  <h2 className="mt-1 text-2xl font-semibold">{recentIssuance ? "Recent PAPER issuance detected" : "PAPER issuance mechanism observed"}</h2>
+                  <h2 className="mt-1 text-2xl font-semibold">{recentIssuance ? "Recent paired PAPER / CCPU issuance detected" : verifiedSample ? (fresh ? "No paired issuance detected in sampled transactions" : "Historical paired issuance sample") : "Corrected issuance data not yet available"}</h2>
                 </div>
                 <div className="text-xs text-slate-500">Last observation: {clear?.generatedAt ? formatDate(clear.generatedAt) : "—"}</div>
               </div>
@@ -124,7 +134,7 @@ export default function ClearPage() {
                 ["PAPER Supply", fmt(paper.supply), shortAddress(paper.mint)],
                 ["CCPU Supply", fmt(ccpu.supply), shortAddress(ccpu.mint)],
                 ["Tracked CCPU Account", fmt(ccpu.reserveBalance), "observed balance; reserve role unproven"],
-                ["Recent Issuance (24h)", issuanceEvents.length, recentIssuance ? "on-chain events detected" : "no recent event detected"],
+                ["Paired issuance sample (24h)", issuanceCount, issuanceNote],
                 ["Tracked Vault USDC", fmt(accounting.vaultUsdc, 2), `backing: ${accounting.backingStatus || "UNPROVEN"}`],
               ].map(([label, value, note]) => (
                 <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
@@ -133,6 +143,35 @@ export default function ClearPage() {
                   <div className="mt-1 break-words font-mono text-xs leading-5 text-slate-500">{note}</div>
                 </div>
               ))}
+            </section>
+
+            <section className="mt-5 rounded-3xl border border-white/10 bg-white/[0.025] p-5">
+              <h2 className="text-xl font-semibold">Paired issuance evidence</h2>
+              <p className="mt-2 text-sm text-slate-400">{issuanceNote}. Counts actual SPL mints, not reserve transfers. The latest page is bounded; absence is not evidence of zero network-wide issuance.</p>
+              {safeEvents.map((event) => (
+                <a key={event.signature} href={`https://solscan.io/tx/${event.signature}`} target="_blank" rel="noopener noreferrer" className="mt-3 block rounded-xl border border-white/10 p-3 text-sm">
+                  <span className="font-mono text-cyan-300">{shortAddress(event.signature)} ↗</span>
+                  <span className="ml-3">{fmt(event.paperAmount)} PAPER · {fmt(event.ccpuAmount)} CCPU</span>
+                  <span className="ml-3 text-slate-400">{event.timestamp ? formatDate(event.timestamp) : "—"}</span>
+                </a>
+              ))}
+            </section>
+
+            <section className="mt-5 rounded-3xl border border-violet-500/20 bg-violet-500/[0.04] p-5">
+              <h2 className="text-xl font-semibold">GEOFF economic intelligence · research evidence</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-400">Historical evidence, not a live market feed. Node-key resale is a documented design; execution and settlement asset remain unverified.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-white/10 p-3">
+                  <div className="text-sm font-semibold text-violet-200">Node-key market · documented design</div>
+                  <a className="mt-2 block text-sm text-cyan-300" href="https://devconsole-indol.vercel.app/aisp/node-keys" target="_blank" rel="noopener noreferrer">Node-key documentation ↗</a>
+                  <p className="mt-2 text-xs text-slate-400">No verified secondary sale or confirmed PAPER settlement.</p>
+                </div>
+                <div className="rounded-xl border border-white/10 p-3">
+                  <div className="text-sm font-semibold text-violet-200">PAPER · observed transfer</div>
+                  <a className="mt-2 block text-sm text-cyan-300" href="https://solscan.io/tx/2kf7rEY165wXhJjBnutPULBsUFpP3n5mVDaxfY4Vqw1PWocguw9SvcUSmSnDYmhY2QdBthNbbSQCLQSEBnD7hSKE" target="_blank" rel="noopener noreferrer">26 Dec 2026 · 19 PAPER · stacknet-plan:v1 ↗</a>
+                  <p className="mt-2 text-xs text-slate-400">Transfer evidence, not proof of resale. CCPU as AI compute credits remains unconfirmed.</p>
+                </div>
+              </div>
             </section>
 
             <section className="mt-5 grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
@@ -162,7 +201,7 @@ export default function ClearPage() {
                     ].map(([label, state]) => (
                       <div key={label} className="flex items-center justify-between gap-3 border-b border-white/5 pb-3 last:border-0 last:pb-0">
                         <span className="text-sm text-slate-300">{label}</span>
-                        <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${stateTone(String(state))}`}>{stateLabel(String(state))}</span>
+                        <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${stateTone(state)}`}>{stateLabel(state)}</span>
                       </div>
                     ))}
                   </div>

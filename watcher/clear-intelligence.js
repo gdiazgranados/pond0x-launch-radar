@@ -1,7 +1,7 @@
 const fs = require("fs-extra");
 const path = require("path");
 require("dotenv").config();
-const { buildClearIntelligence } = require("./lib/clear-intelligence");
+const { buildClearIntelligence, detectIssuanceEvents, programsIn } = require("./lib/clear-intelligence");
 
 const HELIUS_API_KEY = process.env.HELIUS_API_KEY;
 const PAPER_MINT = "PAPERu8xjrqfjBLj8XG6FCiokuk7pG1GzUbRTYwX1nU";
@@ -9,7 +9,6 @@ const CCPU_MINT = "CCPU6wgqmMiWigL3Tffpg7NgPfKuBRePTmrhxqqizWSa";
 const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const CCPU_RESERVE = "8oJug97gz4nQktCJnGwhJ8Dvt7j9fFUhGoS3T17YvP9T";
 const CLEARUSD_VAULT = "3VgwNAh4nxenN1g53WWVLn289tt84jRTPY6qHtXbFJzV";
-const PAPER_PRINTER = "PRNT89RGpbBtzkCJMxgCyCeVkqaqVuVFLa1Cv5NsMpr";
 const OUTPUT = path.join(__dirname, "..", "public", "data", "clear-intelligence.json");
 
 function tokenAmount(value) {
@@ -53,41 +52,8 @@ async function fetchEnhancedTransactions(address) {
   );
   if (!response.ok) throw new Error(`Helius transactions failed: ${response.status}`);
   const body = await response.json();
-  return Array.isArray(body) ? body : [];
-}
-
-function programsIn(tx) {
-  const ids = new Set();
-  const walk = (instructions) => {
-    for (const instruction of Array.isArray(instructions) ? instructions : []) {
-      if (instruction?.programId) ids.add(instruction.programId);
-      walk(instruction?.innerInstructions);
-    }
-  };
-  walk(tx?.instructions);
-  return ids;
-}
-
-function detectIssuanceEvents(transactions, nowSec = Math.floor(Date.now() / 1000)) {
-  return transactions
-    .filter((tx) => !tx?.transactionError && Number(tx?.timestamp || 0) >= nowSec - 24 * 60 * 60)
-    .filter((tx) => {
-      const programs = programsIn(tx);
-      const transfers = Array.isArray(tx?.tokenTransfers) ? tx.tokenTransfers : [];
-      return programs.has(PAPER_PRINTER) &&
-        transfers.some((transfer) => transfer?.mint === PAPER_MINT) &&
-        transfers.some((transfer) => transfer?.mint === CCPU_MINT);
-    })
-    .map((tx) => ({
-      signature: tx.signature,
-      timestamp: new Date(Number(tx.timestamp) * 1000).toISOString(),
-      paperAmount: (tx.tokenTransfers || [])
-        .filter((transfer) => transfer?.mint === PAPER_MINT)
-        .reduce((sum, transfer) => sum + Number(transfer?.tokenAmount || 0), 0),
-      ccpuAmount: (tx.tokenTransfers || [])
-        .filter((transfer) => transfer?.mint === CCPU_MINT)
-        .reduce((sum, transfer) => sum + Number(transfer?.tokenAmount || 0), 0),
-    }));
+  if (!Array.isArray(body)) throw new Error("Helius transactions returned an invalid payload");
+  return body;
 }
 
 async function quote(inputMint, outputMint, amount) {
@@ -139,7 +105,8 @@ async function main() {
     ccpuReserveBalance,
     vaultUsdc,
     issuanceEvents,
-    issuanceObserved: issuanceEvents.length > 0 || previous?.activity?.issuanceObserved === true,
+    fetchedTransactions: transactions.length,
+    issuanceObserved: issuanceEvents.length > 0 || (previous?.activity?.issuanceSample?.method === "SPL_MINT_INSTRUCTIONS_V1" && previous?.activity?.issuanceObserved === true),
     redemptionObserved: previous?.activity?.redemptionObserved === true,
     portalPaperState: previous?.routes?.portalPaper || "HISTORICAL_QUOTE",
     quotes: { usdcToPaper, paperToUsdc, usdcToCcpu, ccpuToUsdc },
