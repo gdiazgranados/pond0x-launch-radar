@@ -242,6 +242,7 @@ export type ChainMetricWindow = {
 }
 
 export type ChainIntelligence = {
+  rewardPrecursor?: unknown
   activityState?: string
   version?: string
   fundingDetected?: boolean

@@ -18,6 +18,7 @@ import { RecentAlerts } from "./components/radar/RecentAlerts"
 import { TrendGraph } from "./components/radar/TrendGraph"
 import { SentinelPanel } from "./components/radar/SentinelPanel"
 import { RewardsClaimsPanel } from "./components/radar/RewardsClaimsPanel"
+import { RewardPrecursorPanel } from "./components/radar/RewardPrecursorPanel"
 import { ChainIntelligencePanel } from "./components/radar/ChainIntelligencePanel"
 import { InfrastructureDriftPanel } from "./components/radar/InfrastructureDriftPanel"
 import { FeatureActivationPanel } from "./components/radar/FeatureActivationPanel"
@@ -1421,6 +1422,7 @@ export default function Home() {
 
           <div id="chain" className="min-w-0 scroll-mt-4">
             <RewardsClaimsPanel view={rewardsClaims} now={now} />
+            <RewardPrecursorPanel raw={chainIntelligence?.rewardPrecursor} now={now} />
             {!chainIntelligence && <section className="mb-5 rounded-2xl border border-white/10 bg-[#05070a] p-4"><h2 className="text-lg font-semibold">On-chain intelligence</h2><p className="mt-2 text-sm text-slate-400">Awaiting chain coverage. Missing data does not mean zero activity.</p></section>}
             <ChainIntelligencePanel
               chain={chainIntelligence}

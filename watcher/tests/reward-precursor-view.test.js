@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {rewardPrecursorView:view}=require("../../app/lib/reward-precursor-view.ts");
+const now=Date.parse("2026-12-30T23:24:00Z");
+const base={version:1,scoreNeutral:true,status:"EXPERIMENTAL",checkedAt:new Date(now).toISOString(),coverage:"BOUNDED_PROVIDER_SAMPLE",prepared:0,matched:0,recentTransferCount:0,distributionState:"NO_RECENT_BURST_OBSERVED",correlations:[]};
+test("missing results await observation, never infer zero",()=>{const r=view(undefined,now);assert.equal(r.state,"AWAITING OBSERVATION");assert.equal(r.prepared,null);});
+test("stale, future, malformed or unavailable results fail closed",()=>{for(const x of [{...base,checkedAt:new Date(now-91*60_000).toISOString()},{...base,checkedAt:new Date(now+121_000).toISOString()},{...base,status:"EXPERIMENT_UNAVAILABLE"},{...base,prepared:Infinity},{...base,scoreNeutral:false}]){const r=view(x,now);assert.equal(r.state,"STALE / UNAVAILABLE");assert.equal(r.prepared,null);assert.equal(r.evidence.length,0);}});
+test("partial coverage cannot render zero counts but may show positive observations",()=>{let r=view({...base,coverage:"PARTIAL",prepared:1},now);assert.equal(r.state,"ACCOUNTS PREPARED");assert.equal(r.prepared,1);assert.equal(r.matched,null);});
+test("bounded sample reports no match, not no rewards",()=>{assert.equal(view(base,now).state,"NO MATCH OBSERVED");});
+test("fresh batch is labeled as observed, not forecast",()=>{assert.equal(view({...base,recentTransferCount:4,distributionState:"DISTRIBUTING_OBSERVED"},now).state,"BATCH OBSERVED");});
+test("reject unsafe evidence links and preserve verified signature",()=>{const signature="kFLfc9qxau6HzkwR9D8zmV1J36zpyk1KsVpus2LS4nnnqY8P7GgKydkBAhREckCVPTYV2ktfcyRY6mSi4t2Z6Eo";const r=view({...base,prepared:1,correlations:[{state:"PREPARED",creation:{signature:"https://bad.com",timestamp:1798459609}},{state:"PREPARED",creation:{signature,timestamp:1798459609}}]},now);assert.equal(r.evidence.length,1);assert.equal(r.evidence[0].signature,signature);});

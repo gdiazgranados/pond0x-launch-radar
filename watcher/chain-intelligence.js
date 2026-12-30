@@ -1103,8 +1103,8 @@ const rewardTxs = rewardResult.transactions;
       ),
   };
 
-  // Opt-in offline/isolated experiment only. The production workflow does not
-  // set this flag. Reuse the already retrieved pages and prior snapshot.
+  // Opt-in score-neutral observation, validated against native Helius history.
+  // Reuse already retrieved 24-hour pages and prior snapshot; no backfill or alerts.
   let rewardPrecursor;
   if (process.env.REWARD_PRECURSOR_EXPERIMENT === '1') {
     try {
