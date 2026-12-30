@@ -1,3 +1,4 @@
+import { RewardsIntelligencePanel, type RewardsIntelligence } from "./RewardsIntelligencePanel"
 import { formatDate } from "../../lib/date"
 import { MiningSessionLifecyclePanel, type MiningSessionLifecycle } from "./MiningSessionLifecyclePanel"
 import { NetworkIntelligencePanel, type NetworkIntelligence } from "./NetworkIntelligencePanel"
@@ -13,6 +14,7 @@ type BlockengineCapture = {state:string;checkedAt:string;latest:BlockengineObser
 export type InfrastructureReport = {
   runtimeConvergence?: {scoreImpact: number; state: string; claimingFrames: number|null; runningClaimGroups: number|null; maxPoolSize: number|null; skewSeconds: number|null; orderMatchState: string; settlementState: string; distributionState: string; trackedTransfers5m: number|null; interpretation: string}
   blockengineCapture?: BlockengineCapture
+  rewardsIntelligence?: RewardsIntelligence | null
   minerVersionMonitor?: MinerVersionMonitor
   checkedAt: string
   status: string
@@ -73,6 +75,7 @@ export function InfrastructureDriftPanel({ report, now }: { report: Infrastructu
           </table></div>
         </details>}
       </div>
+      <RewardsIntelligencePanel data={report.rewardsIntelligence} checkedAt={report.checkedAt} now={now}/>
       {capture && <div className="mt-4 min-w-0 rounded-xl border border-white/10 p-3">
         <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-semibold">Blockengine · DLN evidence</h3><span className="text-xs text-amber-300">{probeFresh?capture.state.replaceAll("_"," "):"NO FRESH SAMPLE"}</span></div>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">

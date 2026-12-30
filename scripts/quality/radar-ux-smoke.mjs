@@ -184,6 +184,29 @@ try {
   await rewardsPanel.getByText("STALE / UNAVAILABLE",{exact:true}).waitFor()
   assert.equal(await rewardsPanel.getByText("55,944,620,075",{exact:false}).count(),0)
   console.log("PASS: exact Rewards and Claims amount, partial and stale semantics, responsive layout")
+  // Fixed observational xMiner fixture: no network sample or payment assertion.
+  const xminerAt = new Date().toISOString()
+  const xminer = {version:1,observedAt:xminerAt,sampleWindowMs:6000,scoreImpact:0,
+    mining:{state:"OBSERVED",frames:8,examined:8,malformed:0,overflow:0,identifiedFrames:7,noIdFrames:1,sidGroups:3,sigOnlyGroups:1,groups:4,runningGroups:3,claimingGroups:1,bothGroups:1,valueGroups:4,conflictingGroups:0,boostBuckets:[0,1,1,1,1],rewardBuckets:[1,1,1,1,0],slashFieldGroups:1,positiveSlashGroups:0,explicitDriftGroups:0,explicitSlashGroups:0},
+    queue:{state:"OBSERVED",poolEvents:2,malformedPoolEvents:0,emptyPoolEvents:1,overflowEvents:0,latest:{poolSize:3,examinedRows:3,overflowRows:0,reportedClaimed:1,reportedFinalizing:1,reportedCanceled:0,reportedOtherStatus:1,unrecognized:0,txFieldRows:1}}}
+  const infra = {...fixture.infrastructureDrift,checkedAt:xminerAt,rewardsIntelligence:xminer}
+  fixture={...fixture,infrastructureDrift:infra}
+  for(const width of [320,390,1280]){
+    await page.setViewportSize({width,height:900})
+    await page.goto(base,{waitUntil:"domcontentloaded"})
+    const panel=page.getByRole("region",{name:"xMiner Rewards Intelligence"})
+    await panel.getByText("Mining · OBSERVED",{exact:true}).waitFor()
+    assert.equal(await panel.getByText("Running + reward groups",{exact:true}).count(),1)
+    assert.equal(await panel.getByText("Reported claimed",{exact:true}).count(),1)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true,`xMiner layout at ${width}px`)
+  }
+  fixture={...fixture,infrastructureDrift:{...infra,rewardsIntelligence:{...xminer,observedAt:new Date(Date.now()-120*60_000).toISOString()}}}
+  await page.reload({waitUntil:"domcontentloaded"})
+  const xpanel=page.getByRole("region",{name:"xMiner Rewards Intelligence"})
+  await xpanel.getByText("Mining · UNAVAILABLE",{exact:true}).waitFor()
+  assert.equal(await xpanel.getByText("Reported claimed",{exact:true}).count(),0)
+  assert.equal(await xpanel.getByText("Running + reward groups",{exact:true}).count(),0)
+  console.log("PASS: xMiner observational buckets, queue states, stale suppression and responsive UI")
   assert.deepEqual(pageErrors, [], "no unhandled browser exceptions")
   console.log("PASS: stale/absent statistics and return to dashboard")
 
