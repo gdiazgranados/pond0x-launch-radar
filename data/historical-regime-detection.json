@@ -1,35 +1,42 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T01:01:27.711Z",
+  "generatedAt": "2026-12-31T02:01:19.982Z",
   "regime": "QUIET",
-  "confidence": 85,
+  "confidence": 60,
   "candidateRegime": "QUIET",
-  "candidateConfidence": 85,
+  "candidateConfidence": 60,
   "history": {
     "stage": "STRONG",
-    "exactSweepCount": 180,
+    "exactSweepCount": 181,
     "usableForRegimeClassification": true
   },
   "current": {
-    "snapshotId": "2026-12-31_010019",
-    "generatedAt": "2026-12-31T01:01:27.418Z",
-    "decisionState": "QUIET",
-    "activityScore": 0
+    "snapshotId": "2026-12-31_020026",
+    "generatedAt": "2026-12-31T02:01:19.687Z",
+    "decisionState": "WATCH",
+    "activityScore": 19
   },
   "baseline": {
     "recentWindowSweeps": 6,
     "previousWindowSweeps": 6,
-    "recentSixSweepAverageActivity": 4.17,
-    "previousSixSweepAverageActivity": 0
+    "recentSixSweepAverageActivity": 1.67,
+    "previousSixSweepAverageActivity": 2.5
   },
   "trendContext": {
-    "status": "NORMAL",
-    "anomalyScore": 0,
-    "driverCount": 0,
-    "drivers": []
+    "status": "ELEVATED",
+    "anomalyScore": 80.5,
+    "driverCount": 1,
+    "drivers": [
+      {
+        "metric": "semantic",
+        "value": 14,
+        "percentile": 90.6,
+        "trend": "FALLING"
+      }
+    ]
   },
   "reasons": [
-    "Current exact sweep has no meaningful activation, evidence, or historical-driver activity."
+    "Observed activity does not satisfy a stronger regime definition."
   ],
   "methodology": "Score-neutral regime classification derived from exact sweep history and Historical Trend Intelligence. Stronger regimes require corroborating historical or multi-domain evidence.",
   "caution": "Regime Detection is descriptive only. It does not modify Radar scoring, establish launch probability, predict rewards, or constitute trading advice."
