@@ -1048,6 +1048,21 @@ const oldApiData = oldApiFile
     baseResult,
     hasFreshActivationEvidence,
   });
+  // Presentation-only projection: computed AFTER all score, priority and alert signatures.
+  // Existing local files only. A failed projection never blocks the normal radar sweep.
+  try {
+    const { buildEcosystemActivation } = require("./lib/ecosystem-activation");
+    const [routeApi, infra, clear] = await Promise.all([
+      readJsonSafe(path.join(publicDir, "route-api-intelligence.json"), null),
+      readJsonSafe(path.join(publicDir, "infrastructure-drift.json"), null),
+      readJsonSafe(path.join(publicDir, "clear-intelligence.json"), null),
+    ]);
+    result.ecosystemActivation = buildEcosystemActivation({
+      generatedAt, snapshotId, routeApi, infra, clear, chain: chainIntelligence, discovery
+    });
+  } catch (error) {
+    console.warn("Ecosystem activation projection unavailable:", error?.message || "unknown error");
+  }
   await persistDetectionOutputs({
     publicDir,
     result,

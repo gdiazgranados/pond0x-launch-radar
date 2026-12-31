@@ -184,6 +184,40 @@ try {
   await rewardsPanel.getByText("STALE / UNAVAILABLE",{exact:true}).waitFor()
   assert.equal(await rewardsPanel.getByText("55,944,620,075",{exact:false}).count(),0)
   console.log("PASS: exact Rewards and Claims amount, partial and stale semantics, responsive layout")
+  const activationAt=new Date().toISOString()
+  const activationSignature="DuFzAPrYKYwtNCykVZqR4KJwhii6RbrabawwgokcyUXehxgVfDiFnQDdjrj4A67a7Wqy31S9vTCH7tnH6iw5nDT"
+  const activationReport={version:1,scoreNeutral:true,generatedAt:activationAt,coverage:"PARTIAL",rows:[
+    {id:"pondwater",label:"Pondwater",state:"PUBLIC_SURFACE_OBSERVED",detail:"Public page only; execution is not established.",next:"Verify a lock program.",distribution:"NOT_ESTABLISHED",surfaces:[{route:"/water",kind:"PUBLIC_PAGE",status:200,observedAt:activationAt,firstSeenAt:activationAt}],evidence:null},
+    {id:"geoff-keys",label:"Geoff Node Keys",state:"NOT_OBSERVED",detail:"No feature-specific evidence.",next:"Verify key issuance.",distribution:"NOT_ESTABLISHED",surfaces:[],evidence:null},
+    {id:"clear",label:"Clear / PAPER & CCPU",state:"ON_CHAIN_ISSUANCE_OBSERVED",detail:"Issuance, not rewards.",next:"Verify redemption.",distribution:"NOT_ESTABLISHED",surfaces:[],evidence:{kind:"ISSUANCE",observedAt:activationAt,signature:activationSignature}}
+  ]}
+  const activationSample={...sample,generatedAt:activationAt,ecosystemActivation:activationReport}
+  fixture={...fixture,latest:activationSample,history:[activationSample],heartbeat:{lastSuccessAt:activationAt,scheduleMinutes:60},
+    chainIntelligence:{rewardPrecursor:{version:1,scoreNeutral:true,status:"EXPERIMENTAL",checkedAt:activationAt,coverage:"PARTIAL",prepared:0,matched:0,recentTransferCount:0,distributionState:"NO_RECENT_BURST_OBSERVED",correlations:[]}}}
+  for (const width of [320,390,1280]) {
+    await page.setViewportSize({width,height:900})
+    await page.goto(base,{waitUntil:"domcontentloaded"})
+    const activation=page.getByRole("region",{name:"Ecosystem Activation Intelligence"})
+    await activation.getByText("PARTIAL OBSERVATION",{exact:true}).waitFor()
+    assert.equal(await activation.getByText("PUBLIC PAGE",{exact:true}).count(),1)
+    assert.equal(await activation.getByText("NOT ESTABLISHED",{exact:true}).count(),1)
+    assert.equal(await activation.getByText("ISSUANCE OBSERVED",{exact:true}).count(),1)
+    await activation.getByText("Pondwater",{exact:true}).click()
+    assert.equal(await activation.getByText("/water",{exact:true}).isVisible(),true)
+    await activation.getByText("Clear / PAPER & CCPU",{exact:true}).click()
+    assert.equal(await activation.getByRole("link",{name:"Solscan"}).getAttribute("href"),"https://solscan.io/tx/"+activationSignature)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true,"activation layout at "+width+"px")
+    const precursor=page.getByRole("region",{name:"Reward Precursor Intelligence"})
+    await precursor.getByText("PARTIAL OBSERVATION",{exact:true}).waitFor()
+    await activation.screenshot({path:`artifacts/radar-ux/ecosystem-activation-${width}.png`,animations:"disabled"})
+  }
+  const staleActivation={...activationSample,ecosystemActivation:{...activationReport,generatedAt:"2026-12-25T05:36:22.000Z"}}
+  fixture={...fixture,latest:staleActivation,history:[staleActivation]}
+  await page.reload({waitUntil:"domcontentloaded"})
+  const stalePanel=page.getByRole("region",{name:"Ecosystem Activation Intelligence"})
+  await stalePanel.getByText("STALE / UNAVAILABLE",{exact:true}).waitFor()
+  assert.equal(await stalePanel.getByText("Pondwater",{exact:true}).count(),0)
+  console.log("PASS: ecosystem activation evidence, stale suppression and responsive layouts; precursor partial state")
   assert.deepEqual(pageErrors, [], "no unhandled browser exceptions")
   console.log("PASS: stale/absent statistics and return to dashboard")
 

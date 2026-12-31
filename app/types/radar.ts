@@ -363,6 +363,7 @@ export type HashBoostIntelligence = {
 }
 
 export type RadarData = {
+  ecosystemActivation?: unknown
   hashBoostIntelligence?: HashBoostIntelligence | null
   portalActivity?: PortalActivity | null
   buildCalibration?: {mode: string; rawChangedFileCount: number; firstPartyScriptChanges: number; scoringMovementPct: number; rawMovementPct: number; novelKeywords: string[]; excludedKeywordCount: number; interpretation: string}
