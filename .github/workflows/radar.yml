@@ -89,8 +89,8 @@ jobs:
             test -s "/tmp/radar-restore/data/$file"
           done
           test -d /tmp/radar-restore/snapshots
-          cp -R /tmp/radar-restore/data/. public/data/
-          cp -R /tmp/radar-restore/snapshots/. snapshots/
+          rsync -a --delete /tmp/radar-restore/data/ public/data/
+          rsync -a --delete /tmp/radar-restore/snapshots/ snapshots/
           diff -qr /tmp/radar-restore/data public/data
           diff -qr /tmp/radar-restore/snapshots snapshots
           git rev-parse origin/radar-data > "$RUNNER_TEMP/radar-restored-sha"
