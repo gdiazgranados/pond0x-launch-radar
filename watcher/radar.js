@@ -436,15 +436,24 @@ async function main() {
   const oldFiles = oldDir ? await readAssets(oldDir) : [];
   const newFiles = await readAssets(newDir);
 
-  const oldMap = new Map(oldFiles.map((file) => [toAssetRelative(oldDir, file), file]));
-  const newMap = new Map(newFiles.map((file) => [toAssetRelative(newDir, file), file]));
+  const oldEntries = oldDir ? await readJsonSafe(path.join(oldDir, "urls.json"), []) : [];
+  const newEntries = await readJsonSafe(path.join(newDir, "urls.json"), []);
+  const {indexAssets, assetIdentity} = require("./lib/asset-identity");
+  const oldIndex = oldDir ? indexAssets(oldDir, oldFiles, oldEntries) : {map:new Map(),ambiguous:new Set()};
+  const newIndex = indexAssets(newDir, newFiles, newEntries);
+  const oldMap = oldIndex.map;
+  const newMap = newIndex.map;
+  const logicalScripts = entries => {
+    const names = firstPartyScripts(entries);
+    return new Set(entries.filter(e=>typeof e.file==="string" && names.has(e.file.slice(7))).map(assetIdentity));
+  };
 
   let added = 0;
   let changed = 0;
   const allSignals = new Set();
   const changedFiles = [];
-  const oldScripts = firstPartyScripts(oldDir ? await readJsonSafe(path.join(oldDir, "urls.json"), []) : []);
-  const newScripts = firstPartyScripts(await readJsonSafe(path.join(newDir, "urls.json"), []));
+  const oldScripts = logicalScripts(oldEntries);
+  const newScripts = logicalScripts(newEntries);
   const oldVocabulary = new Set(), newVocabulary = new Set();
   let comparableScriptFiles = oldScripts.size > 0 && newScripts.size > 0;
   for (const [scripts, files, words] of [[oldScripts, oldMap, oldVocabulary], [newScripts, newMap, newVocabulary]]) {
@@ -456,6 +465,7 @@ async function main() {
   }
 
   for (const [name, newFile] of newMap.entries()) {
+    if (oldIndex.ambiguous.has(name)) continue;
     if (!oldMap.has(name)) {
       added++;
       changedFiles.push(name);
@@ -471,7 +481,7 @@ async function main() {
     }
   }
 
-  const totalFiles = newFiles.length;
+  const totalFiles = newMap.size;
   const movementCount = added + changed;
   const movementPct = totalFiles > 0 ? Number(((movementCount / totalFiles) * 100).toFixed(2)) : 0;
   const addedPct = totalFiles > 0 ? Number(((added / totalFiles) * 100).toFixed(2)) : 0;
