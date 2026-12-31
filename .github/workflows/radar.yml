@@ -25,7 +25,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Check automatic sweep continuity
         id: sweep_gate
         env:
@@ -79,18 +79,21 @@ jobs:
       - name: Restore previous state from radar-data
         if: steps.sweep_gate.outputs.run == 'true'
         run: |
-          git fetch origin radar-data || true
-          if git ls-remote --exit-code --heads origin radar-data; then
-            git worktree prune
-            rm -rf /tmp/radar-restore
-            git worktree add /tmp/radar-restore origin/radar-data
-            cp -R /tmp/radar-restore/data/. public/data/ 2>/dev/null || true
-            cp -R /tmp/radar-restore/snapshots/. snapshots/ 2>/dev/null || true
-            git worktree remove /tmp/radar-restore --force || true
-            rm -rf /tmp/radar-restore || true
-          else
-            echo "No previous state"
-          fi
+          set -euo pipefail
+          git fetch origin refs/heads/radar-data:refs/remotes/origin/radar-data
+          git worktree prune
+          rm -rf /tmp/radar-restore
+          git worktree add --detach /tmp/radar-restore origin/radar-data
+          trap 'git worktree remove /tmp/radar-restore --force' EXIT
+          for file in heartbeat.json latest.json history.json historical-evidence-archive.json; do
+            test -s "/tmp/radar-restore/data/$file"
+          done
+          test -d /tmp/radar-restore/snapshots
+          cp -R /tmp/radar-restore/data/. public/data/
+          cp -R /tmp/radar-restore/snapshots/. snapshots/
+          diff -qr /tmp/radar-restore/data public/data
+          diff -qr /tmp/radar-restore/snapshots snapshots
+          git rev-parse origin/radar-data > "$RUNNER_TEMP/radar-restored-sha"
       - name: Write heartbeat start
         if: steps.sweep_gate.outputs.run == 'true'
         env:
@@ -262,10 +265,13 @@ jobs:
         if: steps.sweep_gate.outputs.run == 'true'
         id: publish_radar
         run: |
-          git fetch origin radar-data || true
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/radar-restored-sha"
+          git fetch origin refs/heads/radar-data:refs/remotes/origin/radar-data
+          test "$(git rev-parse origin/radar-data)" = "$(cat "$RUNNER_TEMP/radar-restored-sha")"
           git worktree prune
           rm -rf /tmp/radar-data
-          if git ls-remote --exit-code --heads origin radar-data; then git worktree add /tmp/radar-data origin/radar-data; else git worktree add -b radar-data /tmp/radar-data; fi
+          git worktree add --detach /tmp/radar-data origin/radar-data
           mkdir -p /tmp/radar-data/data /tmp/radar-data/snapshots
           rsync -ac --delete --exclude='chain-baseline.json' --exclude='cross-chain-reactivation.json' --exclude='telegram-delivery-test.json' --exclude='evidence-delivery-state.json' .publish/data/ /tmp/radar-data/data/
           rsync -a --delete .publish/snapshots/ /tmp/radar-data/snapshots/
@@ -304,7 +310,7 @@ jobs:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
         run: |
           set -euo pipefail
-          git fetch origin radar-data
+          git fetch origin refs/heads/radar-data:refs/remotes/origin/radar-data
           git worktree prune
           rm -rf /tmp/cross-chain-state
           git worktree add --detach /tmp/cross-chain-state origin/radar-data
@@ -340,7 +346,7 @@ jobs:
         timeout-minutes: 3
         run: |
           set -euo pipefail
-          git fetch origin radar-data
+          git fetch origin refs/heads/radar-data:refs/remotes/origin/radar-data
           git worktree prune
           rm -rf /tmp/general-evidence-state
           git worktree add --detach /tmp/general-evidence-state origin/radar-data
