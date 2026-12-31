@@ -137,6 +137,7 @@ jobs:
         run: node watcher/chain-intelligence.js
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          REWARD_PRECURSOR_EXPERIMENT: '1'
       - name: Observe finalized Hash Boost payments (statistics only)
         if: steps.sweep_gate.outputs.run == 'true'
         continue-on-error: true
