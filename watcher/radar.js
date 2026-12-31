@@ -1063,6 +1063,21 @@ const oldApiData = oldApiFile
   } catch (error) {
     console.warn("Ecosystem activation projection unavailable:", error?.message || "unknown error");
   }
+  // Read existing captures only; never feeds score calculation or launch alerts.
+  try {
+    const { buildPlatformSuspension } = require("./lib/platform-suspension");
+    const [sentinel, infra, previousLatest] = await Promise.all([
+      readJsonSafe(path.join(publicDir, "sentinel-state.json"), null),
+      readJsonSafe(path.join(publicDir, "infrastructure-drift.json"), null),
+      readJsonSafe(path.join(publicDir, "latest.json"), null),
+    ]);
+    result.platformSuspension = buildPlatformSuspension({
+      generatedAt, snapshotId, manifest, observability, portalActivity: result.portalActivity,
+      sentinel, infra, prior: previousLatest?.platformSuspension
+    });
+  } catch (error) {
+    console.warn("Platform suspension projection unavailable:", error?.message || "unknown error");
+  }
   await persistDetectionOutputs({
     publicDir,
     result,

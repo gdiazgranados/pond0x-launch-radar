@@ -44,6 +44,7 @@ async function run({ dataDir = path.join(__dirname, "..", "public", "data"), now
     chain: { alertWindow: chain.alertWindow || null, entities: chain.entities || null },
     latest: { id: latest.id || null, generatedAt: latest.generatedAt || null,
       featureActivationEvidence: latest.featureActivationEvidence || null,
+      platformSuspension: latest.platformSuspension || null,
       snapshotId: latest.snapshotId || null, portalActivity:latest.portalActivity || null, apiResponseDrift:latest.discovery?.apiResponseDrift || null },
     infrastructure: chainOnly ? null : infrastructure };
   const sweepId = require("node:crypto").createHash("sha256").update(JSON.stringify([

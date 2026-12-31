@@ -80,6 +80,20 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
     record.message = formatEvidenceMessage(record);
     events.push(record);
   }
+  const suspension = latest.platformSuspension;
+  if (webFresh && suspension?.scoreNeutral === true && suspension.snapshotId === latest.snapshotId &&
+      suspension.generatedAt === latest.generatedAt && fresh(suspension.observedAt, now) &&
+      Date.parse(suspension.observedAt) > Date.parse(state.platformProcessedThrough || "1970-01-01") &&
+      ((suspension.transition === "PLATFORM_SUSPENDED" && suspension.state === "SUSPENSION_CONFIRMED") ||
+       (suspension.transition === "PLATFORM_RESTORED" && suspension.state === "PUBLIC_SURFACE_RESTORED"))) {
+    const startAt = Date.parse(suspension.transitionFrom) <= Date.parse(suspension.observedAt)
+      ? suspension.transitionFrom : suspension.observedAt;
+    event(suspension.transition, { snapshotId: suspension.snapshotId, presentation: suspension.evidence,
+      stream: suspension.stream, revision: suspension.revision },
+      { startAt, endAt: suspension.observedAt }, false,
+      "Public surface observation only; not eligible for Telegram during experimental validation");
+    state.platformProcessedThrough = suspension.observedAt;
+  }
   if (transfers.length) {
     const rewardCount = transfers.filter(row => row.kind === "rewards").length;
     const eligible = rewardCount >= 3 || transfers.some(row => row.kind !== "rewards");
@@ -207,7 +221,7 @@ function evaluateEvidence({ chain = {}, latest = {}, infrastructure = {}, previo
 }
 
 function formatEvidenceMessage(event) {
-  const titles = { FUNCTIONAL_API_TRANSITION: "Comparable read-only API recovered", FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
+  const titles = { PLATFORM_SUSPENDED: "Public platform suspension notice observed", PLATFORM_RESTORED: "Public platform surface restored", FUNCTIONAL_API_TRANSITION: "Comparable read-only API recovered", FUNDS_MOVEMENT: "Confirmed transfer evidence", WEB_CHANGE: "Observed web change", MONITORING_PROBLEM: "Monitoring problem", INFRASTRUCTURE_CHANGE: "Observed infrastructure change", MINER_SIGNAL_OBSERVED: "Recognized miner signal observed", MINER_REVISION_CHANGED: "xMiner public revision changed" };
   const rows = array(event.evidence.transfers);
   const lines = [titles[event.kind], `Interval: ${event.interval.startAt} — ${event.interval.endAt}`];
   if (rows.length) {
@@ -223,6 +237,7 @@ function formatEvidenceMessage(event) {
     for (const row of array(event.evidence.changes)) lines.push(row.target + ": " + row.before + " → " + row.after);
     lines.push("Matched public read-only RPC response; score-neutral. Not proof of mining settlement, claims or launch.");
   }
+  if (["PLATFORM_SUSPENDED", "PLATFORM_RESTORED"].includes(event.kind)) lines.push("Public web observation only; backend updates, miners, claims and payouts are not confirmed.");
   if (event.kind === "INFRASTRUCTURE_CHANGE") lines.push("Public observations only; capture differences do not prove migration or endpoint shutdown.");
   if (event.kind === "MINER_REVISION_CHANGED") {
     for(const row of event.evidence.changes.filter(c=>["version_changed","static_worker_parameter","bundle_replacement"].includes(c.kind)))lines.push(`${row.target}: ${row.before} → ${row.after}`);
