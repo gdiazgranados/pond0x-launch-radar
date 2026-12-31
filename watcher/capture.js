@@ -125,6 +125,8 @@ function buildFileNameFromUrl(responseUrl, contentType, fallbackHash) {
   }
 }
 
+const { evidenceFilename } = require("./lib/evidence-filename");
+
 function extractEndpointHints(text) {
   const lower = String(text || "").toLowerCase();
   const hits = [];
@@ -484,7 +486,7 @@ async function main() {
 
       const body = await response.body();
       const hash = sha256(body);
-      const filename = buildFileNameFromUrl(responseUrl, contentType, hash);
+      const filename = evidenceFilename(buildFileNameFromUrl(responseUrl, contentType, hash), hash);
       const isApi = isApiLikeResponse(responseUrl, contentType);
 
       const saveBaseDir = isApi ? apiDir : assetsDir;
