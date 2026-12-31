@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-31T21:02:09.484Z",
+  "updatedAt": "2026-12-31T22:01:09.474Z",
   "methodology": "Ground-truth registry contains directly observed, timestamped on-chain distributor transfers with transaction signatures preserved by the radar. Automatic labels are created only from fresh transfer-level chain evidence inside a complete alert window. Aggregate recipient-ledger rows are never promoted to ground truth. Events are external claim candidates and are not asserted to be rewards or launch events.",
   "autoLabeling": {
     "enabled": true,
@@ -9,8 +9,8 @@
     "coverageComplete": true,
     "eventType": "EXTERNAL_DISTRIBUTOR_TRANSFER",
     "confidenceRequired": "CONFIRMED_ONCHAIN",
-    "observedFreshTransfersThisSweep": 0,
-    "autoAddedThisSweep": 0,
+    "observedFreshTransfersThisSweep": 6,
+    "autoAddedThisSweep": 6,
     "exactLookbackHours": [
       1,
       3,
@@ -20,8 +20,8 @@
     ]
   },
   "summary": {
-    "eventCount": 4,
-    "exactArchiveCoveredEvents": 0,
+    "eventCount": 10,
+    "exactArchiveCoveredEvents": 6,
     "uncoveredEvents": 4
   },
   "events": [
@@ -233,6 +233,486 @@
             "strongestDecisionStrength": 0,
             "strongestSnapshotId": null,
             "latestPriorSnapshotId": null
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-35uFQZLVfzdEHSS74U9JCqurE9BaWB8Q3pA71YchpLkrPTh7wTGGwSpbbwE4yrCBCDMVqvDiDj3C6MNcEtvgVhdB:0",
+      "occurredAt": "2026-12-31T21:46:51.000Z",
+      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
+      "chain": "solana",
+      "signature": "35uFQZLVfzdEHSS74U9JCqurE9BaWB8Q3pA71YchpLkrPTh7wTGGwSpbbwE4yrCBCDMVqvDiDj3C6MNcEtvgVhdB",
+      "transferIndex": 0,
+      "recipient": "DQSCi28EwbHbLt2mxt8BKwCjijuFRobWWDt5sU5TvqPp",
+      "amountWPOND": 863000000,
+      "confidence": "CONFIRMED_ONCHAIN",
+      "label": "Observed distributor transfer to external recipient",
+      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
+      "exactArchiveCorrelation": {
+        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
+        "archiveCovered": true,
+        "nearestPriorSweep": {
+          "snapshotId": "2026-12-31_210119",
+          "generatedAt": "2026-12-31T21:02:08.834Z",
+          "decision": "QUIET",
+          "decisionSeverity": "INFO",
+          "activationTimeline": "QUIET",
+          "scores": {
+            "radar": 0,
+            "semantic": 0,
+            "correlation": 0,
+            "evidenceConfidence": 0,
+            "activationTimeline": 0,
+            "decisionStrength": 0
+          },
+          "gates": {
+            "activationTransition": false,
+            "runtimeEvidence": false,
+            "distributionEvidence": false,
+            "domainCount": 0,
+            "highConfidenceEvidence": 0
+          },
+          "recentDomains": [],
+          "recentEvents": [],
+          "strongestEvidence": [],
+          "leadMinutes": 44.7
+        },
+        "windows": {
+          "1h": {
+            "exactSweepCount": 1,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_210119",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "3h": {
+            "exactSweepCount": 3,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_190045",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "6h": {
+            "exactSweepCount": 6,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_160121",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "12h": {
+            "exactSweepCount": 12,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_100038",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "24h": {
+            "exactSweepCount": 24,
+            "nonQuietSweepCount": 1,
+            "strongestDecisionStrength": 1,
+            "strongestSnapshotId": "2026-12-31_020026",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-5nuuC9yTKPQWzZfDAcMnwRte5RSzg46pa3mewaCAXxhaP1xBSzbEJVaiyaem2ULk9fMYFzMfJVfEk8HarNT2LAy7:0",
+      "occurredAt": "2026-12-31T21:48:57.000Z",
+      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
+      "chain": "solana",
+      "signature": "5nuuC9yTKPQWzZfDAcMnwRte5RSzg46pa3mewaCAXxhaP1xBSzbEJVaiyaem2ULk9fMYFzMfJVfEk8HarNT2LAy7",
+      "transferIndex": 0,
+      "recipient": "ETNjYQaHe7EfVtDqDq87ytsFivXzj6wkbznzXonp2nS2",
+      "amountWPOND": 639250000,
+      "confidence": "CONFIRMED_ONCHAIN",
+      "label": "Observed distributor transfer to external recipient",
+      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
+      "exactArchiveCorrelation": {
+        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
+        "archiveCovered": true,
+        "nearestPriorSweep": {
+          "snapshotId": "2026-12-31_210119",
+          "generatedAt": "2026-12-31T21:02:08.834Z",
+          "decision": "QUIET",
+          "decisionSeverity": "INFO",
+          "activationTimeline": "QUIET",
+          "scores": {
+            "radar": 0,
+            "semantic": 0,
+            "correlation": 0,
+            "evidenceConfidence": 0,
+            "activationTimeline": 0,
+            "decisionStrength": 0
+          },
+          "gates": {
+            "activationTransition": false,
+            "runtimeEvidence": false,
+            "distributionEvidence": false,
+            "domainCount": 0,
+            "highConfidenceEvidence": 0
+          },
+          "recentDomains": [],
+          "recentEvents": [],
+          "strongestEvidence": [],
+          "leadMinutes": 46.8
+        },
+        "windows": {
+          "1h": {
+            "exactSweepCount": 1,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_210119",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "3h": {
+            "exactSweepCount": 3,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_190045",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "6h": {
+            "exactSweepCount": 6,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_160121",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "12h": {
+            "exactSweepCount": 12,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_100038",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "24h": {
+            "exactSweepCount": 24,
+            "nonQuietSweepCount": 1,
+            "strongestDecisionStrength": 1,
+            "strongestSnapshotId": "2026-12-31_020026",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-5KE2XrTgcMedwMLiywMLxsLdKAEvPUhcJesLKgmH4BLSrSe8PASWFT5PqeEqchHpBseyzA7hHYycyym7dPGw2daP:0",
+      "occurredAt": "2026-12-31T21:50:00.000Z",
+      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
+      "chain": "solana",
+      "signature": "5KE2XrTgcMedwMLiywMLxsLdKAEvPUhcJesLKgmH4BLSrSe8PASWFT5PqeEqchHpBseyzA7hHYycyym7dPGw2daP",
+      "transferIndex": 0,
+      "recipient": "8RH8wZ2sKUHCs6LSWVSRoxpN2nJ8uUMAsVK9j5ZXpW3j",
+      "amountWPOND": 441250000,
+      "confidence": "CONFIRMED_ONCHAIN",
+      "label": "Observed distributor transfer to external recipient",
+      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
+      "exactArchiveCorrelation": {
+        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
+        "archiveCovered": true,
+        "nearestPriorSweep": {
+          "snapshotId": "2026-12-31_210119",
+          "generatedAt": "2026-12-31T21:02:08.834Z",
+          "decision": "QUIET",
+          "decisionSeverity": "INFO",
+          "activationTimeline": "QUIET",
+          "scores": {
+            "radar": 0,
+            "semantic": 0,
+            "correlation": 0,
+            "evidenceConfidence": 0,
+            "activationTimeline": 0,
+            "decisionStrength": 0
+          },
+          "gates": {
+            "activationTransition": false,
+            "runtimeEvidence": false,
+            "distributionEvidence": false,
+            "domainCount": 0,
+            "highConfidenceEvidence": 0
+          },
+          "recentDomains": [],
+          "recentEvents": [],
+          "strongestEvidence": [],
+          "leadMinutes": 47.85
+        },
+        "windows": {
+          "1h": {
+            "exactSweepCount": 1,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_210119",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "3h": {
+            "exactSweepCount": 3,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_190045",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "6h": {
+            "exactSweepCount": 6,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_160121",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "12h": {
+            "exactSweepCount": 12,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_100038",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "24h": {
+            "exactSweepCount": 24,
+            "nonQuietSweepCount": 1,
+            "strongestDecisionStrength": 1,
+            "strongestSnapshotId": "2026-12-31_020026",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-5T3tLUvVtCAkGdxxL1jVLfth68eot5EoQgBU56nDdJMuiY9BLo66dNRbBcGUJP6oLdxd2DR5PVuifqNZ2nCi4xMW:0",
+      "occurredAt": "2026-12-31T21:51:03.000Z",
+      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
+      "chain": "solana",
+      "signature": "5T3tLUvVtCAkGdxxL1jVLfth68eot5EoQgBU56nDdJMuiY9BLo66dNRbBcGUJP6oLdxd2DR5PVuifqNZ2nCi4xMW",
+      "transferIndex": 0,
+      "recipient": "DVTw1CrV6rfrhVin9QNxpjcpCtefcgJJ7dP2yvDagHEe",
+      "amountWPOND": 433550000,
+      "confidence": "CONFIRMED_ONCHAIN",
+      "label": "Observed distributor transfer to external recipient",
+      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
+      "exactArchiveCorrelation": {
+        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
+        "archiveCovered": true,
+        "nearestPriorSweep": {
+          "snapshotId": "2026-12-31_210119",
+          "generatedAt": "2026-12-31T21:02:08.834Z",
+          "decision": "QUIET",
+          "decisionSeverity": "INFO",
+          "activationTimeline": "QUIET",
+          "scores": {
+            "radar": 0,
+            "semantic": 0,
+            "correlation": 0,
+            "evidenceConfidence": 0,
+            "activationTimeline": 0,
+            "decisionStrength": 0
+          },
+          "gates": {
+            "activationTransition": false,
+            "runtimeEvidence": false,
+            "distributionEvidence": false,
+            "domainCount": 0,
+            "highConfidenceEvidence": 0
+          },
+          "recentDomains": [],
+          "recentEvents": [],
+          "strongestEvidence": [],
+          "leadMinutes": 48.9
+        },
+        "windows": {
+          "1h": {
+            "exactSweepCount": 1,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_210119",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "3h": {
+            "exactSweepCount": 3,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_190045",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "6h": {
+            "exactSweepCount": 6,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_160121",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "12h": {
+            "exactSweepCount": 12,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_100038",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "24h": {
+            "exactSweepCount": 24,
+            "nonQuietSweepCount": 1,
+            "strongestDecisionStrength": 1,
+            "strongestSnapshotId": "2026-12-31_020026",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-5huzu5mkQZr7qDh5hN98kBhgSwVhx7N9Lz6v7Um9ckiWrRpLuwu47Mts82HvKUffYfes8tanMm7sgoRZVuuwb52H:0",
+      "occurredAt": "2026-12-31T21:52:05.000Z",
+      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
+      "chain": "solana",
+      "signature": "5huzu5mkQZr7qDh5hN98kBhgSwVhx7N9Lz6v7Um9ckiWrRpLuwu47Mts82HvKUffYfes8tanMm7sgoRZVuuwb52H",
+      "transferIndex": 0,
+      "recipient": "Fb6aCNmpW8CF6Bnnp1DjPTpv1fxHVQW3QgVG5KyQSooD",
+      "amountWPOND": 551550000,
+      "confidence": "CONFIRMED_ONCHAIN",
+      "label": "Observed distributor transfer to external recipient",
+      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
+      "exactArchiveCorrelation": {
+        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
+        "archiveCovered": true,
+        "nearestPriorSweep": {
+          "snapshotId": "2026-12-31_210119",
+          "generatedAt": "2026-12-31T21:02:08.834Z",
+          "decision": "QUIET",
+          "decisionSeverity": "INFO",
+          "activationTimeline": "QUIET",
+          "scores": {
+            "radar": 0,
+            "semantic": 0,
+            "correlation": 0,
+            "evidenceConfidence": 0,
+            "activationTimeline": 0,
+            "decisionStrength": 0
+          },
+          "gates": {
+            "activationTransition": false,
+            "runtimeEvidence": false,
+            "distributionEvidence": false,
+            "domainCount": 0,
+            "highConfidenceEvidence": 0
+          },
+          "recentDomains": [],
+          "recentEvents": [],
+          "strongestEvidence": [],
+          "leadMinutes": 49.94
+        },
+        "windows": {
+          "1h": {
+            "exactSweepCount": 1,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_210119",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "3h": {
+            "exactSweepCount": 3,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_190045",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "6h": {
+            "exactSweepCount": 6,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_160121",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "12h": {
+            "exactSweepCount": 12,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_100038",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "24h": {
+            "exactSweepCount": 24,
+            "nonQuietSweepCount": 1,
+            "strongestDecisionStrength": 1,
+            "strongestSnapshotId": "2026-12-31_020026",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-2mVDxHC4wSHYyjtdpwT1EseFkx6u1aeA6EZ8KN3HutTSHsy1517Qw3PbMhjnnrepmBHoHrnjEWLwr73exyg42iA2:0",
+      "occurredAt": "2026-12-31T21:53:07.000Z",
+      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
+      "chain": "solana",
+      "signature": "2mVDxHC4wSHYyjtdpwT1EseFkx6u1aeA6EZ8KN3HutTSHsy1517Qw3PbMhjnnrepmBHoHrnjEWLwr73exyg42iA2",
+      "transferIndex": 0,
+      "recipient": "3tHYaqMU94iGCLTiZW4gtR2Q5boeNSDNoobCN7igSqsd",
+      "amountWPOND": 760550000,
+      "confidence": "CONFIRMED_ONCHAIN",
+      "label": "Observed distributor transfer to external recipient",
+      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
+      "exactArchiveCorrelation": {
+        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
+        "archiveCovered": true,
+        "nearestPriorSweep": {
+          "snapshotId": "2026-12-31_210119",
+          "generatedAt": "2026-12-31T21:02:08.834Z",
+          "decision": "QUIET",
+          "decisionSeverity": "INFO",
+          "activationTimeline": "QUIET",
+          "scores": {
+            "radar": 0,
+            "semantic": 0,
+            "correlation": 0,
+            "evidenceConfidence": 0,
+            "activationTimeline": 0,
+            "decisionStrength": 0
+          },
+          "gates": {
+            "activationTransition": false,
+            "runtimeEvidence": false,
+            "distributionEvidence": false,
+            "domainCount": 0,
+            "highConfidenceEvidence": 0
+          },
+          "recentDomains": [],
+          "recentEvents": [],
+          "strongestEvidence": [],
+          "leadMinutes": 50.97
+        },
+        "windows": {
+          "1h": {
+            "exactSweepCount": 1,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_210119",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "3h": {
+            "exactSweepCount": 3,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_190045",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "6h": {
+            "exactSweepCount": 6,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_160121",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "12h": {
+            "exactSweepCount": 12,
+            "nonQuietSweepCount": 0,
+            "strongestDecisionStrength": 0,
+            "strongestSnapshotId": "2026-12-31_100038",
+            "latestPriorSnapshotId": "2026-12-31_210119"
+          },
+          "24h": {
+            "exactSweepCount": 24,
+            "nonQuietSweepCount": 1,
+            "strongestDecisionStrength": 1,
+            "strongestSnapshotId": "2026-12-31_020026",
+            "latestPriorSnapshotId": "2026-12-31_210119"
           }
         }
       }

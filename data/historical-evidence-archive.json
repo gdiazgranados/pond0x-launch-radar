@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T21:02:08.913Z",
+  "updatedAt": "2026-12-31T22:01:09.080Z",
   "capacity": 720,
-  "entryCount": 200,
+  "entryCount": 201,
   "firstObservedAt": "2026-12-23T03:36:16.384Z",
-  "lastObservedAt": "2026-12-31T21:02:08.834Z",
-  "exactSweepCount": 200,
-  "latestSnapshotId": "2026-12-31_210119",
+  "lastObservedAt": "2026-12-31T22:01:09.024Z",
+  "exactSweepCount": 201,
+  "latestSnapshotId": "2026-12-31_220018",
   "entries": [
     {
       "id": "2026-12-23_033519__2026-12-23T03:36:16.384Z",
@@ -56020,6 +56020,215 @@
           "newTransfersThisSweep": 0,
           "newRecipientsThisSweep": 0,
           "lastObservedAt": "2026-12-28T12:06:42.000Z"
+        },
+        "chainSummary": {
+          "checkedAt": null,
+          "status": "LIVE"
+        }
+      },
+      "provenance": {
+        "mode": "EXACT_SWEEP_ARCHIVE",
+        "sourceFiles": [
+          "latest.json",
+          "activation-timeline.json",
+          "activation-decision.json",
+          "chain-intelligence.json",
+          "reward-recipients.json",
+          "route-api-intelligence.json"
+        ],
+        "note": "This row preserves the decision inputs and observed evidence available during this exact sweep. It is suitable for future replay/calibration without reconstructing missing historical state."
+      }
+    },
+    {
+      "id": "2026-12-31_220018__2026-12-31T22:01:09.024Z",
+      "snapshotId": "2026-12-31_220018",
+      "generatedAt": "2026-12-31T22:01:09.024Z",
+      "scores": {
+        "radar": 10,
+        "semantic": 0,
+        "correlation": 48,
+        "evidenceConfidence": 98,
+        "activationTimeline": 36,
+        "decisionStrength": 61
+      },
+      "states": {
+        "decision": "WATCH",
+        "decisionSeverity": "LOW",
+        "activationTimeline": "OBSERVED_ACTIVITY",
+        "featureActivation": "STABLE_FEATURE_SURFACE",
+        "correlation": "MULTI_SURFACE",
+        "onchain": "ACTIVE"
+      },
+      "gates": {
+        "activationTransition": false,
+        "runtimeEvidence": false,
+        "distributionEvidence": true,
+        "domainCount": 2,
+        "highConfidenceEvidence": 2
+      },
+      "evidence": {
+        "recentDomains": [
+          "distributor",
+          "recipients"
+        ],
+        "recentEvents": [
+          {
+            "type": "DISTRIBUTOR_TRANSFER",
+            "domain": "distributor",
+            "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+            "seenAt": "2026-12-31T21:53:07.000Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          },
+          {
+            "type": "NEW_RECIPIENT",
+            "domain": "recipients",
+            "subject": null,
+            "seenAt": "2026-12-31T21:53:07.000Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          }
+        ],
+        "strongestEvidence": [
+          {
+            "type": "DISTRIBUTOR_TRANSFER",
+            "domain": "distributor",
+            "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+            "seenAt": "2026-12-31T21:53:07.000Z",
+            "status": null,
+            "confidence": 97,
+            "sourceClass": "CONFIRMED_ONCHAIN"
+          },
+          {
+            "type": "NEW_RECIPIENT",
+            "domain": "recipients",
+            "subject": null,
+            "seenAt": "2026-12-31T21:53:07.000Z",
+            "status": null,
+            "confidence": 95,
+            "sourceClass": "CONFIRMED_ONCHAIN"
+          }
+        ],
+        "newTimelineEvents": [
+          {
+            "type": "DISTRIBUTOR_TRANSFER",
+            "domain": "distributor",
+            "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+            "seenAt": "2026-12-31T21:53:07.000Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          },
+          {
+            "type": "NEW_RECIPIENT",
+            "domain": "recipients",
+            "subject": null,
+            "seenAt": "2026-12-31T21:53:07.000Z",
+            "status": null,
+            "confidence": null,
+            "sourceClass": null
+          }
+        ],
+        "semanticHighValueEvidence": [],
+        "semanticReasons": [
+          "No material semantic delta detected."
+        ],
+        "correlationDomains": {
+          "api": false,
+          "backend": false,
+          "semantic": false,
+          "webSurface": false,
+          "onchain": true,
+          "distributor": true,
+          "recipients": true
+        },
+        "temporalSequence": [
+          "distributor",
+          "recipients",
+          "onchain"
+        ]
+      },
+      "surfaces": {
+        "dormantToLive": [],
+        "liveToDormant": [],
+        "freshDiscoveries": [],
+        "liveApiRoutes": [],
+        "unlockedFlags": [],
+        "activatedRoutes": []
+      },
+      "buildCalibration": {
+        "version": 1,
+        "mode": "NO_SEMANTIC_DELTA",
+        "rawChangedFileCount": 0,
+        "firstPartyScriptChanges": 0,
+        "scoringFiles": [],
+        "scoringMovementPct": 0,
+        "novelKeywords": [],
+        "excludedKeywordCount": 0,
+        "interpretation": "Raw deployment movement is retained; only comparable first-party script vocabulary deltas may contribute activation strings. Semantic flag and route evidence is independent.",
+        "snapshotId": "2026-12-31_220018",
+        "rawMovementPct": 0
+      },
+      "portalActivity": {
+        "version": 1,
+        "snapshotId": "2026-12-31_220018",
+        "scoreNeutral": true,
+        "uiState": "NOT_OBSERVED",
+        "apiState": "NOT_OBSERVED",
+        "httpStatus": null,
+        "apiVersion": null,
+        "asOf": null,
+        "retentionHours": null,
+        "maxItems": null,
+        "partial": null,
+        "categoryBaselineEstablished": true,
+        "knownCategoryKinds": [
+          "boosts",
+          "claims",
+          "mining",
+          "pro",
+          "rewards",
+          "swaps",
+          "votes"
+        ],
+        "newlyObservedCategories": [],
+        "categories": [],
+        "categoryDeltas": [],
+        "telemetryHealth": {
+          "state": "UNAVAILABLE",
+          "consecutiveSweeps": 21,
+          "comparableCounts": false,
+          "unavailableCategories": [],
+          "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
+        },
+        "capturedItemCount": null,
+        "visibleRows": 0,
+        "visibleKinds": {},
+        "rewardsFeedItemCount": null,
+        "noiseControls": {
+          "feedMarkupExcluded": false,
+          "dynamicAccountLinksExcluded": 0,
+          "activityApiExcluded": false,
+          "rewardsFeedApiExcluded": false
+        },
+        "interpretation": "Reported rolling-window counters and visible feed rows, not unique users, confirmed payments, executable functions or launch evidence.",
+        "activityOnly": false
+      },
+      "onchain": {
+        "available": true,
+        "fresh": true,
+        "movement": true,
+        "newExternalTransfers": 6,
+        "newExternalRecipients": 6,
+        "recipientLedger": {
+          "totalRecipients": 10,
+          "totalTransfers": 10,
+          "totalWPOND": 6007070000,
+          "newTransfersThisSweep": 6,
+          "newRecipientsThisSweep": 6,
+          "lastObservedAt": "2026-12-31T21:53:07.000Z"
         },
         "chainSummary": {
           "checkedAt": null,

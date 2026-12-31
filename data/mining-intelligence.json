@@ -1,90 +1,95 @@
 {
   "version": "1.1.0",
-  "generatedAt": "2026-12-31T21:02:09.980Z",
+  "generatedAt": "2026-12-31T22:01:09.811Z",
   "classification": "OBSERVED_MINING_ACTIVITY_CANDIDATES",
   "scoreNeutral": true,
   "freshness": {
-    "status": "INACTIVE",
-    "ageMinutes": 4855.5,
-    "hasRecentActivity": false
+    "status": "LIVE",
+    "ageMinutes": 8,
+    "hasRecentActivity": true
   },
   "windows": {
     "1h": {
       "minutes": 60,
-      "transfers": 0,
-      "uniqueRecipients": 0,
-      "wpondDistributed": 0,
-      "avgTransfer": 0,
-      "largestTransfer": 0
+      "transfers": 6,
+      "uniqueRecipients": 6,
+      "wpondDistributed": 3689150000,
+      "avgTransfer": 614858333.33,
+      "largestTransfer": 863000000
     },
     "6h": {
       "minutes": 360,
-      "transfers": 0,
-      "uniqueRecipients": 0,
-      "wpondDistributed": 0,
-      "avgTransfer": 0,
-      "largestTransfer": 0
+      "transfers": 6,
+      "uniqueRecipients": 6,
+      "wpondDistributed": 3689150000,
+      "avgTransfer": 614858333.33,
+      "largestTransfer": 863000000
     },
     "24h": {
       "minutes": 1440,
-      "transfers": 0,
-      "uniqueRecipients": 0,
-      "wpondDistributed": 0,
-      "avgTransfer": 0,
-      "largestTransfer": 0
+      "transfers": 6,
+      "uniqueRecipients": 6,
+      "wpondDistributed": 3689150000,
+      "avgTransfer": 614858333.33,
+      "largestTransfer": 863000000
     }
   },
   "velocity1h": {
     "windowMinutes": 60,
-    "currentTransfers": 0,
+    "currentTransfers": 6,
     "previousTransfers": 0,
-    "currentVolume": 0,
+    "currentVolume": 3689150000,
     "previousVolume": 0,
-    "transferVelocityPct": 0,
-    "volumeVelocityPct": 0
+    "transferVelocityPct": 100,
+    "volumeVelocityPct": 100
   },
-  "activityState": "QUIET",
+  "activityState": "SURGING",
   "lifetime": {
-    "candidateRecipients": 4,
-    "candidateTransfers": 4,
-    "wpondObserved": 2317920000,
+    "candidateRecipients": 10,
+    "candidateTransfers": 10,
+    "wpondObserved": 6007070000,
     "repeatRecipientPct": 0,
     "repeatTransferPct": 0
   },
   "concentration": {
-    "top1SharePct": 32.7,
-    "top5SharePct": 100,
-    "hhi": 2584,
-    "concentrationClass": "HIGH",
+    "top1SharePct": 14.4,
+    "top5SharePct": 59.7,
+    "hhi": 1055,
+    "concentrationClass": "DISTRIBUTED",
     "topRecipients": [
+      {
+        "wallet": "DQSCi28EwbHbLt2mxt8BKwCjijuFRobWWDt5sU5TvqPp",
+        "totalWPOND": 863000000,
+        "transferCount": 1
+      },
+      {
+        "wallet": "3tHYaqMU94iGCLTiZW4gtR2Q5boeNSDNoobCN7igSqsd",
+        "totalWPOND": 760550000,
+        "transferCount": 1
+      },
       {
         "wallet": "C912gQ7HejD4EpeyWtPSq4PmbXzCX4hzM9DP7uybb7eh",
         "totalWPOND": 757100000,
         "transferCount": 1
       },
       {
+        "wallet": "ETNjYQaHe7EfVtDqDq87ytsFivXzj6wkbznzXonp2nS2",
+        "totalWPOND": 639250000,
+        "transferCount": 1
+      },
+      {
         "wallet": "HSigmE2oV1UXqVUj1G8BHExTzcPeXBRyQJkvpJp7vWEm",
         "totalWPOND": 563900000,
-        "transferCount": 1
-      },
-      {
-        "wallet": "2Fb6w27jungs6fEmPd2GHLFvkt4YZoHgLgZshMx1VBrq",
-        "totalWPOND": 509400000,
-        "transferCount": 1
-      },
-      {
-        "wallet": "2ipcqjtcWDk332afWF2KnNStizmrAgaqWwaEq5b7kS4V",
-        "totalWPOND": 487520000,
         "transferCount": 1
       }
     ]
   },
   "amountProfile": {
-    "sampleSize": 0,
-    "p25": null,
-    "median": null,
-    "p75": null,
-    "largest": null,
+    "sampleSize": 6,
+    "p25": 468825000,
+    "median": 595400000,
+    "p75": 730225000,
+    "largest": 863000000,
     "method": "Observed quantiles; no fixed claim-size band is assumed."
   },
   "entities": [
@@ -121,10 +126,10 @@
     "complete": true,
     "sampleLimited": false,
     "horizonMinutes": 1440,
-    "analyzedTransferSample": 0,
+    "analyzedTransferSample": 6,
     "sourceStatus": "HEALTHY",
     "lifetimeSampleLimited": true,
-    "lifetimeTransferSample": 4,
+    "lifetimeTransferSample": 10,
     "minimumReliableLifetimeSample": 20
   },
   "methodology": "Derived only from Pond0x Radar's own observed wPOND transfers and persistent recipient ledger. Direct distributor outflows to external recipients remain claim candidates, not confirmed mining rewards. This module does not affect Radar Score, activation decisions, or alerts."

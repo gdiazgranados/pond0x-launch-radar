@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-31_210119__2026-12-31T21:02:08.643Z",
-  "snapshotId": "2026-12-31_210119",
+  "id": "2026-12-31_220018__2026-12-31T22:01:08.886Z",
+  "snapshotId": "2026-12-31_220018",
   "totalFiles": 0,
   "added": 0,
   "changed": 0,
@@ -8,14 +8,14 @@
   "movementPct": 0,
   "addedPct": 0,
   "changedPct": 0,
-  "rawScore": 0,
+  "rawScore": 10,
   "rawActivationProbability": 0,
   "movementPercent": 0,
   "addedPercent": 0,
   "changedPercent": 0,
-  "scorePercent": 0,
+  "scorePercent": 52.07,
   "activationProbability": 0,
-  "score": 0,
+  "score": 10,
   "intensityClass": "LOW",
   "overdrive": false,
   "portalArmed": false,
@@ -36,9 +36,9 @@
   "summary": "No changes detected across 0 analyzed files.",
   "note": "No strong signals at this time.",
   "changedFiles": [],
-  "generatedAt": "2026-12-31T21:02:08.643Z",
-  "trend": 0,
-  "trendDirection": "FLAT",
+  "generatedAt": "2026-12-31T22:01:08.886Z",
+  "trend": 10,
+  "trendDirection": "UP",
   "breakdown": {
     "frontend": {
       "raw": 0,
@@ -61,8 +61,11 @@
       "hits": []
     },
     "onchain": {
-      "raw": 0,
-      "hits": []
+      "raw": 10,
+      "hits": [
+        "external_claim_transfers:6",
+        "new_external_recipients:6"
+      ]
     },
     "patternBoost": 0,
     "weightedBoost": 0,
@@ -139,12 +142,12 @@
     "scope": "ONE_OBSERVED_RECIPIENT",
     "status": "RECIPIENT_WINDOW_SCANNED",
     "recipient": "4ngqDt821wV2CjxoZLCLcTAPZNt6ZqpswoqyQEztsU36",
-    "checkedAt": "2026-12-31T21:01:37.000Z",
-    "runId": "53037099356-1",
+    "checkedAt": "2026-12-31T22:00:38.000Z",
+    "runId": "53044688040-1",
     "coverage": {
       "pages": 1,
-      "signatureRows": 65,
-      "memoCandidates": 65,
+      "signatureRows": 59,
+      "memoCandidates": 59,
       "detailRequests": 0,
       "unresolved": 0,
       "errors": 0,
@@ -169,10 +172,10 @@
       },
       {
         "hours": 24,
-        "payments": 65,
-        "uniquePayers": 46,
-        "lamports": "2461000000",
-        "sol": 2.461
+        "payments": 59,
+        "uniquePayers": 41,
+        "lamports": "2211000000",
+        "sol": 2.211
       }
     ],
     "interpretation": "Finalized direct SOL payments with exact public hashboost memo to one observed recipient. Counts are observed minimums; not all destinations, Boost credits, rewards, or launch evidence."
@@ -188,12 +191,15 @@
     "behaviorScore": 0,
     "movementPct": 0,
     "recentChangesCount": 0,
-    "onchainStatus": "QUIET",
+    "onchainStatus": "ACTIVE",
     "onchainAvailable": true,
     "onchainFresh": true,
-    "hasOnchainMovement": false,
-    "onchainScore": 0,
-    "onchain": [],
+    "hasOnchainMovement": true,
+    "onchainScore": 10,
+    "onchain": [
+      "external_claim_transfers:6",
+      "new_external_recipients:6"
+    ],
     "hasWalletStrings": false,
     "hasConnectUI": false,
     "hasDisabledState": false,
@@ -226,52 +232,75 @@
     "semanticMaterial": false,
     "activationRelevantSemantic": false,
     "surfaceMovement": false,
-    "onchainMovement": false,
+    "onchainMovement": true,
     "fundingActive": false,
     "rewardActivity": false,
-    "externalClaimTransfer": false,
-    "newRecipient": false,
-    "evidenceCount": 0,
-    "domainCount": 0,
+    "externalClaimTransfer": true,
+    "newRecipient": true,
+    "evidenceCount": 3,
+    "domainCount": 3,
     "domains": {
       "api": false,
       "backend": false,
       "semantic": false,
       "webSurface": false,
-      "onchain": false,
-      "distributor": false,
-      "recipients": false
+      "onchain": true,
+      "distributor": true,
+      "recipients": true
     },
-    "score": 0,
-    "level": "NONE",
+    "score": 48,
+    "level": "MEDIUM",
     "componentScores": {
       "api": 0,
       "backend": 0,
       "semantic": 0,
       "webSurface": 0,
-      "onchain": 0,
-      "distributor": 0,
-      "recipients": 0
+      "onchain": 12,
+      "distributor": 18,
+      "recipients": 15
     },
-    "convergenceBonus": 0,
+    "convergenceBonus": 3,
     "semanticScore": 0,
     "semanticScoreSource": "FEATURE_SEMANTIC_ENGINE",
     "semanticClassification": "SEMANTICALLY_STABLE",
-    "newExternalTransfers": 0,
-    "newExternalRecipients": 0,
-    "classification": "NONE"
+    "newExternalTransfers": 6,
+    "newExternalRecipients": 6,
+    "classification": "MULTI_SURFACE"
   },
   "temporalCorrelation": {
     "windowMinutes": 60,
-    "domainCount": 0,
-    "sequence": [],
-    "events": [],
-    "firstSeenAt": null,
-    "lastSeenAt": null,
-    "spanMinutes": null,
-    "observedSequencePattern": null,
-    "classification": "NONE",
-    "interpretation": "No strong cross-domain temporal sequence is established yet."
+    "domainCount": 3,
+    "sequence": [
+      "distributor",
+      "recipients",
+      "onchain"
+    ],
+    "events": [
+      {
+        "domain": "distributor",
+        "seenAt": "2026-12-31T21:53:07.000Z",
+        "source": "current",
+        "detail": "6 new transfer(s)"
+      },
+      {
+        "domain": "recipients",
+        "seenAt": "2026-12-31T21:53:07.000Z",
+        "source": "current",
+        "detail": "6 new recipient(s)"
+      },
+      {
+        "domain": "onchain",
+        "seenAt": "2026-12-31T22:01:08.886Z",
+        "source": "current",
+        "detail": null
+      }
+    ],
+    "firstSeenAt": "2026-12-31T21:53:07.000Z",
+    "lastSeenAt": "2026-12-31T22:01:08.886Z",
+    "spanMinutes": 8,
+    "observedSequencePattern": "MULTI_DOMAIN_CONVERGENCE",
+    "classification": "TIGHT_CLUSTER",
+    "interpretation": "Multiple independent monitoring domains converged inside the rolling correlation window."
   },
   "surfaceDiscovery": {
     "hostRoles": [
@@ -311,7 +340,7 @@
     },
     "drift": {
       "comparable": true,
-      "baselineSnapshotId": "2026-12-31_200000",
+      "baselineSnapshotId": "2026-12-31_210119",
       "status": "STABLE",
       "newSurfaceCount": 0,
       "missingSurfaceCount": 0,
@@ -345,12 +374,12 @@
     "novelKeywords": [],
     "excludedKeywordCount": 0,
     "interpretation": "Raw deployment movement is retained; only comparable first-party script vocabulary deltas may contribute activation strings. Semantic flag and route evidence is independent.",
-    "snapshotId": "2026-12-31_210119",
+    "snapshotId": "2026-12-31_220018",
     "rawMovementPct": 0
   },
   "portalActivity": {
     "version": 1,
-    "snapshotId": "2026-12-31_210119",
+    "snapshotId": "2026-12-31_220018",
     "scoreNeutral": true,
     "uiState": "NOT_OBSERVED",
     "apiState": "NOT_OBSERVED",
@@ -375,7 +404,7 @@
     "categoryDeltas": [],
     "telemetryHealth": {
       "state": "UNAVAILABLE",
-      "consecutiveSweeps": 20,
+      "consecutiveSweeps": 21,
       "comparableCounts": false,
       "unavailableCategories": [],
       "interpretation": "Unobserved or unavailable is not zero. Deltas require complete comparable feeds and explicit availability in both observations."
@@ -394,9 +423,9 @@
     "activityOnly": false
   },
   "discovery": {
-    "checkedAt": "2026-12-31T21:01:36.819Z",
-    "sourceSnapshotId": "2026-12-31_210119",
-    "snapshotDir": "2026-12-31_210119",
+    "checkedAt": "2026-12-31T22:00:37.622Z",
+    "sourceSnapshotId": "2026-12-31_220018",
+    "snapshotDir": "2026-12-31_220018",
     "newUnknownChange": false,
     "keyFunctionCandidate": null,
     "newLabels": [],
@@ -408,31 +437,31 @@
     "criticalKeywords": [],
     "apiResponseDrift": {
       "scoreNeutral": true,
-      "previousSnapshotId": "2026-12-31_200000",
+      "previousSnapshotId": "2026-12-31_210119",
       "detected": false,
       "changedRouteCount": 0,
       "changedRoutes": []
     }
   },
   "whyItMatters": "",
-  "alphaScore": 0,
-  "alphaClass": "NOISE",
-  "triggerState": "IDLE",
-  "suggestedAction": "Ignore noise and continue baseline monitoring.",
+  "alphaScore": 26,
+  "alphaClass": "WATCH",
+  "triggerState": "WATCHING",
+  "suggestedAction": "Watch closely and wait for confirmation.",
   "activationState": "IDLE",
   "activationAction": "No fresh activation event confirmed.",
   "eventType": "NOISE",
-  "signalRegime": "NOISE DISGUISED AS SIGNAL",
+  "signalRegime": "TRANSITIONAL SIGNAL",
   "signalFusion": "UNCLASSIFIED SIGNAL MIX",
   "priority": "LOW",
   "eta": "unknown",
-  "signature": "LOW::0::::",
-  "alertSignature": "f0c184b60154c177bdd0b20d65914ab31f8abe0ea067ccbc883f82d4adf64c92",
+  "signature": "LOW::10::::",
+  "alertSignature": "4b146e117570014ba7c813e303454dbbef4ad0f6de6ca331075bf12fb9b4f911",
   "ecosystemActivation": {
     "version": 1,
     "scoreNeutral": true,
-    "generatedAt": "2026-12-31T21:02:08.643Z",
-    "snapshotId": "2026-12-31_210119",
+    "generatedAt": "2026-12-31T22:01:08.886Z",
+    "snapshotId": "2026-12-31_220018",
     "coverage": "PARTIAL",
     "sources": {
       "routeInventory": true,
@@ -452,7 +481,7 @@
             "route": "/water",
             "kind": "PUBLIC_PAGE",
             "status": 200,
-            "observedAt": "2026-12-31T21:01:53.835Z",
+            "observedAt": "2026-12-31T22:00:53.982Z",
             "firstSeenAt": null
           }
         ],
@@ -470,7 +499,7 @@
             "route": "/spawn",
             "kind": "PUBLIC_PAGE",
             "status": 200,
-            "observedAt": "2026-12-31T21:01:53.835Z",
+            "observedAt": "2026-12-31T22:00:53.982Z",
             "firstSeenAt": null
           }
         ],
@@ -498,12 +527,12 @@
             "route": "/mining",
             "kind": "PUBLIC_PAGE",
             "status": 200,
-            "observedAt": "2026-12-31T21:01:53.835Z",
+            "observedAt": "2026-12-31T22:00:53.982Z",
             "firstSeenAt": null
           }
         ],
         "evidence": {
-          "observedAt": "2026-12-31T21:01:53.769Z",
+          "observedAt": "2026-12-31T22:00:53.932Z",
           "kind": "PUBLIC_PROGRESS",
           "count": 8
         },
@@ -520,7 +549,7 @@
             "route": "/swap",
             "kind": "PUBLIC_PAGE",
             "status": 200,
-            "observedAt": "2026-12-31T21:01:53.835Z",
+            "observedAt": "2026-12-31T22:00:53.982Z",
             "firstSeenAt": null
           }
         ],
@@ -531,10 +560,14 @@
       {
         "id": "distributor",
         "label": "wPOND distributor",
-        "state": "NOT_OBSERVED",
-        "detail": "No recent matching positive transfer in the monitored 24-hour sample; not a statement about other wallets.",
+        "state": "UNATTRIBUTED_TRANSFER_OBSERVED",
+        "detail": "Distributor wPOND transfer observed; purpose and product attribution are unconfirmed.",
         "surfaces": [],
-        "evidence": null,
+        "evidence": {
+          "kind": "DISTRIBUTOR_TRANSFER",
+          "observedAt": "2026-12-31T21:53:07.000Z",
+          "signature": "2mVDxHC4wSHYyjtdpwT1EseFkx6u1aeA6EZ8KN3HutTSHsy1517Qw3PbMhjnnrepmBHoHrnjEWLwr73exyg42iA2"
+        },
         "next": "Attribute a confirmed transfer to a specific reward, Pondwater, Spawn or mining settlement.",
         "distribution": "NOT_ESTABLISHED"
       },
@@ -578,14 +611,14 @@
             "route": "/pondsol",
             "kind": "PUBLIC_PAGE",
             "status": 200,
-            "observedAt": "2026-12-31T21:01:53.835Z",
+            "observedAt": "2026-12-31T22:00:53.982Z",
             "firstSeenAt": null
           }
         ],
         "evidence": {
           "kind": "ISSUANCE",
-          "observedAt": "2026-12-31T21:01:22.000Z",
-          "signature": "3BC9FzpmA2HBCbNaM3bX4DyRsVg6F4G8HKQRQ7yPEZ4qqhPYPyw31spQEjYogkhbqfeoDdR4r4jXDMjaMmMmW6eg"
+          "observedAt": "2026-12-31T21:02:36.000Z",
+          "signature": "3pqyegVi9bS7M7PfJ9dD39vZaqCQxAtgrBKT3sSi4SqNwBCHZdMRmstyMAE4WpeTyMqdecBr79brukFHoZeQPUYy"
         },
         "next": "Verify redemption and product-specific attribution independently of issuance.",
         "distribution": "NOT_ESTABLISHED"
@@ -600,7 +633,7 @@
             "route": "/friends",
             "kind": "PUBLIC_PAGE",
             "status": 200,
-            "observedAt": "2026-12-31T21:01:53.835Z",
+            "observedAt": "2026-12-31T22:00:53.982Z",
             "firstSeenAt": null
           }
         ],

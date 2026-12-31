@@ -1,18 +1,47 @@
 {
   "version": 2.1,
-  "checkedAt": "2026-12-31T21:02:08.529Z",
-  "snapshotId": "2026-12-31_210119",
-  "classification": "QUIET",
-  "score": 0,
+  "checkedAt": "2026-12-31T22:01:08.806Z",
+  "snapshotId": "2026-12-31_220018",
+  "classification": "OBSERVED_ACTIVITY",
+  "score": 36,
   "windowMinutes": 60,
   "evidenceConfidence": {
-    "score": 0,
-    "level": "NO_EVIDENCE",
-    "evidenceCount": 0,
-    "domainCount": 0,
-    "highConfidenceCount": 0,
-    "strongestEvidence": [],
-    "methodology": "Confidence scores evidence quality, not probability of launch or causality."
+    "score": 98,
+    "level": "VERY_HIGH",
+    "evidenceCount": 2,
+    "domainCount": 2,
+    "highConfidenceCount": 2,
+    "strongestEvidence": [
+      {
+        "type": "DISTRIBUTOR_TRANSFER",
+        "domain": "distributor",
+        "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+        "seenAt": "2026-12-31T21:53:07.000Z",
+        "confidence": 97,
+        "sourceClass": "CONFIRMED_ONCHAIN",
+        "detail": "6 new external distributor transfer(s) observed"
+      },
+      {
+        "type": "NEW_RECIPIENT",
+        "domain": "recipients",
+        "subject": null,
+        "seenAt": "2026-12-31T21:53:07.000Z",
+        "confidence": 95,
+        "sourceClass": "CONFIRMED_ONCHAIN",
+        "detail": "6 new recipient(s) observed"
+      }
+    ],
+    "byDomain": {
+      "distributor": {
+        "count": 1,
+        "maxConfidence": 97
+      },
+      "recipients": {
+        "count": 1,
+        "maxConfidence": 95
+      }
+    },
+    "methodology": "Evidence Confidence measures source quality and corroboration. Confirmed on-chain and runtime/state transitions outrank HTTP probes and static bundle semantics. It is not a launch probability and does not imply causality."
   },
   "flagHistory": {
     "observed": 13,
@@ -130,13 +159,78 @@
     "deactivationsThisSweep": 0
   },
   "recent": {
-    "eventCount": 0,
-    "domainCount": 0,
-    "domains": [],
-    "events": []
+    "eventCount": 2,
+    "domainCount": 2,
+    "domains": [
+      "distributor",
+      "recipients"
+    ],
+    "events": [
+      {
+        "id": "DISTRIBUTOR_TRANSFER|distributor|AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT|2026-12-31T21:53:07.000Z",
+        "type": "DISTRIBUTOR_TRANSFER",
+        "domain": "distributor",
+        "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+        "seenAt": "2026-12-31T21:53:07.000Z",
+        "snapshotId": "2026-12-31_220018",
+        "count": 6,
+        "detail": "6 new external distributor transfer(s) observed"
+      },
+      {
+        "id": "NEW_RECIPIENT|recipients||2026-12-31T21:53:07.000Z",
+        "type": "NEW_RECIPIENT",
+        "domain": "recipients",
+        "subject": null,
+        "seenAt": "2026-12-31T21:53:07.000Z",
+        "snapshotId": "2026-12-31_220018",
+        "count": 6,
+        "detail": "6 new recipient(s) observed"
+      }
+    ]
   },
-  "newEvents": [],
+  "newEvents": [
+    {
+      "id": "DISTRIBUTOR_TRANSFER|distributor|AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT|2026-12-31T21:53:07.000Z",
+      "type": "DISTRIBUTOR_TRANSFER",
+      "domain": "distributor",
+      "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+      "seenAt": "2026-12-31T21:53:07.000Z",
+      "snapshotId": "2026-12-31_220018",
+      "count": 6,
+      "detail": "6 new external distributor transfer(s) observed"
+    },
+    {
+      "id": "NEW_RECIPIENT|recipients||2026-12-31T21:53:07.000Z",
+      "type": "NEW_RECIPIENT",
+      "domain": "recipients",
+      "subject": null,
+      "seenAt": "2026-12-31T21:53:07.000Z",
+      "snapshotId": "2026-12-31_220018",
+      "count": 6,
+      "detail": "6 new recipient(s) observed"
+    }
+  ],
   "timeline": [
+    {
+      "id": "DISTRIBUTOR_TRANSFER|distributor|AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT|2026-12-31T21:53:07.000Z",
+      "type": "DISTRIBUTOR_TRANSFER",
+      "domain": "distributor",
+      "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+      "seenAt": "2026-12-31T21:53:07.000Z",
+      "snapshotId": "2026-12-31_220018",
+      "count": 6,
+      "detail": "6 new external distributor transfer(s) observed"
+    },
+    {
+      "id": "NEW_RECIPIENT|recipients||2026-12-31T21:53:07.000Z",
+      "type": "NEW_RECIPIENT",
+      "domain": "recipients",
+      "subject": null,
+      "seenAt": "2026-12-31T21:53:07.000Z",
+      "snapshotId": "2026-12-31_220018",
+      "count": 6,
+      "detail": "6 new recipient(s) observed"
+    },
     {
       "id": "SEMANTIC_MATERIAL_CHANGE|semantic|first-party-bundles|2026-12-29T20:01:35.831Z",
       "type": "SEMANTIC_MATERIAL_CHANGE",

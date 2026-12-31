@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-31T21:02:08.834Z",
-  "snapshotId": "2026-12-31_210119",
-  "state": "QUIET",
-  "severity": "INFO",
-  "decisionStrength": 0,
+  "checkedAt": "2026-12-31T22:01:09.024Z",
+  "snapshotId": "2026-12-31_220018",
+  "state": "WATCH",
+  "severity": "LOW",
+  "decisionStrength": 61,
   "scores": {
     "semanticChange": 0,
-    "correlation": 0,
-    "evidenceConfidence": 0,
-    "activationTimeline": 0
+    "correlation": 48,
+    "evidenceConfidence": 98,
+    "activationTimeline": 36
   },
   "gates": {
     "activationTransition": false,
     "runtimeEvidence": false,
-    "distributionEvidence": false,
-    "domainCount": 0,
-    "highConfidenceEvidence": 0
+    "distributionEvidence": true,
+    "domainCount": 2,
+    "highConfidenceEvidence": 2
   },
   "thresholds": {
     "criticalActivation": 70,
@@ -31,9 +31,28 @@
     "strongSemantic": 60
   },
   "reasons": [
-    "No fresh activation evidence is present in the current decision window."
+    "Fresh evidence exists, but it does not yet satisfy runtime-activation or multi-domain convergence gates."
   ],
-  "strongestEvidence": [],
-  "interpretation": "No fresh decision-grade activation evidence is present.",
+  "strongestEvidence": [
+    {
+      "type": "DISTRIBUTOR_TRANSFER",
+      "domain": "distributor",
+      "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
+      "seenAt": "2026-12-31T21:53:07.000Z",
+      "confidence": 97,
+      "sourceClass": "CONFIRMED_ONCHAIN",
+      "detail": "6 new external distributor transfer(s) observed"
+    },
+    {
+      "type": "NEW_RECIPIENT",
+      "domain": "recipients",
+      "subject": null,
+      "seenAt": "2026-12-31T21:53:07.000Z",
+      "confidence": 95,
+      "sourceClass": "CONFIRMED_ONCHAIN",
+      "detail": "6 new recipient(s) observed"
+    }
+  ],
+  "interpretation": "There is fresh evidence worth watching, but promotion gates are not satisfied.",
   "caution": "Activation Decision is an explainable evidence state, not a probability of launch, causality, claim readiness, or reward eligibility."
 }
