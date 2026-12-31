@@ -1,5 +1,6 @@
 const fs = require("fs-extra");
 const path = require("path");
+const { publicCaptureHealth } = require("./lib/platform-suspension");
 
 const dataDir = path.join(__dirname, "..", "public", "data");
 const outputFile = path.join(dataDir, "system-health.json");
@@ -33,7 +34,8 @@ async function main() {
   const telegram = await readJsonSafe("telegram-health.json");
 
   const triggerStatus = heartbeat?.status === "success" ? "HEALTHY" : "ERROR";
-  const captureStatus = normalizeStatus(latest?.observability?.status);
+  const platformHealth = publicCaptureHealth(latest);
+  const captureStatus = platformHealth?.status || normalizeStatus(latest?.observability?.status);
   const chainStatus = normalizeStatus(chain?.chainObservability?.status);
   const radarStatus = latest?.generatedAt ? "HEALTHY" : "ERROR";
   const telegramStatus = normalizeStatus(telegram?.status);
@@ -48,9 +50,9 @@ async function main() {
     ),
     capture: stage(
       captureStatus,
-      latest?.observability?.status
+      platformHealth?.detail || (latest?.observability?.status
         ? `Web observability ${latest.observability.status}`
-        : "Capture observability unavailable",
+        : "Capture observability unavailable"),
       latest?.generatedAt || checkedAt
     ),
     chain: stage(
