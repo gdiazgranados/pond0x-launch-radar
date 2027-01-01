@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T23:01:15.606Z",
+  "generatedAt": "2027-01-01T00:01:25.478Z",
   "mode": "EXACT_SWEEPS_ONLY",
   "groundTruthSource": "AUTO_LABELED_RUNTIME_REGISTRY",
   "automaticThresholdChanges": false,
-  "exactSweepCount": 202,
+  "exactSweepCount": 203,
   "exactCoverage": {
     "firstObservedAt": "2026-12-23T03:36:16.384Z",
-    "lastObservedAt": "2026-12-31T23:01:14.961Z"
+    "lastObservedAt": "2027-01-01T00:01:24.753Z"
   },
   "groundTruth": {
-    "registryEventCount": 5,
-    "coveredByExactArchive": 1
+    "registryEventCount": 4,
+    "coveredByExactArchive": 0
   },
   "readiness": {
     "minExactSweepsForTuning": 72,
@@ -117,7 +117,7 @@
       },
       "note": "Curated, aggregate-only regression case from the original captures. The old score is historical; expected values are the isolated activity contribution, not a recomputed full historical score or a ground-truth negative launch outcome."
     },
-    "exactTelemetrySweeps": 176,
+    "exactTelemetrySweeps": 177,
     "observedActivitySweeps": 152,
     "completeActivitySweeps": 42,
     "activityOnlySweeps": 139,
@@ -260,7 +260,7 @@
     "automaticThresholdChanges": false,
     "groundTruthLaunchOutcome": "UNKNOWN",
     "interpretation": "Recorded structural-only sweeps are replayed against scoring inputs; not full raw snapshot reprocessing, launch prediction accuracy or evidence that no launch occurred.",
-    "exactCalibratedSweeps": 162,
+    "exactCalibratedSweeps": 163,
     "structuralOnlySweeps": 24
   },
   "profiles": {
@@ -290,23 +290,16 @@
         "strongSemantic": -10
       },
       "metrics": {
-        "exactSweepCount": 202,
-        "coveredGroundTruthEvents": 1,
+        "exactSweepCount": 203,
+        "coveredGroundTruthEvents": 0,
         "signalCount": 64,
-        "detectedCoveredEvents": 1,
-        "falseSignalCount": 61,
-        "precision": 4.69,
-        "recall": 100,
-        "falseSignalRate": 30.2,
-        "medianLeadMinutes": 7.88,
-        "eventResults": [
-          {
-            "id": "solana-5zGnkn67qJsBgsRhoSgCokuDsNFLS1e9pG8TqkcE2kyVDpBzcXwn82emUWV6MnVMTD9nBnZkcEJS8Dy3SBmdzb3a:0",
-            "occurredAt": "2026-12-31T22:09:02.000Z",
-            "detected": true,
-            "leadMinutes": 7.88
-          }
-        ]
+        "detectedCoveredEvents": 0,
+        "falseSignalCount": 64,
+        "precision": 0,
+        "recall": null,
+        "falseSignalRate": 31.53,
+        "medianLeadMinutes": null,
+        "eventResults": []
       }
     },
     "DEFAULT": {
@@ -335,23 +328,16 @@
         "strongSemantic": 0
       },
       "metrics": {
-        "exactSweepCount": 202,
-        "coveredGroundTruthEvents": 1,
+        "exactSweepCount": 203,
+        "coveredGroundTruthEvents": 0,
         "signalCount": 64,
-        "detectedCoveredEvents": 1,
-        "falseSignalCount": 61,
-        "precision": 4.69,
-        "recall": 100,
-        "falseSignalRate": 30.2,
-        "medianLeadMinutes": 7.88,
-        "eventResults": [
-          {
-            "id": "solana-5zGnkn67qJsBgsRhoSgCokuDsNFLS1e9pG8TqkcE2kyVDpBzcXwn82emUWV6MnVMTD9nBnZkcEJS8Dy3SBmdzb3a:0",
-            "occurredAt": "2026-12-31T22:09:02.000Z",
-            "detected": true,
-            "leadMinutes": 7.88
-          }
-        ]
+        "detectedCoveredEvents": 0,
+        "falseSignalCount": 64,
+        "precision": 0,
+        "recall": null,
+        "falseSignalRate": 31.53,
+        "medianLeadMinutes": null,
+        "eventResults": []
       }
     },
     "CONSERVATIVE": {
@@ -380,31 +366,24 @@
         "strongSemantic": 10
       },
       "metrics": {
-        "exactSweepCount": 202,
-        "coveredGroundTruthEvents": 1,
+        "exactSweepCount": 203,
+        "coveredGroundTruthEvents": 0,
         "signalCount": 64,
-        "detectedCoveredEvents": 1,
-        "falseSignalCount": 61,
-        "precision": 4.69,
-        "recall": 100,
-        "falseSignalRate": 30.2,
-        "medianLeadMinutes": 7.88,
-        "eventResults": [
-          {
-            "id": "solana-5zGnkn67qJsBgsRhoSgCokuDsNFLS1e9pG8TqkcE2kyVDpBzcXwn82emUWV6MnVMTD9nBnZkcEJS8Dy3SBmdzb3a:0",
-            "occurredAt": "2026-12-31T22:09:02.000Z",
-            "detected": true,
-            "leadMinutes": 7.88
-          }
-        ]
+        "detectedCoveredEvents": 0,
+        "falseSignalCount": 64,
+        "precision": 0,
+        "recall": null,
+        "falseSignalRate": 31.53,
+        "medianLeadMinutes": null,
+        "eventResults": []
       }
     }
   },
   "comparison": {
     "sensitiveExtraSignalsVsDefault": 0,
     "conservativeSignalReductionVsDefault": 0,
-    "sensitiveRecallDelta": 0,
-    "conservativeRecallDelta": 0
+    "sensitiveRecallDelta": null,
+    "conservativeRecallDelta": null
   },
   "recommendation": "COLLECT_NEW_GROUND_TRUTH_WITHIN_EXACT_ARCHIVE",
   "interpretation": "This report compares threshold profiles using only exact archived sweeps and the runtime auto-labeled ground-truth registry when available. It never changes live thresholds automatically. Old compatibility-replay rows are excluded from learning metrics.",

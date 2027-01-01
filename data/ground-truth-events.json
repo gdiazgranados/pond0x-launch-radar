@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-31T23:01:15.472Z",
+  "updatedAt": "2027-01-01T00:01:25.323Z",
   "methodology": "Ground-truth registry contains directly observed, timestamped on-chain distributor transfers with transaction signatures preserved by the radar. Automatic labels are created only from fresh transfer-level chain evidence inside a complete alert window. Aggregate recipient-ledger rows are never promoted to ground truth. Events are external claim candidates and are not asserted to be rewards or launch events.",
   "autoLabeling": {
     "enabled": true,
@@ -9,8 +9,8 @@
     "coverageComplete": true,
     "eventType": "EXTERNAL_DISTRIBUTOR_TRANSFER",
     "confidenceRequired": "CONFIRMED_ONCHAIN",
-    "observedFreshTransfersThisSweep": 1,
-    "autoAddedThisSweep": 1,
+    "observedFreshTransfersThisSweep": 0,
+    "autoAddedThisSweep": 0,
     "exactLookbackHours": [
       1,
       3,
@@ -20,8 +20,8 @@
     ]
   },
   "summary": {
-    "eventCount": 5,
-    "exactArchiveCoveredEvents": 1,
+    "eventCount": 4,
+    "exactArchiveCoveredEvents": 0,
     "uncoveredEvents": 4
   },
   "events": [
@@ -233,127 +233,6 @@
             "strongestDecisionStrength": 0,
             "strongestSnapshotId": null,
             "latestPriorSnapshotId": null
-          }
-        }
-      }
-    },
-    {
-      "id": "solana-5zGnkn67qJsBgsRhoSgCokuDsNFLS1e9pG8TqkcE2kyVDpBzcXwn82emUWV6MnVMTD9nBnZkcEJS8Dy3SBmdzb3a:0",
-      "occurredAt": "2026-12-31T22:09:02.000Z",
-      "type": "EXTERNAL_DISTRIBUTOR_TRANSFER",
-      "chain": "solana",
-      "signature": "5zGnkn67qJsBgsRhoSgCokuDsNFLS1e9pG8TqkcE2kyVDpBzcXwn82emUWV6MnVMTD9nBnZkcEJS8Dy3SBmdzb3a",
-      "transferIndex": 0,
-      "recipient": "J2rxdD5YQFSAAL1Rd7q8Bnf5cA8MXPqogtieFeSM61fm",
-      "amountWPOND": 359550000,
-      "confidence": "CONFIRMED_ONCHAIN",
-      "label": "Observed distributor transfer to external recipient",
-      "source": "AUTO_LABELED_FROM_FRESH_CHAIN_EVIDENCE",
-      "exactArchiveCorrelation": {
-        "mode": "EXACT_SWEEP_PRE_EVENT_CORRELATION",
-        "archiveCovered": true,
-        "nearestPriorSweep": {
-          "snapshotId": "2026-12-31_220018",
-          "generatedAt": "2026-12-31T22:01:09.024Z",
-          "decision": "WATCH",
-          "decisionSeverity": "LOW",
-          "activationTimeline": "OBSERVED_ACTIVITY",
-          "scores": {
-            "radar": 10,
-            "semantic": 0,
-            "correlation": 48,
-            "evidenceConfidence": 98,
-            "activationTimeline": 36,
-            "decisionStrength": 61
-          },
-          "gates": {
-            "activationTransition": false,
-            "runtimeEvidence": false,
-            "distributionEvidence": true,
-            "domainCount": 2,
-            "highConfidenceEvidence": 2
-          },
-          "recentDomains": [
-            "distributor",
-            "recipients"
-          ],
-          "recentEvents": [
-            {
-              "type": "DISTRIBUTOR_TRANSFER",
-              "domain": "distributor",
-              "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
-              "seenAt": "2026-12-31T21:53:07.000Z",
-              "status": null,
-              "confidence": null,
-              "sourceClass": null
-            },
-            {
-              "type": "NEW_RECIPIENT",
-              "domain": "recipients",
-              "subject": null,
-              "seenAt": "2026-12-31T21:53:07.000Z",
-              "status": null,
-              "confidence": null,
-              "sourceClass": null
-            }
-          ],
-          "strongestEvidence": [
-            {
-              "type": "DISTRIBUTOR_TRANSFER",
-              "domain": "distributor",
-              "subject": "AYg4dKoZJudVkD7Eu3ZaJjkzfoaATUqfiv8w8pS53opT",
-              "seenAt": "2026-12-31T21:53:07.000Z",
-              "status": null,
-              "confidence": 97,
-              "sourceClass": "CONFIRMED_ONCHAIN"
-            },
-            {
-              "type": "NEW_RECIPIENT",
-              "domain": "recipients",
-              "subject": null,
-              "seenAt": "2026-12-31T21:53:07.000Z",
-              "status": null,
-              "confidence": 95,
-              "sourceClass": "CONFIRMED_ONCHAIN"
-            }
-          ],
-          "leadMinutes": 7.88
-        },
-        "windows": {
-          "1h": {
-            "exactSweepCount": 1,
-            "nonQuietSweepCount": 1,
-            "strongestDecisionStrength": 61,
-            "strongestSnapshotId": "2026-12-31_220018",
-            "latestPriorSnapshotId": "2026-12-31_220018"
-          },
-          "3h": {
-            "exactSweepCount": 3,
-            "nonQuietSweepCount": 1,
-            "strongestDecisionStrength": 61,
-            "strongestSnapshotId": "2026-12-31_220018",
-            "latestPriorSnapshotId": "2026-12-31_220018"
-          },
-          "6h": {
-            "exactSweepCount": 6,
-            "nonQuietSweepCount": 1,
-            "strongestDecisionStrength": 61,
-            "strongestSnapshotId": "2026-12-31_220018",
-            "latestPriorSnapshotId": "2026-12-31_220018"
-          },
-          "12h": {
-            "exactSweepCount": 12,
-            "nonQuietSweepCount": 1,
-            "strongestDecisionStrength": 61,
-            "strongestSnapshotId": "2026-12-31_220018",
-            "latestPriorSnapshotId": "2026-12-31_220018"
-          },
-          "24h": {
-            "exactSweepCount": 24,
-            "nonQuietSweepCount": 2,
-            "strongestDecisionStrength": 61,
-            "strongestSnapshotId": "2026-12-31_220018",
-            "latestPriorSnapshotId": "2026-12-31_220018"
           }
         }
       }
